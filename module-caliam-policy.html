@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M02: CalAIM Policy &amp; Compliance | CalLINKS Training Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1B3A6B; --navy-deep: #112448; --navy-light: #243E75;
+  --teal: #2A8FA4; --teal-light: #3AAFCA; --teal-pale: #D6EEF3;
+  --gold: #E8A020; --gold-pale: #FEF3DC;
+  --green: #2E8B4A; --green-pale: #E4F4EB;
+  --red: #C0392B; --red-pale: #FDECEA;
+  --purple: #6D28D9; --purple-pale: #EDE9FE;
+  --white: #FFFFFF; --off-white: #F7F9FC;
+  --gray-100: #F1F4F8; --gray-200: #E2E8F0; --gray-400: #94A3B8; --gray-600: #64748B; --gray-800: #2D3748;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --shadow-sm: 0 1px 3px rgba(27,58,107,.08); --shadow-md: 0 4px 16px rgba(27,58,107,.12); --shadow-lg: 0 10px 40px rgba(27,58,107,.18);
+  --radius: 12px; --radius-lg: 20px;
+  --sidebar-w: 300px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--off-white); color: var(--gray-800); line-height: 1.65; overflow-x: hidden; }
+
+/* ── HEADER ─────────────────────── */
+.header {
+  background: var(--navy-deep); position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  border-bottom: 2px solid var(--teal); height: 56px;
+  display: flex; align-items: center; padding: 0 20px; gap: 16px;
+}
+.header-back {
+  display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,.6);
+  text-decoration: none; font-size: 13px; padding: 6px 10px; border-radius: 8px;
+  transition: all .2s; flex-shrink: 0;
+}
+.header-back:hover { background: rgba(255,255,255,.1); color: white; }
+.header-divider { width: 1px; height: 24px; background: rgba(255,255,255,.15); }
+.header-title { font-size: 14px; font-weight: 600; color: white; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-badge { background: rgba(42,143,164,.25); border: 1px solid rgba(42,143,164,.5); border-radius: 6px; padding: 3px 10px; font-size: 11px; color: var(--teal-light); font-weight: 600; flex-shrink: 0; }
+.header-timer {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.08); border-radius: 8px; padding: 5px 12px;
+  font-size: 13px; font-weight: 600; color: white; flex-shrink: 0;
+}
+.timer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+/* ── LAYOUT ─────────────────────── */
+.layout { display: flex; padding-top: 56px; min-height: 100vh; }
+
+/* ── SIDEBAR ────────────────────── */
+.sidebar {
+  width: var(--sidebar-w); flex-shrink: 0; position: fixed; top: 56px; bottom: 0; left: 0;
+  background: var(--navy); overflow-y: auto; display: flex; flex-direction: column;
+  transition: transform .3s;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.2); border-radius: 2px; }
+
+.sidebar-top { padding: 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.sidebar-module-name { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.sidebar-progress-track { height: 6px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+.sidebar-progress-fill { height: 100%; background: var(--teal-light); border-radius: 3px; transition: width .5s ease; }
+.sidebar-progress-text { font-size: 11px; color: rgba(255,255,255,.5); }
+
+.sidebar-sections { padding: 12px 0; flex: 1; }
+.sidebar-section-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 20px; cursor: pointer; transition: all .15s;
+  border-left: 3px solid transparent; position: relative;
+}
+.sidebar-section-item:hover { background: rgba(255,255,255,.05); }
+.sidebar-section-item.active { background: rgba(42,143,164,.15); border-left-color: var(--teal-light); }
+.sidebar-section-item.complete .ssi-num { background: var(--green); color: white; }
+.ssi-num {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; background: rgba(255,255,255,.12); color: rgba(255,255,255,.6);
+  transition: all .3s;
+}
+.sidebar-section-item.active .ssi-num { background: var(--teal); color: white; }
+.ssi-info { flex: 1; min-width: 0; }
+.ssi-title { font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.7); line-height: 1.3; }
+.sidebar-section-item.active .ssi-title { color: white; font-weight: 600; }
+.sidebar-section-item.complete .ssi-title { color: rgba(255,255,255,.5); }
+.ssi-time { font-size: 10.5px; color: rgba(255,255,255,.3); margin-top: 1px; }
+.ssi-check { font-size: 12px; }
+
+/* ── MAIN CONTENT ───────────────── */
+.main-content {
+  flex: 1; margin-left: var(--sidebar-w);
+  max-width: calc(100% - var(--sidebar-w)); padding: 36px;
+  min-height: calc(100vh - 56px);
+}
+
+/* ── SECTION SHELL ──────────────── */
+.section-pane { display: none; animation: fadeIn .3s ease; }
+.section-pane.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: none; } }
+
+/* ── SECTION HEADER ─────────────── */
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal-pale); border-radius: 20px; padding: 4px 14px;
+  margin-bottom: 14px;
+}
+.section-eyebrow-text { font-size: 11px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.5px; }
+.section-num { font-size: 14px; font-weight: 700; color: var(--teal); }
+.section-h1 { font-family: var(--font-display); font-size: 34px; color: var(--navy); line-height: 1.15; margin-bottom: 10px; }
+.section-sub { font-size: 15px; color: var(--gray-600); margin-bottom: 28px; max-width: 680px; }
+.section-divider { height: 3px; width: 60px; background: var(--teal); border-radius: 2px; margin-bottom: 28px; }
+
+/* ── CONTENT CARDS ──────────────── */
+.content-card {
+  background: white; border-radius: var(--radius); border: 1px solid var(--gray-200);
+  padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+}
+.card-label {
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--teal); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+}
+.card-label::before { content:''; width: 14px; height: 2px; background: var(--teal); border-radius: 1px; }
+.content-card h3 { font-family: var(--font-display); font-size: 20px; color: var(--navy); margin-bottom: 12px; }
+.content-card p { font-size: 14.5px; color: var(--gray-700); margin-bottom: 12px; line-height: 1.7; }
+.content-card p:last-child { margin-bottom: 0; }
+.content-card ul { padding-left: 0; list-style: none; }
+.content-card ul li {
+  padding: 7px 0 7px 24px; border-bottom: 1px solid var(--gray-100);
+  font-size: 14px; color: var(--gray-700); position: relative; line-height: 1.5;
+}
+.content-card ul li:last-child { border-bottom: none; }
+.content-card ul li::before { content:'→'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+
+/* ── 2-COL GRID ─────────────────── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+
+/* ── HIGHLIGHT CARD ─────────────── */
+.highlight-card {
+  border-radius: var(--radius); padding: 20px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.hc-icon { font-size: 28px; margin-bottom: 4px; }
+.hc-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+.hc-body { font-size: 13px; color: var(--gray-600); line-height: 1.55; }
+
+/* ── CALLOUT BOX ────────────────── */
+.callout {
+  border-radius: var(--radius); padding: 18px 20px;
+  display: flex; gap: 14px; margin-bottom: 20px;
+}
+.callout-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+.callout-body { flex: 1; }
+.callout-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.callout-text { font-size: 13.5px; line-height: 1.6; }
+.callout-policy { background: var(--teal-pale); }
+.callout-policy .callout-title { color: var(--teal); }
+.callout-policy .callout-text { color: var(--gray-700); }
+.callout-warning { background: var(--gold-pale); }
+.callout-warning .callout-title { color: #B8780A; }
+.callout-warning .callout-text { color: var(--gray-700); }
+.callout-tip { background: var(--green-pale); }
+.callout-tip .callout-title { color: var(--green); }
+.callout-tip .callout-text { color: var(--gray-700); }
+
+/* ── SCENARIO BOX ───────────────── */
+.scenario-box {
+  background: linear-gradient(135deg, #1B3A6B 0%, #1E5070 100%);
+  border-radius: var(--radius-lg); padding: 28px; margin-bottom: 20px; color: white;
+}
+.scenario-label { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal-light); margin-bottom: 12px; }
+.scenario-box h3 { font-family: var(--font-display); font-size: 20px; color: white; margin-bottom: 12px; }
+.scenario-box p { font-size: 14px; color: rgba(255,255,255,.8); margin-bottom: 14px; line-height: 1.65; }
+.scenario-choices { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.scenario-choice {
+  background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.15);
+  border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: all .2s;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.scenario-choice:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); }
+.scenario-choice.correct { background: rgba(46,139,74,.2); border-color: #2E8B4A; }
+.scenario-choice.incorrect { background: rgba(192,57,43,.2); border-color: var(--red); }
+.scenario-choice.revealed-correct { background: rgba(46,139,74,.15); border-color: rgba(46,139,74,.5); opacity:.6; }
+.choice-letter {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; transition: all .2s;
+}
+.scenario-choice.correct .choice-letter { background: var(--green); }
+.scenario-choice.incorrect .choice-letter { background: var(--red); }
+.choice-text { font-size: 13.5px; color: rgba(255,255,255,.85); line-height: 1.5; }
+.scenario-feedback {
+  margin-top: 16px; padding: 14px 16px; border-radius: 10px;
+  display: none; font-size: 13.5px; line-height: 1.6;
+}
+.scenario-feedback.show { display: block; }
+.feedback-correct { background: rgba(46,139,74,.2); border: 1px solid rgba(46,139,74,.4); color: #7DFFA8; }
+.feedback-incorrect { background: rgba(192,57,43,.2); border: 1px solid rgba(192,57,43,.4); color: #FFB3AC; }
+
+/* ── KNOWLEDGE CHECK ────────────── */
+.knowledge-check {
+  background: white; border-radius: var(--radius-lg);
+  border: 2px solid var(--navy); padding: 28px; margin-bottom: 20px;
+}
+.kc-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.kc-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.kc-header-text h4 { font-size: 16px; font-weight: 700; color: var(--navy); }
+.kc-header-text p { font-size: 12px; color: var(--gray-600); }
+.kc-question { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 16px; line-height: 1.5; }
+.kc-options { display: flex; flex-direction: column; gap: 10px; }
+.kc-option {
+  border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 13px 16px;
+  cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 12px;
+  font-size: 14px; color: var(--gray-700);
+}
+.kc-option:hover { border-color: var(--teal); background: var(--teal-pale); color: var(--navy); }
+.kc-option.selected { border-color: var(--navy); background: var(--teal-pale); color: var(--navy); font-weight: 600; }
+.kc-option.correct { border-color: var(--green); background: var(--green-pale); color: var(--green); font-weight: 600; }
+.kc-option.incorrect { border-color: var(--red); background: var(--red-pale); color: var(--red); }
+.kc-option.revealed { border-color: rgba(46,139,74,.3); background: rgba(46,139,74,.05); opacity:.6; }
+.kc-opt-letter { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--gray-600); transition: all .2s; }
+.kc-option.correct .kc-opt-letter { background: var(--green); color: white; }
+.kc-option.incorrect .kc-opt-letter { background: var(--red); color: white; }
+.kc-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13.5px; display: none; line-height: 1.6; }
+.kc-feedback.show { display: block; }
+.kc-feedback-correct { background: var(--green-pale); color: var(--green); }
+.kc-feedback-incorrect { background: var(--red-pale); color: var(--red); }
+
+/* ── COMPLETE BUTTON ────────────── */
+.section-complete-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 15px; border-radius: 12px; border: none;
+  background: var(--teal); color: white; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all .2s; margin-top: 8px;
+  font-family: var(--font-body);
+}
+.section-complete-btn:hover { background: var(--teal-light); transform: translateY(-1px); }
+.section-complete-btn:disabled { background: var(--green); cursor: default; transform: none; }
+
+/* ── NAV BUTTONS ────────────────── */
+.nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--gray-200); }
+.nav-btn {
+  display: flex; align-items: center; gap: 8px; padding: 11px 24px;
+  border-radius: 10px; border: 1.5px solid var(--gray-200); background: white;
+  font-size: 14px; font-weight: 600; color: var(--gray-700); cursor: pointer;
+  transition: all .2s; font-family: var(--font-body);
+}
+.nav-btn:hover { border-color: var(--teal); color: var(--teal); }
+.nav-btn-primary { background: var(--navy); color: white; border-color: var(--navy); }
+.nav-btn-primary:hover { background: var(--navy-light); color: white; border-color: var(--navy-light); }
+.nav-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* ── QUIZ SECTION ───────────────── */
+.quiz-section { max-width: 700px; }
+.quiz-header { text-align: center; margin-bottom: 36px; }
+.quiz-progress-bar-wrap { margin: 24px 0; }
+.quiz-progress-bar { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; }
+.quiz-progress-fill { height: 100%; background: var(--teal); transition: width .4s ease; }
+.quiz-q-counter { font-size: 12px; color: var(--gray-400); margin-top: 8px; text-align: right; }
+.quiz-question-card {
+  background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200);
+  padding: 28px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+  display: none;
+}
+.quiz-question-card.active { display: block; animation: fadeIn .3s ease; }
+.quiz-q-text { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 20px; line-height: 1.5; }
+.quiz-q-tag { display: inline-block; background: var(--teal-pale); color: var(--teal); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── RESULTS PAGE ───────────────── */
+.results-card {
+  background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200);
+  padding: 40px; text-align: center; box-shadow: var(--shadow-md); max-width: 600px; margin: 0 auto;
+}
+.results-score-ring {
+  width: 120px; height: 120px; margin: 0 auto 24px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; font-family: var(--font-display); font-size: 36px; font-weight: 700;
+  position: relative;
+}
+.results-card h2 { font-family: var(--font-display); font-size: 28px; color: var(--navy); margin-bottom: 8px; }
+.results-sub { font-size: 14px; color: var(--gray-600); margin-bottom: 28px; }
+.results-breakdown { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+.rb-item { background: var(--gray-100); border-radius: 10px; padding: 16px; }
+.rb-num { font-size: 26px; font-weight: 700; color: var(--navy); }
+.rb-label { font-size: 11px; color: var(--gray-600); margin-top: 4px; }
+.results-actions { display: flex; gap: 12px; justify-content: center; }
+
+/* ── CERT ───────────────────────── */
+.cert-card {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, #1E5070 100%);
+  border-radius: var(--radius-lg); padding: 48px; text-align: center; color: white;
+  position: relative; overflow: hidden; max-width: 640px; margin: 0 auto;
+  border: 2px solid rgba(42,143,164,.4);
+}
+.cert-card::before { content:''; position: absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background: rgba(255,255,255,.04); }
+.cert-card::after { content:''; position: absolute; bottom:-40px; left:-40px; width:140px; height:140px; border-radius:50%; background: rgba(42,143,164,.08); }
+.cert-watermark { font-size: 60px; margin-bottom: 16px; }
+.cert-awarded { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-light); margin-bottom: 12px; }
+.cert-name { font-family: var(--font-display); font-size: 32px; color: white; margin-bottom: 8px; }
+.cert-desc { font-size: 14px; color: rgba(255,255,255,.65); margin-bottom: 24px; line-height: 1.6; }
+.cert-module { font-size: 18px; font-weight: 700; color: var(--teal-light); margin-bottom: 4px; }
+.cert-org { font-size: 13px; color: rgba(255,255,255,.5); margin-bottom: 28px; }
+.cert-meta { display: flex; justify-content: center; gap: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); }
+.cert-meta-item { text-align: center; }
+.cert-meta-value { font-size: 14px; font-weight: 700; color: white; }
+.cert-meta-label { font-size: 10px; color: rgba(255,255,255,.4); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── INTRO SECTION ──────────────── */
+.intro-hero {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #1E5070 100%);
+  border-radius: var(--radius-lg); padding: 40px; color: white; margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.intro-hero::before { content:''; position:absolute; top:-20px; right:-20px; width:160px; height:160px; border-radius:50%; background:rgba(42,143,164,.1); }
+.intro-hero h1 { font-family: var(--font-display); font-size: 38px; color: white; margin-bottom: 12px; line-height: 1.1; }
+.intro-hero p { font-size: 15px; color: rgba(255,255,255,.75); max-width: 560px; margin-bottom: 24px; }
+.intro-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.intro-chip {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px; padding: 5px 14px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,.8);
+}
+.services-overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+.so-card {
+  background: white; border-radius: var(--radius); border: 1.5px solid var(--gray-200);
+  padding: 18px 14px; text-align: center; cursor: pointer; transition: all .2s;
+}
+.so-card:hover { border-color: var(--teal); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.so-num { font-family: var(--font-display); font-size: 28px; color: var(--teal); }
+.so-title { font-size: 12px; font-weight: 600; color: var(--navy); margin-top: 4px; line-height: 1.3; }
+
+/* Scrollbar */
+.sidebar::-webkit-scrollbar { width: 3px; }
+.main-content::-webkit-scrollbar { width: 5px; }
+.main-content::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 3px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-300px); width: 300px; }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; max-width: 100%; padding: 24px; }
+  .three-col { grid-template-columns: 1fr 1fr; }
+  .services-overview { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .two-col { grid-template-columns: 1fr; }
+  .three-col { grid-template-columns: 1fr; }
+  .results-breakdown { grid-template-columns: 1fr; }
+  .section-h1 { font-size: 26px; }
+}
+
+/* Transitions */
+.fade-up { animation: fadeIn .4s ease; }
+.chip-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px;
+  border-radius: 8px; border: 1.5px solid var(--teal); background: transparent;
+  color: var(--teal); font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all .2s; font-family: var(--font-body);
+}
+.chip-btn:hover { background: var(--teal); color: white; }
+.chip-btn.active { background: var(--teal); color: white; }
+</style>
+</head>
+<body>
+
+<!-- FIXED HEADER -->
+<header class="header">
+  <a href="index.html" class="header-back">← Training Hub</a>
+  <div class="header-divider"></div>
+  <div class="header-title">M02: CalAIM Policy &amp; Compliance</div>
+  <div class="header-badge">Required · Phase 1</div>
+  <div class="header-timer">
+    <div class="timer-dot"></div>
+    <span id="timerDisplay">0:00</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-module-name">Module M02</div>
+      <div class="sidebar-progress-track">
+        <div class="sidebar-progress-fill" id="sidebarProgress" style="width:0%"></div>
+      </div>
+      <div class="sidebar-progress-text"><span id="sidebarPct">0%</span> complete · <span id="sidebarSections">0/10</span> sections</div>
+    </div>
+    <nav class="sidebar-sections" id="sidebarNav">
+      <!-- Injected by JS -->
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ── S0: INTRO ─────────────── -->
+    <div class="section-pane active" id="pane-0">
+      <div class="intro-hero fade-up">
+        <h1>CalAIM Policy &amp; Compliance</h1>
+        <p>This 90-minute training covers the CalAIM policy framework, Enhanced Care Management (ECM) and Community Supports (CS) requirements, Managed Care Plan (MCP) relationships, DHCS oversight, data reporting obligations, member rights, and common compliance risk areas for Community-Based Organizations (CBOs) operating within the CalLINKS network.</p>
+        <div class="intro-chips">
+          <span class="intro-chip">⏱ ~90 minutes</span>
+          <span class="intro-chip">📋 8 Policy Sections</span>
+          <span class="intro-chip">✅ Knowledge Checks</span>
+          <span class="intro-chip">🎓 Certificate on Completion</span>
+          <span class="intro-chip">📄 APL 23-032 / APL 21-017 / APL 24-006</span>
+        </div>
+      </div>
+
+      <div class="services-overview fade-up">
+        <div class="so-card" onclick="goToSection(1)"><div class="so-num">1</div><div class="so-title">What is CalAIM?</div></div>
+        <div class="so-card" onclick="goToSection(2)"><div class="so-num">2</div><div class="so-title">ECM Overview</div></div>
+        <div class="so-card" onclick="goToSection(3)"><div class="so-num">3</div><div class="so-title">Community Supports</div></div>
+        <div class="so-card" onclick="goToSection(4)"><div class="so-num">4</div><div class="so-title">MCP Relationship</div></div>
+        <div class="so-card" onclick="goToSection(5)"><div class="so-num">5</div><div class="so-title">DHCS Oversight</div></div>
+        <div class="so-card" onclick="goToSection(6)"><div class="so-num">6</div><div class="so-title">Data &amp; Reporting</div></div>
+        <div class="so-card" onclick="goToSection(7)"><div class="so-num">7</div><div class="so-title">Member Rights</div></div>
+        <div class="so-card" onclick="goToSection(8)" style="background:var(--teal-pale); border-color:var(--teal);"><div class="so-num" style="color:var(--navy);">8</div><div class="so-title" style="color:var(--navy);">Compliance Risks</div></div>
+      </div>
+
+      <div class="content-card fade-up">
+        <div class="card-label">Learning Objectives</div>
+        <h3>What You Will Know After This Module</h3>
+        <ul>
+          <li>Explain the purpose and structure of California Advancing and Innovating Medi-Cal (CalAIM)</li>
+          <li>Identify the six ECM eligibility pathways and describe how ECM differs from traditional case management</li>
+          <li>Describe the 14 Community Supports service types and the CalLINKS Housing Trio focus</li>
+          <li>Explain the MCP oversight relationship and how CalLINKS functions as a Community Care Hub (CCH)</li>
+          <li>Recognize DHCS audit expectations, APL compliance requirements, and common CBO findings</li>
+          <li>Understand member rights under CalAIM, including consent, grievance, and language access</li>
+          <li>Identify the top compliance risk areas and how CalLINKS monitors and supports CBO compliance</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-policy">
+        <div class="callout-icon">📋</div>
+        <div class="callout-body">
+          <div class="callout-title">Policy References</div>
+          <div class="callout-text">This module is aligned to <strong>DHCS APL 23-032</strong> (ECM and Community Supports Program Requirements), <strong>APL 21-017</strong> (CalAIM Implementation), and <strong>APL 24-006</strong> (Updated Reporting and Compliance Standards). All CBO staff in the CalLINKS network must complete this training before delivering CalAIM services.</div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-btn" disabled>← Previous</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(1)">Begin Training →</button>
+      </div>
+    </div>
+
+    <!-- ── S1: WHAT IS CALAIM ──────── -->
+    <div class="section-pane" id="pane-1">
+      <div class="section-eyebrow"><span class="section-num">Section 1 of 8</span><span class="section-eyebrow-text">~10 Minutes</span></div>
+      <h1 class="section-h1">What is CalAIM?</h1>
+      <p class="section-sub">California Advancing and Innovating Medi-Cal (CalAIM) is a statewide initiative to transform the Medi-Cal system. Understanding CalAIM is the foundation of every service CalLINKS delivers.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 1: Policy Foundation</div>
+        <h3>CalAIM at a Glance</h3>
+        <p>CalAIM is the State of California's multi-year initiative to transform the Medi-Cal delivery system. Launched in <strong>January 2022</strong>, it is administered by the Department of Health Care Services (DHCS) and implemented through Managed Care Plans (MCPs) across the state.</p>
+        <p>CalAIM was designed to address a critical gap: Medi-Cal members with the most complex needs were receiving fragmented, uncoordinated care. Social factors like housing instability, food insecurity, and justice involvement were not being addressed within the healthcare system.</p>
+        <ul>
+          <li><strong>Full name</strong>: California Advancing and Innovating Medi-Cal</li>
+          <li><strong>Launch</strong>: January 2022, with phased implementation continuing through 2027</li>
+          <li><strong>Administered by</strong>: DHCS (Department of Health Care Services)</li>
+          <li><strong>Delivered through</strong>: Managed Care Plans (MCPs) that contract with providers and Community Care Hubs (CCHs) like CalLINKS</li>
+          <li><strong>Core goal</strong>: Address social drivers of health (SDOH) and reduce fragmented care for high-need Medi-Cal members</li>
+        </ul>
+      </div>
+
+      <div class="two-col">
+        <div class="highlight-card" style="background:var(--teal-pale);">
+          <div class="hc-icon">🏥</div>
+          <div class="hc-title">Pillar 1: ECM and Community Supports</div>
+          <div class="hc-body">Enhanced Care Management (ECM) and Community Supports (CS) bring whole-person, community-based services into Medi-Cal for the first time at statewide scale.</div>
+        </div>
+        <div class="highlight-card" style="background:var(--green-pale);">
+          <div class="hc-icon">🔗</div>
+          <div class="hc-title">Pillar 2: Organized Delivery System</div>
+          <div class="hc-body">Standardizes Medi-Cal managed care across all counties, ensuring consistent benefits, network adequacy, and population health management statewide.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-title">Why CalAIM Matters for CBOs</div>
+          <div class="callout-text">Before CalAIM, community-based organizations could not bill Medi-Cal for housing navigation, food assistance, or other social services. CalAIM created a formal pathway for CBOs to deliver and be reimbursed for these services through Community Supports. This is the policy that makes the CalLINKS network possible.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-1">
+        <div class="scenario-label">🎯 Scenario Practice</div>
+        <h3>Understanding CalAIM's Purpose</h3>
+        <p>A new CBO partner asks you: "We already provide housing services. Why do we need to join CalLINKS and deal with all these CalAIM requirements?" How do you best explain the value of CalAIM participation?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-1', false, 'Incorrect. While funding is part of the value, this answer misses the structural point. CalAIM is not just a funding stream; it integrates social services into the healthcare delivery system, which means clinical accountability, data sharing, and coordinated care.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">"CalAIM is mainly about getting extra grant funding for the services you already provide."</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-1', true, 'Correct! CalAIM creates a Medi-Cal billing pathway for community services, integrates social services into the healthcare system, and requires coordination through entities like CalLINKS. This means sustainable reimbursement, better member outcomes, and formal connections to clinical care teams.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">"CalAIM creates a formal Medi-Cal reimbursement pathway for social services like housing. Participating through CalLINKS means your services are integrated into the member's care plan, you receive sustainable funding, and your work connects directly to clinical care teams."</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-1', false, 'Incorrect. CalAIM does not require CBOs to become medical providers. CBOs deliver Community Supports within their existing scope. The requirements are about documentation, data, and coordination, not clinical licensure.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">"CalAIM requires every CBO to become a licensed medical provider. That is why the requirements exist."</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-1-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-1">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text">
+            <h4>Knowledge Check</h4>
+            <p>Answer before advancing to the next section</p>
+          </div>
+        </div>
+        <div class="kc-question">What are the two main pillars of CalAIM?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-1', false, 'Incorrect. While Medi-Cal expansion and telehealth are important healthcare topics, they are not the two structural pillars of CalAIM. CalAIM is specifically organized around ECM/CS and the Organized Delivery System.')">
+            <div class="kc-opt-letter">A</div>Medi-Cal expansion and telehealth access.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-1', true, 'Correct! CalAIM is built on two pillars: (1) ECM and Community Supports, which bring whole-person services to high-need members, and (2) the Organized Delivery System, which standardizes managed care across all California counties.')">
+            <div class="kc-opt-letter">B</div>ECM and Community Supports, plus the Organized Delivery System.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-1', false, 'Incorrect. DHCS and MCPs are the agencies that administer CalAIM. They are not the structural pillars of the program itself.')">
+            <div class="kc-opt-letter">C</div>DHCS administration and Managed Care Plan (MCP) contracts.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-1', false, 'Incorrect. Housing services and behavioral health are components of CalAIM, but the two pillars are broader: ECM/CS and the Organized Delivery System. Housing and behavioral health fall under the first pillar.')">
+            <div class="kc-opt-letter">D</div>Housing services and behavioral health integration.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-1-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-1" onclick="completeSection(1)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(0)">← Introduction</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(2)">Section 2: ECM Overview →</button>
+      </div>
+    </div>
+
+    <!-- ── S2: ECM OVERVIEW ────────── -->
+    <div class="section-pane" id="pane-2">
+      <div class="section-eyebrow"><span class="section-num">Section 2 of 8</span><span class="section-eyebrow-text">~12 Minutes</span></div>
+      <h1 class="section-h1">Enhanced Care Management<br>(ECM) Overview</h1>
+      <p class="section-sub">ECM is CalAIM's signature care coordination benefit, designed for Medi-Cal members with the most complex needs. It is intensive, in-person-first, whole-person, and voluntary.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 2: ECM Fundamentals</div>
+        <h3>Who Qualifies for ECM?</h3>
+        <p>ECM targets the <strong>highest-need Medi-Cal members</strong> across six eligibility pathways defined by DHCS. Members may qualify through one or more pathways, and eligibility is determined by the member's Managed Care Plan (MCP).</p>
+        <ul>
+          <li><strong>Experiencing homelessness or at risk of homelessness</strong></li>
+          <li><strong>Complex physical health conditions</strong> requiring intensive coordination</li>
+          <li><strong>Serious mental illness (SMI)</strong> or serious emotional disturbance (SED)</li>
+          <li><strong>High utilizers</strong> of avoidable emergency and inpatient services</li>
+          <li><strong>Justice-involved individuals</strong> transitioning from incarceration</li>
+          <li><strong>Children and youth in foster care</strong> or with complex needs</li>
+        </ul>
+      </div>
+
+      <div class="two-col">
+        <div class="content-card">
+          <div class="card-label">Key Principle</div>
+          <h3>ECM is Voluntary</h3>
+          <p>A critical CalAIM requirement: <strong>members must consent to receive ECM</strong>. No member can be automatically enrolled or required to participate. Consent must be documented, and members may opt out at any time without losing other Medi-Cal benefits.</p>
+        </div>
+        <div class="content-card">
+          <div class="card-label">Key Distinction</div>
+          <h3>ECM vs. Case Management</h3>
+          <p>ECM is not traditional case management. It is <strong>more intensive, in-person-first, and whole-person</strong>. ECM addresses clinical, behavioral, and social needs together. The ECM Lead Care Manager maintains a smaller caseload to allow deeper engagement with each member.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-policy">
+        <div class="callout-icon">📋</div>
+        <div class="callout-body">
+          <div class="callout-title">APL 23-032: ECM Delivery Requirements</div>
+          <div class="callout-text">DHCS APL 23-032 defines the seven core services every ECM provider must deliver: outreach and engagement, comprehensive assessment, enhanced coordination, health promotion, transitional care, member and family supports, and community/social service coordination. Module M01 covers these in detail.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-2">
+        <div class="scenario-label">🎯 Scenario Practice</div>
+        <h3>ECM Eligibility and Consent</h3>
+        <p>A CBO care worker identifies a Medi-Cal member who is experiencing homelessness and has untreated diabetes. The care worker wants to enroll the member in ECM immediately. What is the correct process?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-2', false, 'Incorrect. CBOs cannot directly enroll members in ECM. Eligibility is determined by the MCP, and the member must consent before enrollment. Bypassing this process violates CalAIM policy.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">The CBO enrolls the member directly and begins ECM services, then notifies the MCP afterward.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-2', true, 'Correct! The MCP determines eligibility, the member must be informed and must consent, and only then can ECM services begin. This sequence protects member autonomy and ensures proper authorization.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">The CBO refers the member to the MCP for eligibility determination. If the MCP confirms eligibility, the member is informed about ECM, gives consent, and then enrollment and services begin.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-2', false, 'Incorrect. While the member does have two qualifying conditions, the CBO cannot make the eligibility determination. Only the MCP has the authority to determine ECM eligibility under CalAIM.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">The CBO confirms eligibility based on two qualifying pathways (homelessness and complex physical health) and begins services.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-2-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-2">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text">
+            <h4>Knowledge Check</h4>
+            <p>Answer before advancing</p>
+          </div>
+        </div>
+        <div class="kc-question">How many ECM eligibility pathways are defined by DHCS under CalAIM?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-2', false, 'Incorrect. There are more than three pathways. DHCS defines six distinct eligibility pathways to capture the full range of high-need populations.')">
+            <div class="kc-opt-letter">A</div>Three pathways.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-2', true, 'Correct! DHCS defines six ECM eligibility pathways: homelessness, complex physical health, serious mental illness, high utilizers, justice-involved, and children/youth in foster care.')">
+            <div class="kc-opt-letter">B</div>Six pathways.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-2', false, 'Incorrect. There are not ten pathways. While some members may qualify through multiple pathways, DHCS defines exactly six distinct ECM eligibility categories.')">
+            <div class="kc-opt-letter">C</div>Ten pathways.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-2', false, 'Incorrect. ECM eligibility pathways are standardized by DHCS statewide. While MCPs manage eligibility determination, the pathways themselves are not set locally.')">
+            <div class="kc-opt-letter">D</div>It varies by county; there is no statewide standard.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-2-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-2" onclick="completeSection(2)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(1)">← Section 1</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(3)">Section 3: Community Supports →</button>
+      </div>
+    </div>
+
+    <!-- ── S3: COMMUNITY SUPPORTS ──── -->
+    <div class="section-pane" id="pane-3">
+      <div class="section-eyebrow"><span class="section-num">Section 3 of 8</span><span class="section-eyebrow-text">~12 Minutes</span></div>
+      <h1 class="section-h1">Community Supports<br>(CS) Overview</h1>
+      <p class="section-sub">Community Supports are the non-clinical, community-based services that CalAIM authorizes through Medi-Cal. CalLINKS focuses on the Housing Trio within this framework.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 3: Community Supports Framework</div>
+        <h3>14 Service Types Under CalAIM</h3>
+        <p>DHCS defines <strong>14 Community Supports</strong> that MCPs may elect to offer. These services address social drivers of health and are delivered by CBOs contracted through the MCP or through a Community Care Hub (CCH) like CalLINKS.</p>
+        <ul>
+          <li><strong>Housing Transition Navigation (HTN)</strong>: Helping members find and secure housing</li>
+          <li><strong>Housing Tenancy and Sustaining Services (HTS)</strong>: Helping members maintain stable housing</li>
+          <li><strong>Short-Term Post-Hospitalization Housing (Respite)</strong>: Temporary housing after discharge for members who are unhoused</li>
+          <li><strong>Recuperative Care</strong>: Medical respite care after acute episodes</li>
+          <li><strong>Day Habilitation Programs</strong>: Skill-building for daily living</li>
+          <li><strong>Nursing Facility Transition/Diversion</strong>: Community-based alternatives to nursing homes</li>
+          <li><strong>Community Transition Services</strong>: Moving from institutional to community settings</li>
+          <li><strong>Personal Care and Homemaker Services</strong>: Assistance with daily activities</li>
+          <li><strong>Environmental Accessibility Modifications</strong>: Home modifications for accessibility</li>
+          <li><strong>Medically Supportive Food/Nutrition</strong>: Meal and nutrition support services</li>
+          <li><strong>Sobering Centers</strong>: Safe space for intoxicated individuals</li>
+          <li><strong>Asthma Remediation</strong>: Environmental interventions for asthma management</li>
+          <li><strong>Community Health Worker (CHW) Services</strong>: Culturally competent outreach and support</li>
+          <li><strong>Caregiver Respite Services</strong>: Temporary relief for family caregivers</li>
+        </ul>
+      </div>
+
+      <div class="three-col">
+        <div class="highlight-card" style="background:var(--teal-pale);">
+          <div class="hc-icon">🏠</div>
+          <div class="hc-title">Housing Transition Navigation (HTN)</div>
+          <div class="hc-body">Help members identify, apply for, and secure housing. Includes housing search, application support, and move-in coordination.</div>
+        </div>
+        <div class="highlight-card" style="background:var(--green-pale);">
+          <div class="hc-icon">🔑</div>
+          <div class="hc-title">Housing Tenancy Sustaining (HTS)</div>
+          <div class="hc-body">Support members in maintaining stable housing through landlord mediation, budgeting assistance, and crisis intervention.</div>
+        </div>
+        <div class="highlight-card" style="background:var(--gold-pale);">
+          <div class="hc-icon">🛏</div>
+          <div class="hc-title">Short-Term Respite Housing</div>
+          <div class="hc-body">Temporary housing for members experiencing homelessness who need a stable recovery environment after hospital discharge.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <div class="callout-title">Authorization Required Before Service</div>
+          <div class="callout-text">No Community Supports service may begin until the MCP has issued an authorization. CBOs that deliver services before receiving MCP authorization risk non-reimbursement and compliance findings. Always confirm authorization status in the CalLINKS system before starting service delivery.</div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="card-label">Documentation Requirement</div>
+        <h3>Linking CS to the Care Plan</h3>
+        <p>Every Community Supports service delivered must be linked to the member's care plan. Documentation must show <strong>how the service addresses an identified need</strong> in the member's ECM Care Management Plan. Services delivered without a care plan linkage are a common audit finding.</p>
+      </div>
+
+      <div class="scenario-box" id="scenario-3">
+        <div class="scenario-label">🎯 Scenario Practice</div>
+        <h3>CS Authorization Timing</h3>
+        <p>A CBO housing navigator identifies a member who urgently needs Housing Transition Navigation. The member was just discharged from the hospital and is sleeping in their car. The CBO wants to begin services immediately. What should happen first?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-3', false, 'Incorrect. Even in urgent situations, MCP authorization must come before Community Supports services begin. Starting services without authorization creates a reimbursement and compliance risk for the CBO and CalLINKS.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">Begin HTN services immediately given the urgency, and request MCP authorization retroactively afterward.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-3', true, 'Correct! Even in urgent cases, the authorization must be requested and received before billable CS services begin. CalLINKS can support expedited authorization requests for high-acuity situations, but the authorization must precede service delivery.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">Submit an expedited authorization request to the MCP through CalLINKS, confirm authorization, and then begin HTN services. In the meantime, connect the member to emergency resources that do not require MCP authorization.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-3', false, 'Incorrect. The CBO cannot authorize its own Community Supports services. Only the MCP has the authority to issue service authorizations under CalAIM. Self-authorization would be a serious compliance violation.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">The CBO self-authorizes the service due to the emergency and documents the justification in the member record.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-3-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-3">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
+        </div>
+        <div class="kc-question">Which three Community Supports services make up the CalLINKS "Housing Trio"?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-3', false, 'Incorrect. Recuperative Care and Environmental Modifications are separate CS service types. The Housing Trio specifically refers to the three housing-focused services CalLINKS prioritizes.')">
+            <div class="kc-opt-letter">A</div>Recuperative Care, Housing Transition Navigation, and Environmental Modifications.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-3', true, 'Correct! The CalLINKS Housing Trio consists of Housing Transition Navigation (HTN), Housing Tenancy and Sustaining Services (HTS), and Short-Term Post-Hospitalization Housing (Respite). These three services are the primary focus of CalLINKS CS delivery.')">
+            <div class="kc-opt-letter">B</div>Housing Transition Navigation (HTN), Housing Tenancy and Sustaining Services (HTS), and Short-Term Post-Hospitalization Housing (Respite).
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-3', false, 'Incorrect. While some of these are valid CS types, Community Health Worker Services and Medically Supportive Food are not part of the Housing Trio. The Trio is specifically housing-focused.')">
+            <div class="kc-opt-letter">C</div>Community Health Worker Services, Housing Transition Navigation, and Medically Supportive Food.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-3', false, 'Incorrect. Sobering Centers and Caregiver Respite are separate CS service types. They are not part of the Housing Trio that CalLINKS focuses on.')">
+            <div class="kc-opt-letter">D</div>Sobering Centers, Housing Tenancy Sustaining, and Caregiver Respite.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-3-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-3" onclick="completeSection(3)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(2)">← Section 2</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(4)">Section 4: MCP Relationship →</button>
+      </div>
+    </div>
+
+    <!-- ── S4: MCP RELATIONSHIP ────── -->
+    <div class="section-pane" id="pane-4">
+      <div class="section-eyebrow"><span class="section-num">Section 4 of 8</span><span class="section-eyebrow-text">~10 Minutes</span></div>
+      <h1 class="section-h1">Managed Care Plan (MCP)<br>Relationship</h1>
+      <p class="section-sub">CalLINKS operates as a Community Care Hub (CCH) between MCPs and CBOs. Understanding this three-tier structure is essential for compliance and service delivery.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 4: Structural Overview</div>
+        <h3>The Three-Tier CalAIM Delivery Structure</h3>
+        <p>Under CalAIM, services flow through a defined chain: <strong>DHCS sets policy, MCPs manage delivery, and CBOs provide direct services</strong>. CalLINKS functions as the CCH (Community Care Hub) that sits between the MCP and the CBOs, providing coordination, oversight, training, and technology infrastructure.</p>
+        <ul>
+          <li><strong>MCPs oversee ECM/CS delivery</strong>: They authorize services, monitor performance, and report to DHCS</li>
+          <li><strong>CalLINKS as CCH</strong>: Acts as the intermediary, aggregating CBO capacity, managing contracts, providing technology (Sprite), and ensuring quality standards</li>
+          <li><strong>CBOs deliver direct services</strong>: Community-based organizations provide the on-the-ground housing navigation, care management, and support services to members</li>
+          <li><strong>Contract flow-down</strong>: MCP contract requirements flow from DHCS to MCPs, then from MCPs to CalLINKS, and from CalLINKS to CBOs</li>
+        </ul>
+      </div>
+
+      <div class="content-card">
+        <div class="card-label">Performance Oversight</div>
+        <h3>How CalLINKS is Measured by MCPs</h3>
+        <p>MCPs evaluate CalLINKS performance using metrics defined in contract agreements. These metrics cascade to CBOs through CalLINKS oversight processes.</p>
+        <ul>
+          <li><strong>Outreach timeliness</strong>: Time from referral receipt to first member contact</li>
+          <li><strong>Engagement rates</strong>: Percentage of referred members who consent and actively participate in ECM/CS</li>
+          <li><strong>Service delivery completion</strong>: Percentage of authorized services that are actually delivered and documented</li>
+          <li><strong>Closed-loop referral rates</strong>: Percentage of community referrals with confirmed service delivery outcomes</li>
+          <li><strong>Documentation compliance</strong>: Timeliness and completeness of clinical and service documentation</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-policy">
+        <div class="callout-icon">📋</div>
+        <div class="callout-body">
+          <div class="callout-title">Contract Flow-Down Principle</div>
+          <div class="callout-text">Every requirement in the MCP-to-CalLINKS contract flows down to CBOs. This means CBO staff are bound by the same documentation, timeliness, and reporting requirements as CalLINKS itself. When an MCP issues a corrective action to CalLINKS, it often originates from a CBO-level deficiency.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-4">
+        <div class="scenario-label">🎯 Scenario Practice</div>
+        <h3>MCP Performance Review</h3>
+        <p>During a quarterly review, the MCP flags that CalLINKS outreach timeliness has dropped below the contractual threshold. Investigation shows the delay originates at three CBOs that are not initiating contact within the required timeframe. As a CalLINKS coordinator, what is the appropriate response?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-4', false, 'Incorrect. The contract flow-down principle means CalLINKS is responsible for CBO performance. Telling the MCP to address CBOs directly undermines the CCH structure and CalLINKS\' role as the intermediary.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">Tell the MCP to contact the CBOs directly, since the delay is at the CBO level and not a CalLINKS issue.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-4', false, 'Incorrect. Terminating CBO contracts without first providing support and corrective action is not consistent with the CCH model. CalLINKS is responsible for building CBO capacity, not just enforcing penalties.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">Immediately terminate the contracts with the three underperforming CBOs and find replacements.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-4', true, 'Correct! CalLINKS owns the MCP relationship and is accountable for CBO performance. The proper response is to acknowledge the issue, investigate root causes at the CBO level, implement corrective actions with the CBOs, and report the remediation plan back to the MCP.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">Acknowledge the performance gap to the MCP, conduct root-cause analysis with the three CBOs, implement targeted corrective action plans, and report remediation progress back to the MCP on a defined timeline.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-4-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-4">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
+        </div>
+        <div class="kc-question">What is CalLINKS' role in the CalAIM delivery structure?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-4', false, 'Incorrect. CalLINKS does not deliver ECM services directly to members. That is the role of CBOs. CalLINKS coordinates and oversees the network of CBOs that deliver those services.')">
+            <div class="kc-opt-letter">A</div>CalLINKS is a direct ECM service provider that delivers care to members.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-4', false, 'Incorrect. CalLINKS does not authorize services. That authority belongs to the MCP. CalLINKS facilitates the authorization process and ensures CBO compliance.')">
+            <div class="kc-opt-letter">B</div>CalLINKS is the entity that authorizes ECM and Community Supports services.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-4', true, 'Correct! CalLINKS is a Community Care Hub (CCH) that serves as the intermediary between MCPs and CBOs. It coordinates CBO capacity, provides technology and training, manages quality oversight, and ensures contract compliance across the network.')">
+            <div class="kc-opt-letter">C</div>CalLINKS is a Community Care Hub (CCH) that coordinates between MCPs and CBOs, providing oversight, technology, training, and quality management.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-4', false, 'Incorrect. While CalLINKS reports data, its role is much broader than data reporting. It serves as the full operational intermediary between MCPs and CBOs.')">
+            <div class="kc-opt-letter">D</div>CalLINKS is a data reporting platform that sends CBO information to DHCS.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-4-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-4" onclick="completeSection(4)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(3)">← Section 3</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(5)">Section 5: DHCS Oversight →</button>
+      </div>
+    </div>
+
+    <!-- ── S5: DHCS OVERSIGHT ────────── -->
+    <div class="section-pane" id="pane-5">
+      <div class="section-eyebrow"><span class="section-num">Section 5 of 8</span><span class="section-eyebrow-text">~10 Minutes</span></div>
+      <h1 class="section-h1">DHCS Oversight<br>&amp; Compliance</h1>
+      <p class="section-sub">DHCS conducts audits, issues All Plan Letters (APLs), and monitors CalAIM implementation statewide. Understanding what auditors look for protects your organization.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 5: Audit Landscape</div>
+        <h3>What DHCS Audits Examine</h3>
+        <p>DHCS conducts regular audits of MCPs, which in turn audit their contracted providers, including CCHs like CalLINKS and the CBO network. Audits evaluate whether CalAIM program requirements are being met at every level.</p>
+        <ul>
+          <li><strong>Documentation completeness</strong>: Are all member records, care plans, and service notes complete and timely?</li>
+          <li><strong>Authorization compliance</strong>: Were services authorized before delivery? Are authorizations current?</li>
+          <li><strong>Timeliness standards</strong>: Are outreach, assessment, and service delivery occurring within required timeframes?</li>
+          <li><strong>Member consent records</strong>: Is documented consent on file for every ECM enrollment and information-sharing arrangement?</li>
+          <li><strong>Reporting accuracy</strong>: Does the data submitted to MCPs and DHCS match the underlying documentation?</li>
+        </ul>
+      </div>
+
+      <div class="content-card">
+        <div class="card-label">APL Compliance</div>
+        <h3>All Plan Letters (APLs) and CBO Impact</h3>
+        <p>DHCS communicates requirements to MCPs through <strong>All Plan Letters (APLs)</strong>. APLs are binding policy directives that MCPs must implement, and those requirements flow down to CalLINKS and CBOs.</p>
+        <ul>
+          <li><strong>APL 23-032</strong>: Defines ECM program requirements, including seven core services and Community Supports standards</li>
+          <li><strong>APL 21-017</strong>: Established CalAIM implementation timeline and initial ECM/CS rollout requirements</li>
+          <li><strong>APL 24-006</strong>: Updated reporting, data submission, and compliance monitoring standards for CalAIM programs</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <div class="callout-title">Common DHCS Audit Findings</div>
+          <div class="callout-text">The most frequent findings in DHCS audits of CalAIM providers include: missing or incomplete care management plans, services delivered without proper MCP authorization, outreach attempts that were not documented, consent forms that are expired or missing, and data reporting that does not match service records. CalLINKS proactively monitors for these issues through the Hub Oversight Dashboard.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-title">How CBOs Are Notified of Policy Changes</div>
+          <div class="callout-text">When DHCS issues a new APL or updates an existing one, MCPs communicate the changes to CalLINKS. CalLINKS then translates those requirements into CBO-level guidance, updates training materials, and distributes policy alerts through the CalLINKS communication channels. CBOs should never be surprised by a policy change during an audit.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-5">
+        <div class="scenario-label">🎯 Scenario Practice</div>
+        <h3>Preparing for an Audit</h3>
+        <p>Your CBO receives notice that the MCP will conduct a documentation audit next month, covering the last six months of ECM service records. Your supervisor asks you to prepare. What is the most important first step?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-5', false, 'Incorrect. Creating documentation after the fact to fill gaps is considered falsification. Auditors look at timestamp patterns and can identify retroactive entries. This approach creates a much larger compliance problem than the original gaps.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">Go through all member records and quickly backfill any missing documentation before the auditors arrive.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-5', false, 'Incorrect. While requesting an extension is sometimes possible, it does not address the underlying issue. Audit preparation should focus on reviewing current documentation and identifying gaps honestly, not delaying the process.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">Contact the MCP and request a delay, explaining that your team needs more time to prepare their files.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-5', true, 'Correct! The right approach is an honest self-assessment. Review records against the audit checklist, identify genuine gaps, document a corrective action plan for any deficiencies found, and present a transparent picture to the auditors. This demonstrates good faith and organizational maturity.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">Conduct an internal self-audit using the DHCS documentation checklist: review care plans, consent forms, outreach logs, and authorization records. Identify gaps honestly and develop a corrective action plan for any deficiencies found.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-5-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-5">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
+        </div>
+        <div class="kc-question">What is an All Plan Letter (APL)?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-5', true, 'Correct! APLs are binding policy directives issued by DHCS to all Managed Care Plans. They define program requirements, implementation timelines, and compliance standards that MCPs must follow, and those requirements flow down to CalLINKS and CBOs.')">
+            <div class="kc-opt-letter">A</div>A binding policy directive issued by DHCS to all Managed Care Plans, defining program requirements and compliance standards.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-5', false, 'Incorrect. APLs are not optional guidelines. They are binding directives that MCPs must implement. Non-compliance with APL requirements can result in corrective actions and financial penalties.')">
+            <div class="kc-opt-letter">B</div>An optional set of best-practice guidelines that MCPs may choose to follow.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-5', false, 'Incorrect. APLs are sent to MCPs, not directly to CBOs. CBOs receive APL requirements through the contract flow-down process, with CalLINKS translating the requirements into CBO-level guidance.')">
+            <div class="kc-opt-letter">C</div>A letter sent directly from DHCS to each CBO outlining their specific responsibilities.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-5', false, 'Incorrect. APLs are policy directives, not annual reports. DHCS uses separate reporting mechanisms for annual program performance reviews.')">
+            <div class="kc-opt-letter">D</div>An annual report that DHCS publishes summarizing CalAIM program performance.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-5-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-5" onclick="completeSection(5)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(4)">← Section 4</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(6)">Section 6: Data &amp; Reporting →</button>
+      </div>
+    </div>
+
+    <!-- ── S6: DATA & REPORTING ────── -->
+    <div class="section-pane" id="pane-6">
+      <div class="section-eyebrow"><span class="section-num">Section 6 of 8</span><span class="section-eyebrow-text">~10 Minutes</span></div>
+      <h1 class="section-h1">Data &amp; Reporting<br>Requirements</h1>
+      <p class="section-sub">CalAIM requires structured data reporting at every level. CBO data feeds into CalLINKS reporting, which feeds into MCP and DHCS reporting. Accuracy is non-negotiable.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 6: Reporting Chain</div>
+        <h3>What Data is Reported and To Whom</h3>
+        <p>CalAIM has a multi-level reporting structure. Each entity in the chain is responsible for accurate, timely submission of program data.</p>
+        <ul>
+          <li><strong>CBOs report to CalLINKS</strong>: Service delivery records, member encounter data, outreach logs, and documentation status through Sprite</li>
+          <li><strong>CalLINKS reports to MCPs</strong>: Aggregated performance data, enrollment and engagement metrics, service delivery rates, and quality indicators</li>
+          <li><strong>MCPs report to DHCS</strong>: Statewide program metrics, financial data, member outcomes, and compliance status</li>
+          <li><strong>DHCS reports to CMS</strong>: Federal reporting required under the CalAIM waiver agreement with the Centers for Medicare and Medicaid Services</li>
+        </ul>
+      </div>
+
+      <div class="content-card">
+        <div class="card-label">CBO Data Responsibilities</div>
+        <h3>How CBO Data Feeds Into CalLINKS Reporting</h3>
+        <p>Every piece of data a CBO enters into Sprite becomes part of the CalLINKS reporting pipeline. This includes member encounters, service notes, referral outcomes, and authorization tracking. Incomplete or inaccurate CBO data directly impacts CalLINKS performance metrics with the MCP.</p>
+        <ul>
+          <li><strong>Member encounter records</strong>: Date, type, duration, and outcome of every member interaction</li>
+          <li><strong>Service delivery documentation</strong>: What was delivered, when, and how it connects to the member's care plan</li>
+          <li><strong>Referral tracking</strong>: Closed-loop referral status from creation through confirmed delivery</li>
+          <li><strong>Timeliness data</strong>: Timestamps that demonstrate compliance with outreach, assessment, and service delivery timelines</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-policy">
+        <div class="callout-icon">📋</div>
+        <div class="callout-body">
+          <div class="callout-title">TEFCA/FHIR Interoperability (Awareness Level)</div>
+          <div class="callout-text">CalAIM is moving toward standardized health data exchange using TEFCA (Trusted Exchange Framework and Common Agreement) and FHIR (Fast Healthcare Interoperability Resources) standards. CBO staff should be aware that future data systems will need to support these interoperability frameworks, enabling seamless data sharing across healthcare providers, MCPs, and community organizations.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-6">
+        <div class="scenario-label">🎯 Scenario Practice</div>
+        <h3>Data Accuracy and Impact</h3>
+        <p>A CBO care worker completes a housing navigation session with a member but forgets to log the encounter in Sprite until a week later. When they do log it, they estimate the date and duration. How does this impact CalLINKS reporting?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-6', false, 'Incorrect. Late data entry with estimated dates creates significant problems. The timeliness metrics will not reflect actual performance, and auditors can flag estimated entries as unreliable documentation.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">It has no significant impact as long as the encounter is eventually recorded somewhere in the system.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-6', true, 'Correct! Delayed and estimated data entry directly impacts CalLINKS reporting accuracy. Timeliness metrics are distorted, audit trails are weakened, and the encounter may be flagged during compliance reviews. Data should be entered on the same day as the service whenever possible.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">It distorts timeliness metrics, weakens the audit trail, and may cause the encounter to be flagged during compliance reviews. CalLINKS reporting to the MCP is only as accurate as the source data from CBOs.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-6', false, 'Incorrect. While making a note is better than nothing, this approach normalizes delayed entry. The standard is same-day data entry. Supervisors should address the root cause, not just document the exception.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">It only matters if the encounter was a billable service. Non-billable interactions can be logged at any time without impact.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-6-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-6">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
+        </div>
+        <div class="kc-question">In the CalAIM reporting chain, who does CalLINKS report aggregated performance data to?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-6', false, 'Incorrect. CalLINKS does not report directly to DHCS. CalLINKS reports to the MCPs, which then report to DHCS. The reporting chain follows the contract structure.')">
+            <div class="kc-opt-letter">A</div>Directly to DHCS.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-6', true, 'Correct! CalLINKS reports aggregated performance data, enrollment metrics, service delivery rates, and quality indicators to the Managed Care Plans (MCPs). The MCPs then compile this with other provider data and report to DHCS.')">
+            <div class="kc-opt-letter">B</div>To the Managed Care Plans (MCPs).
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-6', false, 'Incorrect. CBOs report to CalLINKS, not the other way around. CalLINKS aggregates CBO data and reports upward to the MCPs.')">
+            <div class="kc-opt-letter">C</div>To the CBOs in the network.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-6', false, 'Incorrect. While CMS receives CalAIM data, that reporting is done by DHCS, not by CalLINKS directly. CalLINKS is several levels below CMS in the reporting chain.')">
+            <div class="kc-opt-letter">D</div>Directly to CMS (Centers for Medicare and Medicaid Services).
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-6-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-6" onclick="completeSection(6)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(5)">← Section 5</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(7)">Section 7: Member Rights →</button>
+      </div>
+    </div>
+
+    <!-- ── S7: MEMBER RIGHTS ────────── -->
+    <div class="section-pane" id="pane-7">
+      <div class="section-eyebrow"><span class="section-num">Section 7 of 8</span><span class="section-eyebrow-text">~10 Minutes</span></div>
+      <h1 class="section-h1">Member Rights<br>Under CalAIM</h1>
+      <p class="section-sub">CalAIM establishes strong protections for member autonomy. Every CBO staff member must understand and uphold these rights in daily practice.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 7: Member Autonomy</div>
+        <h3>Right to Choose or Decline</h3>
+        <p>CalAIM is built on a foundation of <strong>member choice and voluntary participation</strong>. Members have the right to accept or decline any ECM or Community Supports service at any time, without losing access to other Medi-Cal benefits.</p>
+        <ul>
+          <li><strong>ECM is voluntary</strong>: Members must give informed consent before enrollment. They may opt out at any time.</li>
+          <li><strong>Community Supports are voluntary</strong>: Members may decline specific CS services while accepting others.</li>
+          <li><strong>No penalty for declining</strong>: Declining ECM or CS does not affect the member's other Medi-Cal benefits.</li>
+          <li><strong>Re-enrollment is available</strong>: Members who decline may request enrollment later if they change their mind.</li>
+        </ul>
+      </div>
+
+      <div class="two-col">
+        <div class="content-card">
+          <div class="card-label">Grievance and Appeals</div>
+          <h3>Member Recourse Process</h3>
+          <p>Members have the right to file a <strong>grievance</strong> about the quality of services they receive, and an <strong>appeal</strong> if an ECM or CS service is denied, reduced, or terminated. CBO staff must know how to explain this process and connect members to the appropriate channels through the MCP.</p>
+        </div>
+        <div class="content-card">
+          <div class="card-label">Language Access</div>
+          <h3>Communication Requirements</h3>
+          <p>CBOs must provide services in the member's <strong>preferred language</strong>. This includes verbal interpretation during encounters and written materials in the member's primary language. Language access is not optional; it is a federally mandated requirement under CalAIM and Medi-Cal regulations.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <div class="callout-title">Language Access is a CBO Responsibility</div>
+          <div class="callout-text">CBOs cannot rely on members bringing their own interpreters (such as family members or children). Professional interpretation services must be available. CalLINKS provides access to telephonic interpretation services that CBO staff should use whenever the member's preferred language differs from the language of the care worker.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-7">
+        <div class="scenario-label">🎯 Scenario Practice</div>
+        <h3>Member Declining Services</h3>
+        <p>An ECM member tells you they want to stop receiving ECM services. They say they feel better and do not need the help anymore. They also ask if stopping ECM will affect their Medi-Cal coverage. What do you do?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-7', false, 'Incorrect. You cannot continue ECM services after a member has clearly expressed their desire to stop. ECM is voluntary, and continuing services against the member\'s wishes violates the consent requirement.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">Explain that ECM is a required program and the member should continue. Keep providing services as scheduled.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-7', true, 'Correct! You respect the member\'s autonomy, clearly explain that declining ECM will not affect their Medi-Cal benefits, document the conversation and their decision, and follow the established disenrollment process. You also let them know they can re-enroll if they change their mind later.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">Respect the member's decision. Clearly explain that stopping ECM will NOT affect their Medi-Cal benefits. Document the conversation and their decision. Follow the disenrollment process, and let them know they can re-enroll in the future if they wish.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-7', false, 'Incorrect. While referring to a supervisor for guidance can be appropriate in complex situations, the member\'s right to decline is clear and does not require supervisor approval. Delaying the response may feel dismissive to the member.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">Tell the member you need to check with your supervisor before they can stop, and schedule a follow-up meeting in two weeks.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-7-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-7">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
+        </div>
+        <div class="kc-question">A Medi-Cal member declines ECM services. What happens to their other Medi-Cal benefits?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-7', true, 'Correct! Declining ECM has no effect on the member\'s other Medi-Cal benefits. CalAIM participation is voluntary, and declining does not trigger any reduction in coverage or access to other services.')">
+            <div class="kc-opt-letter">A</div>Nothing changes. Declining ECM does not affect any other Medi-Cal benefits.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-7', false, 'Incorrect. Declining ECM has absolutely no impact on other Medi-Cal benefits. Members retain full access to all services they are otherwise eligible for. If a member is told otherwise, that is a compliance violation.')">
+            <div class="kc-opt-letter">B</div>They may lose access to some specialty Medi-Cal services.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-7', false, 'Incorrect. There is no waiting period imposed for declining ECM. Members can re-enroll at any time if they change their mind, and their other benefits continue uninterrupted.')">
+            <div class="kc-opt-letter">C</div>They must wait 90 days before they can access Community Supports.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-7', false, 'Incorrect. Declining ECM does not require MCP approval. The member has the unilateral right to decline or withdraw from ECM at any time.')">
+            <div class="kc-opt-letter">D</div>The MCP must approve the member's decision before benefits are adjusted.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-7-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-7" onclick="completeSection(7)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(6)">← Section 6</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(8)">Section 8: Compliance Risks →</button>
+      </div>
+    </div>
+
+    <!-- ── S8: COMPLIANCE RISKS ────── -->
+    <div class="section-pane" id="pane-8">
+      <div class="section-eyebrow"><span class="section-num">Section 8 of 8</span><span class="section-eyebrow-text">~10 Minutes</span></div>
+      <h1 class="section-h1">Compliance Risk Areas<br>&amp; Common Findings</h1>
+      <p class="section-sub">This final content section identifies the most frequent compliance failures in DHCS audits and explains how CalLINKS monitors and supports CBO compliance.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 8: Top 5 CBO Compliance Failures</div>
+        <h3>What DHCS Audits Find Most Often</h3>
+        <p>Across CalAIM audits statewide, five CBO-level compliance failures appear repeatedly. Every CBO in the CalLINKS network should treat these as priority areas for self-monitoring.</p>
+        <ul>
+          <li><strong>1. Incomplete or missing Care Management Plans</strong>: CMPs that lack required domains (physical, behavioral, social), are not updated after significant member changes, or are missing entirely</li>
+          <li><strong>2. Services delivered without MCP authorization</strong>: Community Supports services that began before the MCP issued an authorization, resulting in denied claims and compliance findings</li>
+          <li><strong>3. Undocumented outreach attempts</strong>: Outreach that was conducted but not logged in the system, meaning auditors treat it as if it never occurred</li>
+          <li><strong>4. Missing or expired member consent</strong>: Consent forms that were never obtained, have expired, or do not cover the specific information-sharing arrangement in use</li>
+          <li><strong>5. Data reporting discrepancies</strong>: Differences between what was reported to the MCP and what the underlying documentation actually shows</li>
+        </ul>
+      </div>
+
+      <div class="content-card">
+        <div class="card-label">Documentation Audit Checklist</div>
+        <h3>Pre-Audit Self-Review</h3>
+        <p>CBO staff should regularly verify the following for every active member in their caseload:</p>
+        <ul>
+          <li>Current, signed consent form on file (not expired)</li>
+          <li>Care Management Plan with all required domains completed</li>
+          <li>CMP updated within the last review period or after any significant change</li>
+          <li>All outreach attempts documented with date, method, and outcome</li>
+          <li>MCP authorization on file before first service delivery date</li>
+          <li>All encounters logged with accurate dates, duration, and service type</li>
+          <li>Closed-loop referral status current (no referrals open past threshold)</li>
+          <li>Language access documented (interpreter used or member confirmed English-proficient)</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-policy">
+        <div class="callout-icon">📋</div>
+        <div class="callout-body">
+          <div class="callout-title">CalLINKS Compliance Monitoring</div>
+          <div class="callout-text">CalLINKS monitors CBO compliance through the Hub Oversight Dashboard in Sprite. The dashboard tracks documentation completeness, timeliness metrics, referral closure rates, and authorization compliance. When a CBO falls below threshold on any metric, CalLINKS initiates a <strong>Corrective Action Plan (CAP)</strong> process that includes root-cause analysis, targeted training, and a defined remediation timeline.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-title">The CAP Process Is Supportive, Not Punitive</div>
+          <div class="callout-text">A Corrective Action Plan is designed to build CBO capacity and address systemic issues. CalLINKS provides training, technical assistance, and hands-on support during the CAP period. The goal is sustained compliance improvement, not punishment. CBOs that engage transparently with the CAP process typically see rapid, lasting improvements in their compliance metrics.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-8">
+        <div class="scenario-label">🎯 Scenario Practice</div>
+        <h3>Identifying a Compliance Gap</h3>
+        <p>During a routine review, a CalLINKS coordinator notices that a CBO has 15 active ECM members but only 9 have current Care Management Plans on file. The remaining 6 CMPs are either missing or have not been updated in over four months. What should happen next?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-8', false, 'Incorrect. A 40% CMP deficiency rate is a significant compliance gap. Waiting for the next quarterly review allows the problem to persist and increases audit risk for both the CBO and CalLINKS.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">Note the gap in the system and flag it for discussion at the next quarterly review meeting.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-8', true, 'Correct! A 40% CMP deficiency rate requires immediate action. CalLINKS should initiate a CAP with the CBO that includes a root-cause analysis (why are CMPs missing?), targeted remediation with specific deadlines for each missing CMP, and follow-up verification to confirm compliance.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">Initiate a Corrective Action Plan (CAP) with the CBO immediately. Conduct a root-cause analysis, set specific deadlines for completing and updating each missing CMP, and schedule follow-up verification within 30 days.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-8', false, 'Incorrect. Reassigning members does not address the root cause of the compliance gap and disrupts member care continuity. The first step should be correcting the issue at the CBO level, not removing members from their existing care relationships.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">Reassign the 6 members without CMPs to a different CBO that has better documentation practices.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-8-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-8">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text"><h4>Knowledge Check</h4><p>Final section check before assessment</p></div>
+        </div>
+        <div class="kc-question">When CalLINKS identifies a CBO compliance gap, what is the primary tool used to address it?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-8', false, 'Incorrect. While contract termination is a possible outcome for persistent non-compliance, it is a last resort. The primary tool is a Corrective Action Plan that supports the CBO in achieving compliance.')">
+            <div class="kc-opt-letter">A</div>Immediate contract termination.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-8', true, 'Correct! A Corrective Action Plan (CAP) is the primary compliance tool. It includes root-cause analysis, targeted remediation with specific timelines, and follow-up verification. The CAP process is designed to be supportive and build CBO capacity, not punitive.')">
+            <div class="kc-opt-letter">B</div>A Corrective Action Plan (CAP) with root-cause analysis, targeted remediation, and follow-up verification.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-8', false, 'Incorrect. While financial penalties exist in the broader MCP contract framework, they are not the primary tool CalLINKS uses. The CAP process emphasizes support and capacity building as the first response.')">
+            <div class="kc-opt-letter">C</div>Financial penalties deducted from the CBO's next payment.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-8', false, 'Incorrect. Reporting the CBO directly to DHCS bypasses the established chain of accountability. CalLINKS works with the CBO and reports to the MCP; the MCP reports to DHCS.')">
+            <div class="kc-opt-letter">D</div>Reporting the CBO directly to DHCS for investigation.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-8-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-8" onclick="completeSection(8)">Complete All 8 Sections &amp; Take Final Assessment →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(7)">← Section 7</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(9)">Final Assessment →</button>
+      </div>
+    </div>
+
+    <!-- ── S9: FINAL ASSESSMENT ────── -->
+    <div class="section-pane" id="pane-9">
+      <div class="section-eyebrow"><span class="section-num">Final Assessment</span><span class="section-eyebrow-text">~10 Minutes · 10 Questions</span></div>
+      <h1 class="section-h1">Module Assessment</h1>
+      <p class="section-sub">Answer all 10 questions. You need <strong>80% or higher (8/10)</strong> to receive your completion certificate. You may review section content before answering.</p>
+      <div class="section-divider"></div>
+
+      <div class="quiz-section" id="quizSection">
+        <div class="quiz-progress-bar-wrap">
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+          <div class="quiz-q-counter" id="quizCounter">Question 0 of 10</div>
+        </div>
+
+        <!-- Q1 -->
+        <div class="quiz-question-card active" id="qq-0">
+          <div class="quiz-q-tag">CalAIM Pillars</div>
+          <div class="quiz-q-text">CalAIM is built on two main pillars. Which of the following correctly identifies them?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 0, false)"><div class="kc-opt-letter">A</div>Medi-Cal expansion and hospital reform.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 0, true)"><div class="kc-opt-letter">B</div>ECM and Community Supports, plus the Organized Delivery System.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 0, false)"><div class="kc-opt-letter">C</div>DHCS enforcement and CBO licensing.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 0, false)"><div class="kc-opt-letter">D</div>Telehealth integration and value-based payment.</div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="quiz-question-card" id="qq-1">
+          <div class="quiz-q-tag">ECM Eligibility</div>
+          <div class="quiz-q-text">Which of the following is NOT one of the six ECM eligibility pathways defined by DHCS?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 1, false)"><div class="kc-opt-letter">A</div>Experiencing homelessness or at risk of homelessness.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 1, false)"><div class="kc-opt-letter">B</div>Justice-involved individuals transitioning from incarceration.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 1, true)"><div class="kc-opt-letter">C</div>Adults over age 65 with Medicare dual-eligibility.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 1, false)"><div class="kc-opt-letter">D</div>Children and youth in foster care or with complex needs.</div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="quiz-question-card" id="qq-2">
+          <div class="quiz-q-tag">CS Authorization</div>
+          <div class="quiz-q-text">When must MCP authorization be obtained for Community Supports services?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 2, true)"><div class="kc-opt-letter">A</div>Before any CS service delivery begins.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 2, false)"><div class="kc-opt-letter">B</div>Within 30 days after service delivery starts.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 2, false)"><div class="kc-opt-letter">C</div>Only for services exceeding $500 in value.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 2, false)"><div class="kc-opt-letter">D</div>Authorization is not required for Community Supports, only for ECM.</div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="quiz-question-card" id="qq-3">
+          <div class="quiz-q-tag">MCP Relationship</div>
+          <div class="quiz-q-text">What is CalLINKS' role in the CalAIM service delivery structure?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 3, false)"><div class="kc-opt-letter">A</div>CalLINKS is a direct ECM service provider.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 3, false)"><div class="kc-opt-letter">B</div>CalLINKS is the state agency that administers CalAIM.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 3, true)"><div class="kc-opt-letter">C</div>CalLINKS is a Community Care Hub (CCH) that coordinates between MCPs and CBOs.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 3, false)"><div class="kc-opt-letter">D</div>CalLINKS is a CBO that delivers housing services directly to members.</div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="quiz-question-card" id="qq-4">
+          <div class="quiz-q-tag">DHCS APL Compliance</div>
+          <div class="quiz-q-text">All Plan Letters (APLs) issued by DHCS are:</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 4, false)"><div class="kc-opt-letter">A</div>Optional guidance documents that MCPs may choose to follow.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 4, true)"><div class="kc-opt-letter">B</div>Binding policy directives that MCPs must implement, with requirements that flow down to CalLINKS and CBOs.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 4, false)"><div class="kc-opt-letter">C</div>Internal DHCS memos that do not affect CBO operations.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 4, false)"><div class="kc-opt-letter">D</div>Annual performance report cards sent to each CBO individually.</div>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="quiz-question-card" id="qq-5">
+          <div class="quiz-q-tag">Member Rights</div>
+          <div class="quiz-q-text">If a Medi-Cal member declines ECM services, what happens to their other Medi-Cal benefits?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 5, true)"><div class="kc-opt-letter">A</div>Nothing changes. Declining ECM has no effect on other Medi-Cal benefits.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 5, false)"><div class="kc-opt-letter">B</div>They lose access to Community Supports for 90 days.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 5, false)"><div class="kc-opt-letter">C</div>Their MCP must conduct a review before confirming the benefit reduction.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 5, false)"><div class="kc-opt-letter">D</div>They are automatically disenrolled from Medi-Cal managed care.</div>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="quiz-question-card" id="qq-6">
+          <div class="quiz-q-tag">Common Audit Findings</div>
+          <div class="quiz-q-text">Which of the following is one of the top five CBO compliance failures found in DHCS audits?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 6, false)"><div class="kc-opt-letter">A</div>CBO staff using personal cell phones for member outreach.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 6, false)"><div class="kc-opt-letter">B</div>Scheduling member appointments outside of business hours.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 6, true)"><div class="kc-opt-letter">C</div>Services delivered without MCP authorization on file.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 6, false)"><div class="kc-opt-letter">D</div>Using telehealth instead of in-person visits for ECM encounters.</div>
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="quiz-question-card" id="qq-7">
+          <div class="quiz-q-tag">CCH Role</div>
+          <div class="quiz-q-text">When an MCP issues a corrective action to CalLINKS for a performance deficiency, where does the issue often originate?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 7, false)"><div class="kc-opt-letter">A</div>At the DHCS level due to statewide policy changes.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 7, true)"><div class="kc-opt-letter">B</div>At the CBO level, since MCP contract requirements flow down through CalLINKS to CBOs.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 7, false)"><div class="kc-opt-letter">C</div>At the member level due to non-participation.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 7, false)"><div class="kc-opt-letter">D</div>At the CalLINKS technology platform (Sprite) level due to system errors.</div>
+          </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="quiz-question-card" id="qq-8">
+          <div class="quiz-q-tag">ECM Overview</div>
+          <div class="quiz-q-text">How does ECM differ from traditional case management?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 8, false)"><div class="kc-opt-letter">A</div>ECM only addresses medical needs, while case management covers social needs.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 8, false)"><div class="kc-opt-letter">B</div>ECM is phone-based only, while case management is in-person.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 8, true)"><div class="kc-opt-letter">C</div>ECM is more intensive, in-person-first, and whole-person, addressing clinical, behavioral, and social needs together.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 8, false)"><div class="kc-opt-letter">D</div>There is no meaningful difference; ECM is just the CalAIM name for case management.</div>
+          </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="quiz-question-card" id="qq-9">
+          <div class="quiz-q-tag">Data &amp; Reporting</div>
+          <div class="quiz-q-text">In the CalAIM reporting chain, CalLINKS reports aggregated performance data to:</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 9, false)"><div class="kc-opt-letter">A</div>Directly to DHCS.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 9, true)"><div class="kc-opt-letter">B</div>The Managed Care Plans (MCPs).</div>
+            <div class="kc-option" onclick="answerQuiz(this, 9, false)"><div class="kc-opt-letter">C</div>Directly to CMS (Centers for Medicare and Medicaid Services).</div>
+            <div class="kc-option" onclick="answerQuiz(this, 9, false)"><div class="kc-opt-letter">D</div>The CBOs in the CalLINKS network for self-reporting.</div>
+          </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div id="quizResults" style="display:none; animation: fadeIn .4s ease;">
+          <div class="results-card">
+            <div class="results-score-ring" id="scoreRing"></div>
+            <h2 id="resultsTitle"></h2>
+            <p class="results-sub" id="resultsSub"></p>
+            <div class="results-breakdown">
+              <div class="rb-item"><div class="rb-num" id="rb-correct"></div><div class="rb-label">Correct</div></div>
+              <div class="rb-item"><div class="rb-num" id="rb-incorrect"></div><div class="rb-label">Incorrect</div></div>
+              <div class="rb-item"><div class="rb-num" id="rb-score"></div><div class="rb-label">Score</div></div>
+            </div>
+            <div class="results-actions" id="resultsActions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── S10: CERTIFICATE ────────── -->
+    <div class="section-pane" id="pane-10">
+      <div class="section-eyebrow"><span class="section-num">Completion</span><span class="section-eyebrow-text">Module M02 Complete</span></div>
+      <h1 class="section-h1">Certificate of Completion</h1>
+      <p class="section-sub">Congratulations. You have successfully completed CalAIM Policy and Compliance. Your completion has been recorded.</p>
+      <div class="section-divider"></div>
+
+      <div class="cert-card fade-up" id="certCard">
+        <div class="cert-watermark">🎓</div>
+        <div class="cert-awarded">Certificate of Completion</div>
+        <div class="cert-name" id="certName">CalLINKS Training Center</div>
+        <div class="cert-desc">This certifies successful completion of the following training module with a passing score of 80% or above on the final assessment.</div>
+        <div class="cert-module">M02: CalAIM Policy &amp; Compliance</div>
+        <div class="cert-org">CalLINKS Pathways · Community Care Hub Training Program</div>
+        <div class="cert-meta">
+          <div class="cert-meta-item">
+            <div class="cert-meta-value" id="certDate"></div>
+            <div class="cert-meta-label">Completion Date</div>
+          </div>
+          <div class="cert-meta-item">
+            <div class="cert-meta-value" id="certScore"></div>
+            <div class="cert-meta-label">Assessment Score</div>
+          </div>
+          <div class="cert-meta-item">
+            <div class="cert-meta-value">~90 Min</div>
+            <div class="cert-meta-label">Duration</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:12px; justify-content:center; margin-top:24px; flex-wrap:wrap;">
+        <button onclick="window.print()" class="nav-btn nav-btn-primary" style="font-family:var(--font-body);">🖨 Print Certificate</button>
+        <a href="index.html" class="nav-btn" style="font-family:var(--font-body);">← Return to Training Hub</a>
+        <a href="dashboard.html" class="nav-btn" style="font-family:var(--font-body);">📊 View Dashboard</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────
+const SECTIONS = [
+  { id:0, title:'Introduction', time:'3 min', icon:'📖' },
+  { id:1, title:'Section 1: What is CalAIM?', time:'10 min', icon:'🏛' },
+  { id:2, title:'Section 2: ECM Overview', time:'12 min', icon:'🏥' },
+  { id:3, title:'Section 3: Community Supports', time:'12 min', icon:'🏠' },
+  { id:4, title:'Section 4: MCP Relationship', time:'10 min', icon:'🔗' },
+  { id:5, title:'Section 5: DHCS Oversight', time:'10 min', icon:'📋' },
+  { id:6, title:'Section 6: Data & Reporting', time:'10 min', icon:'📊' },
+  { id:7, title:'Section 7: Member Rights', time:'10 min', icon:'⚖' },
+  { id:8, title:'Section 8: Compliance Risks', time:'10 min', icon:'⚠' },
+  { id:9, title:'Final Assessment', time:'10 min', icon:'📝' },
+  { id:10, title:'Certificate', time:'', icon:'🎓' },
+];
+
+let currentSection = 0;
+let completed = new Set();
+let quizAnswers = new Array(10).fill(null);
+let quizCorrect = new Array(10).fill(false);
+let currentQuizQ = 0;
+let quizScore = 0;
+let startTime = Date.now();
+let timerInterval;
+
+// ── TIMER ─────────────────────────────────────────
+function startTimer() {
+  timerInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const m = Math.floor(elapsed / 60);
+    const s = elapsed % 60;
+    document.getElementById('timerDisplay').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  }, 1000);
+}
+
+// ── SIDEBAR ───────────────────────────────────────
+function buildSidebar() {
+  const nav = document.getElementById('sidebarNav');
+  nav.innerHTML = SECTIONS.map(s => `
+    <div class="sidebar-section-item ${s.id === currentSection ? 'active' : ''} ${completed.has(s.id) ? 'complete' : ''}"
+         id="nav-${s.id}" onclick="goToSection(${s.id})">
+      <div class="ssi-num">${completed.has(s.id) ? '✓' : s.icon}</div>
+      <div class="ssi-info">
+        <div class="ssi-title">${s.title}</div>
+        ${s.time ? `<div class="ssi-time">⏱ ${s.time}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateSidebarProgress() {
+  const pct = Math.round((completed.size / (SECTIONS.length - 1)) * 100);
+  document.getElementById('sidebarProgress').style.width = pct + '%';
+  document.getElementById('sidebarPct').textContent = pct + '%';
+  document.getElementById('sidebarSections').textContent = `${completed.size}/${SECTIONS.length - 1}`;
+}
+
+// ── NAVIGATION ────────────────────────────────────
+function goToSection(n) {
+  document.querySelectorAll('.section-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById(`pane-${n}`).classList.add('active');
+  currentSection = n;
+  buildSidebar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (n > 0 && n < 9) completed.add(0); // mark intro done when navigating past
+  updateSidebarProgress();
+}
+
+function completeSection(n) {
+  completed.add(n);
+  const btn = document.getElementById(`complete-${n}`);
+  if (btn) { btn.disabled = true; btn.textContent = '✓ Section Complete'; }
+  updateSidebarProgress();
+  buildSidebar();
+  setTimeout(() => goToSection(n + 1), 400);
+}
+
+// ── SCENARIOS ─────────────────────────────────────
+function checkScenario(el, scenarioId, isCorrect, feedback) {
+  const container = el.closest('.scenario-choices');
+  if (container.querySelector('.correct, .incorrect')) return; // already answered
+  container.querySelectorAll('.scenario-choice').forEach(c => {
+    c.onclick = null;
+    if (c !== el) c.classList.add('revealed-correct');
+  });
+  el.classList.add(isCorrect ? 'correct' : 'incorrect');
+  const fb = document.getElementById(scenarioId + '-feedback');
+  fb.className = 'scenario-feedback show ' + (isCorrect ? 'feedback-correct' : 'feedback-incorrect');
+  fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + feedback;
+}
+
+// ── KNOWLEDGE CHECKS ──────────────────────────────
+function checkKC(el, kcId, isCorrect, feedback) {
+  const container = el.closest('.kc-options');
+  if (container.querySelector('.correct, .incorrect')) return;
+  container.querySelectorAll('.kc-option').forEach(c => {
+    c.onclick = null;
+    if (c !== el) c.classList.add('revealed');
+  });
+  el.classList.add(isCorrect ? 'correct' : 'incorrect');
+  const fb = document.getElementById(kcId + '-feedback');
+  fb.className = 'kc-feedback show ' + (isCorrect ? 'kc-feedback-correct' : 'kc-feedback-incorrect');
+  fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + feedback;
+}
+
+// ── QUIZ ──────────────────────────────────────────
+function answerQuiz(el, qIndex, isCorrect) {
+  const card = el.closest('.quiz-question-card');
+  if (card.querySelector('.correct, .incorrect')) return;
+  card.querySelectorAll('.kc-option').forEach(c => {
+    c.onclick = null;
+    if (c !== el) c.classList.add('revealed');
+  });
+  el.classList.add(isCorrect ? 'correct' : 'incorrect');
+  quizAnswers[qIndex] = el;
+  quizCorrect[qIndex] = isCorrect;
+  if (isCorrect) quizScore++;
+
+  // Auto-advance after 1.2s
+  setTimeout(() => {
+    if (currentQuizQ < 9) {
+      currentQuizQ++;
+      card.classList.remove('active');
+      document.getElementById(`qq-${currentQuizQ}`).classList.add('active');
+      const pct = (currentQuizQ / 10) * 100;
+      document.getElementById('quizProgressFill').style.width = pct + '%';
+      document.getElementById('quizCounter').textContent = `Question ${currentQuizQ + 1} of 10`;
+    } else {
+      showQuizResults();
+    }
+  }, 1200);
+}
+
+function showQuizResults() {
+  document.getElementById('quizProgressFill').style.width = '100%';
+  document.getElementById('quizCounter').textContent = 'Complete';
+  const passed = quizScore >= 8;
+  const pct = (quizScore / 10) * 100;
+  const ring = document.getElementById('scoreRing');
+  ring.style.background = passed
+    ? `conic-gradient(#2E8B4A ${pct*3.6}deg, #E2E8F0 0deg)`
+    : `conic-gradient(#C0392B ${pct*3.6}deg, #E2E8F0 0deg)`;
+  ring.innerHTML = `<span style="font-size:28px; color:${passed ? '#2E8B4A' : '#C0392B'}">${quizScore}/10</span>`;
+  document.getElementById('resultsTitle').textContent = passed ? 'Congratulations!' : 'Keep Reviewing';
+  document.getElementById('resultsSub').textContent = passed
+    ? `You scored ${pct}%, above the 80% passing threshold. Your completion certificate is ready.`
+    : `You scored ${pct}%. You need 80% (8/10) to pass. Review the sections and try again.`;
+  document.getElementById('rb-correct').textContent = quizScore;
+  document.getElementById('rb-incorrect').textContent = 10 - quizScore;
+  document.getElementById('rb-score').textContent = pct + '%';
+  document.getElementById('resultsActions').innerHTML = passed
+    ? `<button onclick="goToSection(10); markComplete();" class="section-complete-btn" style="margin:0; max-width:280px; font-family:var(--font-body);">🎓 Get Certificate →</button>
+       <a href="index.html" class="nav-btn" style="font-family:var(--font-body);">Return to Hub</a>`
+    : `<button onclick="resetQuiz()" class="section-complete-btn" style="margin:0; max-width:280px; background:var(--navy); font-family:var(--font-body);">Retake Assessment →</button>
+       <button onclick="goToSection(1)" class="nav-btn" style="font-family:var(--font-body);">Review Content</button>`;
+  // Show results
+  document.querySelectorAll('.quiz-question-card').forEach(c => c.style.display = 'none');
+  document.getElementById('quizResults').style.display = 'block';
+}
+
+function resetQuiz() {
+  quizScore = 0; currentQuizQ = 0;
+  quizAnswers.fill(null); quizCorrect.fill(false);
+  document.getElementById('quizResults').style.display = 'none';
+  document.querySelectorAll('.quiz-question-card').forEach((c, i) => {
+    c.style.display = '';
+    c.classList.toggle('active', i === 0);
+    c.querySelectorAll('.kc-option').forEach(o => {
+      o.classList.remove('correct','incorrect','revealed');
+    });
+  });
+  document.getElementById('quizProgressFill').style.width = '0%';
+  document.getElementById('quizCounter').textContent = 'Question 1 of 10';
+  installQuizHandlers();
+}
+
+function installQuizHandlers() {
+  // Reinstall onclick handlers for quiz options
+  const correctAnswers = [1, 2, 0, 2, 1, 0, 2, 1, 2, 1]; // index of correct option (0-based) per question
+  document.querySelectorAll('.quiz-question-card').forEach((card, qi) => {
+    card.querySelectorAll('.kc-option').forEach((opt, oi) => {
+      opt.onclick = function() { answerQuiz(this, qi, oi === correctAnswers[qi]); };
+    });
+  });
+}
+
+function markComplete() {
+  // Save to localStorage
+  const elapsed = Math.floor((Date.now() - startTime) / 60000);
+  localStorage.setItem('callinks_module_M02_complete', 'true');
+  localStorage.setItem('callinks_module_M02_score', quizScore * 10);
+  localStorage.setItem('callinks_module_M02_date', new Date().toLocaleDateString());
+  // Cert details
+  document.getElementById('certDate').textContent = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+  document.getElementById('certScore').textContent = (quizScore * 10) + '%';
+  completed.add(9); completed.add(10);
+  updateSidebarProgress(); buildSidebar();
+}
+
+// ── INIT ──────────────────────────────────────────
+buildSidebar();
+startTimer();
+
+// Load saved state
+if (localStorage.getItem('callinks_module_M02_complete')) {
+  const score = localStorage.getItem('callinks_module_M02_score');
+  document.getElementById('certDate').textContent = localStorage.getItem('callinks_module_M02_date') || new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('certScore').textContent = score + '%';
+}
+</script>
+</body>
+</html>

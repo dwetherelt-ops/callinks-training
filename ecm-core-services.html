@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M01: ECM 7 Core Services | CalLINKS Training Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1B3A6B; --navy-deep: #112448; --navy-light: #243E75;
+  --teal: #2A8FA4; --teal-light: #3AAFCA; --teal-pale: #D6EEF3;
+  --gold: #E8A020; --gold-pale: #FEF3DC;
+  --green: #2E8B4A; --green-pale: #E4F4EB;
+  --red: #C0392B; --red-pale: #FDECEA;
+  --purple: #6D28D9; --purple-pale: #EDE9FE;
+  --white: #FFFFFF; --off-white: #F7F9FC;
+  --gray-100: #F1F4F8; --gray-200: #E2E8F0; --gray-400: #94A3B8; --gray-600: #64748B; --gray-800: #2D3748;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --shadow-sm: 0 1px 3px rgba(27,58,107,.08); --shadow-md: 0 4px 16px rgba(27,58,107,.12); --shadow-lg: 0 10px 40px rgba(27,58,107,.18);
+  --radius: 12px; --radius-lg: 20px;
+  --sidebar-w: 300px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--off-white); color: var(--gray-800); line-height: 1.65; overflow-x: hidden; }
+
+/* ── HEADER ─────────────────────── */
+.header {
+  background: var(--navy-deep); position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  border-bottom: 2px solid var(--teal); height: 56px;
+  display: flex; align-items: center; padding: 0 20px; gap: 16px;
+}
+.header-back {
+  display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,.6);
+  text-decoration: none; font-size: 13px; padding: 6px 10px; border-radius: 8px;
+  transition: all .2s; flex-shrink: 0;
+}
+.header-back:hover { background: rgba(255,255,255,.1); color: white; }
+.header-divider { width: 1px; height: 24px; background: rgba(255,255,255,.15); }
+.header-title { font-size: 14px; font-weight: 600; color: white; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-badge { background: rgba(42,143,164,.25); border: 1px solid rgba(42,143,164,.5); border-radius: 6px; padding: 3px 10px; font-size: 11px; color: var(--teal-light); font-weight: 600; flex-shrink: 0; }
+.header-timer {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.08); border-radius: 8px; padding: 5px 12px;
+  font-size: 13px; font-weight: 600; color: white; flex-shrink: 0;
+}
+.timer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+/* ── LAYOUT ─────────────────────── */
+.layout { display: flex; padding-top: 56px; min-height: 100vh; }
+
+/* ── SIDEBAR ────────────────────── */
+.sidebar {
+  width: var(--sidebar-w); flex-shrink: 0; position: fixed; top: 56px; bottom: 0; left: 0;
+  background: var(--navy); overflow-y: auto; display: flex; flex-direction: column;
+  transition: transform .3s;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.2); border-radius: 2px; }
+
+.sidebar-top { padding: 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.sidebar-module-name { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.sidebar-progress-track { height: 6px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+.sidebar-progress-fill { height: 100%; background: var(--teal-light); border-radius: 3px; transition: width .5s ease; }
+.sidebar-progress-text { font-size: 11px; color: rgba(255,255,255,.5); }
+
+.sidebar-sections { padding: 12px 0; flex: 1; }
+.sidebar-section-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 20px; cursor: pointer; transition: all .15s;
+  border-left: 3px solid transparent; position: relative;
+}
+.sidebar-section-item:hover { background: rgba(255,255,255,.05); }
+.sidebar-section-item.active { background: rgba(42,143,164,.15); border-left-color: var(--teal-light); }
+.sidebar-section-item.complete .ssi-num { background: var(--green); color: white; }
+.ssi-num {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; background: rgba(255,255,255,.12); color: rgba(255,255,255,.6);
+  transition: all .3s;
+}
+.sidebar-section-item.active .ssi-num { background: var(--teal); color: white; }
+.ssi-info { flex: 1; min-width: 0; }
+.ssi-title { font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.7); line-height: 1.3; }
+.sidebar-section-item.active .ssi-title { color: white; font-weight: 600; }
+.sidebar-section-item.complete .ssi-title { color: rgba(255,255,255,.5); }
+.ssi-time { font-size: 10.5px; color: rgba(255,255,255,.3); margin-top: 1px; }
+.ssi-check { font-size: 12px; }
+
+/* ── MAIN CONTENT ───────────────── */
+.main-content {
+  flex: 1; margin-left: var(--sidebar-w);
+  max-width: calc(100% - var(--sidebar-w)); padding: 36px;
+  min-height: calc(100vh - 56px);
+}
+
+/* ── SECTION SHELL ──────────────── */
+.section-pane { display: none; animation: fadeIn .3s ease; }
+.section-pane.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: none; } }
+
+/* ── SECTION HEADER ─────────────── */
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal-pale); border-radius: 20px; padding: 4px 14px;
+  margin-bottom: 14px;
+}
+.section-eyebrow-text { font-size: 11px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.5px; }
+.section-num { font-size: 14px; font-weight: 700; color: var(--teal); }
+.section-h1 { font-family: var(--font-display); font-size: 34px; color: var(--navy); line-height: 1.15; margin-bottom: 10px; }
+.section-sub { font-size: 15px; color: var(--gray-600); margin-bottom: 28px; max-width: 680px; }
+.section-divider { height: 3px; width: 60px; background: var(--teal); border-radius: 2px; margin-bottom: 28px; }
+
+/* ── CONTENT CARDS ──────────────── */
+.content-card {
+  background: white; border-radius: var(--radius); border: 1px solid var(--gray-200);
+  padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+}
+.card-label {
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--teal); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+}
+.card-label::before { content:''; width: 14px; height: 2px; background: var(--teal); border-radius: 1px; }
+.content-card h3 { font-family: var(--font-display); font-size: 20px; color: var(--navy); margin-bottom: 12px; }
+.content-card p { font-size: 14.5px; color: var(--gray-700); margin-bottom: 12px; line-height: 1.7; }
+.content-card p:last-child { margin-bottom: 0; }
+.content-card ul { padding-left: 0; list-style: none; }
+.content-card ul li {
+  padding: 7px 0 7px 24px; border-bottom: 1px solid var(--gray-100);
+  font-size: 14px; color: var(--gray-700); position: relative; line-height: 1.5;
+}
+.content-card ul li:last-child { border-bottom: none; }
+.content-card ul li::before { content:'→'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+
+/* ── 2-COL GRID ─────────────────── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+
+/* ── HIGHLIGHT CARD ─────────────── */
+.highlight-card {
+  border-radius: var(--radius); padding: 20px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.hc-icon { font-size: 28px; margin-bottom: 4px; }
+.hc-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+.hc-body { font-size: 13px; color: var(--gray-600); line-height: 1.55; }
+
+/* ── CALLOUT BOX ────────────────── */
+.callout {
+  border-radius: var(--radius); padding: 18px 20px;
+  display: flex; gap: 14px; margin-bottom: 20px;
+}
+.callout-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+.callout-body { flex: 1; }
+.callout-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.callout-text { font-size: 13.5px; line-height: 1.6; }
+.callout-policy { background: var(--teal-pale); }
+.callout-policy .callout-title { color: var(--teal); }
+.callout-policy .callout-text { color: var(--gray-700); }
+.callout-warning { background: var(--gold-pale); }
+.callout-warning .callout-title { color: #B8780A; }
+.callout-warning .callout-text { color: var(--gray-700); }
+.callout-tip { background: var(--green-pale); }
+.callout-tip .callout-title { color: var(--green); }
+.callout-tip .callout-text { color: var(--gray-700); }
+
+/* ── SCENARIO BOX ───────────────── */
+.scenario-box {
+  background: linear-gradient(135deg, #1B3A6B 0%, #1E5070 100%);
+  border-radius: var(--radius-lg); padding: 28px; margin-bottom: 20px; color: white;
+}
+.scenario-label { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal-light); margin-bottom: 12px; }
+.scenario-box h3 { font-family: var(--font-display); font-size: 20px; color: white; margin-bottom: 12px; }
+.scenario-box p { font-size: 14px; color: rgba(255,255,255,.8); margin-bottom: 14px; line-height: 1.65; }
+.scenario-choices { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.scenario-choice {
+  background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.15);
+  border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: all .2s;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.scenario-choice:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); }
+.scenario-choice.correct { background: rgba(46,139,74,.2); border-color: #2E8B4A; }
+.scenario-choice.incorrect { background: rgba(192,57,43,.2); border-color: var(--red); }
+.scenario-choice.revealed-correct { background: rgba(46,139,74,.15); border-color: rgba(46,139,74,.5); opacity:.6; }
+.choice-letter {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; transition: all .2s;
+}
+.scenario-choice.correct .choice-letter { background: var(--green); }
+.scenario-choice.incorrect .choice-letter { background: var(--red); }
+.choice-text { font-size: 13.5px; color: rgba(255,255,255,.85); line-height: 1.5; }
+.scenario-feedback {
+  margin-top: 16px; padding: 14px 16px; border-radius: 10px;
+  display: none; font-size: 13.5px; line-height: 1.6;
+}
+.scenario-feedback.show { display: block; }
+.feedback-correct { background: rgba(46,139,74,.2); border: 1px solid rgba(46,139,74,.4); color: #7DFFA8; }
+.feedback-incorrect { background: rgba(192,57,43,.2); border: 1px solid rgba(192,57,43,.4); color: #FFB3AC; }
+
+/* ── KNOWLEDGE CHECK ────────────── */
+.knowledge-check {
+  background: white; border-radius: var(--radius-lg);
+  border: 2px solid var(--navy); padding: 28px; margin-bottom: 20px;
+}
+.kc-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.kc-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.kc-header-text h4 { font-size: 16px; font-weight: 700; color: var(--navy); }
+.kc-header-text p { font-size: 12px; color: var(--gray-600); }
+.kc-question { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 16px; line-height: 1.5; }
+.kc-options { display: flex; flex-direction: column; gap: 10px; }
+.kc-option {
+  border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 13px 16px;
+  cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 12px;
+  font-size: 14px; color: var(--gray-700);
+}
+.kc-option:hover { border-color: var(--teal); background: var(--teal-pale); color: var(--navy); }
+.kc-option.selected { border-color: var(--navy); background: var(--teal-pale); color: var(--navy); font-weight: 600; }
+.kc-option.correct { border-color: var(--green); background: var(--green-pale); color: var(--green); font-weight: 600; }
+.kc-option.incorrect { border-color: var(--red); background: var(--red-pale); color: var(--red); }
+.kc-option.revealed { border-color: rgba(46,139,74,.3); background: rgba(46,139,74,.05); opacity:.6; }
+.kc-opt-letter { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--gray-600); transition: all .2s; }
+.kc-option.correct .kc-opt-letter { background: var(--green); color: white; }
+.kc-option.incorrect .kc-opt-letter { background: var(--red); color: white; }
+.kc-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13.5px; display: none; line-height: 1.6; }
+.kc-feedback.show { display: block; }
+.kc-feedback-correct { background: var(--green-pale); color: var(--green); }
+.kc-feedback-incorrect { background: var(--red-pale); color: var(--red); }
+
+/* ── COMPLETE BUTTON ────────────── */
+.section-complete-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 15px; border-radius: 12px; border: none;
+  background: var(--teal); color: white; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all .2s; margin-top: 8px;
+  font-family: var(--font-body);
+}
+.section-complete-btn:hover { background: var(--teal-light); transform: translateY(-1px); }
+.section-complete-btn:disabled { background: var(--green); cursor: default; transform: none; }
+
+/* ── NAV BUTTONS ────────────────── */
+.nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--gray-200); }
+.nav-btn {
+  display: flex; align-items: center; gap: 8px; padding: 11px 24px;
+  border-radius: 10px; border: 1.5px solid var(--gray-200); background: white;
+  font-size: 14px; font-weight: 600; color: var(--gray-700); cursor: pointer;
+  transition: all .2s; font-family: var(--font-body);
+}
+.nav-btn:hover { border-color: var(--teal); color: var(--teal); }
+.nav-btn-primary { background: var(--navy); color: white; border-color: var(--navy); }
+.nav-btn-primary:hover { background: var(--navy-light); color: white; border-color: var(--navy-light); }
+.nav-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* ── QUIZ SECTION ───────────────── */
+.quiz-section { max-width: 700px; }
+.quiz-header { text-align: center; margin-bottom: 36px; }
+.quiz-progress-bar-wrap { margin: 24px 0; }
+.quiz-progress-bar { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; }
+.quiz-progress-fill { height: 100%; background: var(--teal); transition: width .4s ease; }
+.quiz-q-counter { font-size: 12px; color: var(--gray-400); margin-top: 8px; text-align: right; }
+.quiz-question-card {
+  background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200);
+  padding: 28px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+  display: none;
+}
+.quiz-question-card.active { display: block; animation: fadeIn .3s ease; }
+.quiz-q-text { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 20px; line-height: 1.5; }
+.quiz-q-tag { display: inline-block; background: var(--teal-pale); color: var(--teal); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── RESULTS PAGE ───────────────── */
+.results-card {
+  background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200);
+  padding: 40px; text-align: center; box-shadow: var(--shadow-md); max-width: 600px; margin: 0 auto;
+}
+.results-score-ring {
+  width: 120px; height: 120px; margin: 0 auto 24px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; font-family: var(--font-display); font-size: 36px; font-weight: 700;
+  position: relative;
+}
+.results-card h2 { font-family: var(--font-display); font-size: 28px; color: var(--navy); margin-bottom: 8px; }
+.results-sub { font-size: 14px; color: var(--gray-600); margin-bottom: 28px; }
+.results-breakdown { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+.rb-item { background: var(--gray-100); border-radius: 10px; padding: 16px; }
+.rb-num { font-size: 26px; font-weight: 700; color: var(--navy); }
+.rb-label { font-size: 11px; color: var(--gray-600); margin-top: 4px; }
+.results-actions { display: flex; gap: 12px; justify-content: center; }
+
+/* ── CERT ───────────────────────── */
+.cert-card {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, #1E5070 100%);
+  border-radius: var(--radius-lg); padding: 48px; text-align: center; color: white;
+  position: relative; overflow: hidden; max-width: 640px; margin: 0 auto;
+  border: 2px solid rgba(42,143,164,.4);
+}
+.cert-card::before { content:''; position: absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background: rgba(255,255,255,.04); }
+.cert-card::after { content:''; position: absolute; bottom:-40px; left:-40px; width:140px; height:140px; border-radius:50%; background: rgba(42,143,164,.08); }
+.cert-watermark { font-size: 60px; margin-bottom: 16px; }
+.cert-awarded { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-light); margin-bottom: 12px; }
+.cert-name { font-family: var(--font-display); font-size: 32px; color: white; margin-bottom: 8px; }
+.cert-desc { font-size: 14px; color: rgba(255,255,255,.65); margin-bottom: 24px; line-height: 1.6; }
+.cert-module { font-size: 18px; font-weight: 700; color: var(--teal-light); margin-bottom: 4px; }
+.cert-org { font-size: 13px; color: rgba(255,255,255,.5); margin-bottom: 28px; }
+.cert-meta { display: flex; justify-content: center; gap: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); }
+.cert-meta-item { text-align: center; }
+.cert-meta-value { font-size: 14px; font-weight: 700; color: white; }
+.cert-meta-label { font-size: 10px; color: rgba(255,255,255,.4); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── INTRO SECTION ──────────────── */
+.intro-hero {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #1E5070 100%);
+  border-radius: var(--radius-lg); padding: 40px; color: white; margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.intro-hero::before { content:''; position:absolute; top:-20px; right:-20px; width:160px; height:160px; border-radius:50%; background:rgba(42,143,164,.1); }
+.intro-hero h1 { font-family: var(--font-display); font-size: 38px; color: white; margin-bottom: 12px; line-height: 1.1; }
+.intro-hero p { font-size: 15px; color: rgba(255,255,255,.75); max-width: 560px; margin-bottom: 24px; }
+.intro-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.intro-chip {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px; padding: 5px 14px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,.8);
+}
+.services-overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+.so-card {
+  background: white; border-radius: var(--radius); border: 1.5px solid var(--gray-200);
+  padding: 18px 14px; text-align: center; cursor: pointer; transition: all .2s;
+}
+.so-card:hover { border-color: var(--teal); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.so-num { font-family: var(--font-display); font-size: 28px; color: var(--teal); }
+.so-title { font-size: 12px; font-weight: 600; color: var(--navy); margin-top: 4px; line-height: 1.3; }
+
+/* Scrollbar */
+.sidebar::-webkit-scrollbar { width: 3px; }
+.main-content::-webkit-scrollbar { width: 5px; }
+.main-content::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 3px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-300px); width: 300px; }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; max-width: 100%; padding: 24px; }
+  .three-col { grid-template-columns: 1fr 1fr; }
+  .services-overview { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .two-col { grid-template-columns: 1fr; }
+  .three-col { grid-template-columns: 1fr; }
+  .results-breakdown { grid-template-columns: 1fr; }
+  .section-h1 { font-size: 26px; }
+}
+
+/* Transitions */
+.fade-up { animation: fadeIn .4s ease; }
+.chip-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px;
+  border-radius: 8px; border: 1.5px solid var(--teal); background: transparent;
+  color: var(--teal); font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all .2s; font-family: var(--font-body);
+}
+.chip-btn:hover { background: var(--teal); color: white; }
+.chip-btn.active { background: var(--teal); color: white; }
+</style>
+</head>
+<body>
+
+<!-- FIXED HEADER -->
+<header class="header">
+  <a href="index.html" class="header-back">← Training Hub</a>
+  <div class="header-divider"></div>
+  <div class="header-title">M01: ECM Foundations — 7 Core Services</div>
+  <div class="header-badge">Required · Phase 1</div>
+  <div class="header-timer">
+    <div class="timer-dot"></div>
+    <span id="timerDisplay">0:00</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-module-name">Module M01</div>
+      <div class="sidebar-progress-track">
+        <div class="sidebar-progress-fill" id="sidebarProgress" style="width:0%"></div>
+      </div>
+      <div class="sidebar-progress-text"><span id="sidebarPct">0%</span> complete · <span id="sidebarSections">0/10</span> sections</div>
+    </div>
+    <nav class="sidebar-sections" id="sidebarNav">
+      <!-- Injected by JS -->
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ── S0: INTRO ─────────────── -->
+    <div class="section-pane active" id="pane-0">
+      <div class="intro-hero fade-up">
+        <h1>ECM 7 Core Services</h1>
+        <p>This 60-minute training covers all seven core services required under California's Enhanced Care Management (ECM) program. You will learn program policy, service delivery standards, and real-world application scenarios aligned to DHCS requirements and CalAIM.</p>
+        <div class="intro-chips">
+          <span class="intro-chip">⏱ ~60 minutes</span>
+          <span class="intro-chip">📋 7 Service Modules</span>
+          <span class="intro-chip">✅ Knowledge Checks</span>
+          <span class="intro-chip">🎓 Certificate on Completion</span>
+          <span class="intro-chip">📄 DHCS APL 23-032 Aligned</span>
+        </div>
+      </div>
+
+      <div class="services-overview fade-up">
+        <div class="so-card" onclick="goToSection(1)"><div class="so-num">1</div><div class="so-title">Outreach &amp; Engagement</div></div>
+        <div class="so-card" onclick="goToSection(2)"><div class="so-num">2</div><div class="so-title">Assessment &amp; Care Plan</div></div>
+        <div class="so-card" onclick="goToSection(3)"><div class="so-num">3</div><div class="so-title">Enhanced Coordination</div></div>
+        <div class="so-card" onclick="goToSection(4)"><div class="so-num">4</div><div class="so-title">Health Promotion</div></div>
+        <div class="so-card" onclick="goToSection(5)"><div class="so-num">5</div><div class="so-title">Transitional Care</div></div>
+        <div class="so-card" onclick="goToSection(6)"><div class="so-num">6</div><div class="so-title">Member &amp; Family Supports</div></div>
+        <div class="so-card" onclick="goToSection(7)"><div class="so-num">7</div><div class="so-title">Community &amp; Social Services</div></div>
+        <div class="so-card" onclick="goToSection(8)" style="background:var(--teal-pale); border-color:var(--teal);"><div class="so-num" style="color:var(--navy);">📝</div><div class="so-title" style="color:var(--navy);">Final Assessment</div></div>
+      </div>
+
+      <div class="content-card fade-up">
+        <div class="card-label">Learning Objectives</div>
+        <h3>What You'll Know After This Module</h3>
+        <ul>
+          <li>Identify and describe all 7 ECM core service requirements under DHCS APL 23-032</li>
+          <li>Apply each service requirement to real member scenarios in the CalLINKS network</li>
+          <li>Understand documentation and timeliness standards for each service type</li>
+          <li>Distinguish ECM responsibilities from Community Supports and other Medi-Cal services</li>
+          <li>Recognize compliance risk areas in outreach, assessment, and coordination workflows</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-policy">
+        <div class="callout-icon">📋</div>
+        <div class="callout-body">
+          <div class="callout-title">Policy Reference</div>
+          <div class="callout-text">This module is aligned to <strong>DHCS APL 23-032</strong> (ECM Program Requirements). All seven core services covered here are mandated for ECM providers under CalAIM. The CalLINKS CCH requires all CBO staff delivering ECM to complete this training before serving members.</div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-btn" disabled>← Previous</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(1)">Begin Training →</button>
+      </div>
+    </div>
+
+    <!-- ── S1: OUTREACH ──────────── -->
+    <div class="section-pane" id="pane-1">
+      <div class="section-eyebrow"><span class="section-num">Service 1 of 7</span><span class="section-eyebrow-text">~7 Minutes</span></div>
+      <h1 class="section-h1">Outreach &amp; Engagement</h1>
+      <p class="section-sub">The first core service establishes how ECM providers initiate and sustain contact with eligible members. Every attempt matters — and must be documented.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Service 1 — Policy Requirement</div>
+        <h3>What the Standard Requires</h3>
+        <p>Outreach to eligible members must be initiated <strong>promptly</strong> and conducted using proactive, progressive, and efficient strategies to support timely engagement in ECM services.</p>
+        <ul>
+          <li><strong>Quick turnaround time</strong> — Outreach begins as soon as referral is received and confirmed eligible</li>
+          <li><strong>Accommodates member needs</strong> — Time, location, language, and communication preferences are honored</li>
+          <li><strong>Progressive strategies</strong> — If initial contact fails, escalating methods are applied (phone, letter, field visit)</li>
+          <li><strong>All attempts documented</strong> — Every outreach attempt is logged with date, method, and outcome in Sprite</li>
+          <li><strong>Safe and respectful environment</strong> — Diverse cultures, languages, and member trust are prioritized in all outreach</li>
+        </ul>
+      </div>
+
+      <div class="two-col">
+        <div class="content-card">
+          <div class="card-label">Key Requirement</div>
+          <h3>Documentation Standard</h3>
+          <p>DHCS requires that <strong>all outreach attempts</strong> — successful or not — are documented with: date and time, method used, outcome, and next planned step. Missing documentation is a common audit finding.</p>
+        </div>
+        <div class="content-card">
+          <div class="card-label">Timeliness Standard</div>
+          <h3>Initial Contact Timeline</h3>
+          <p>ECM providers must initiate outreach within the timeframes specified in the MCP contract. Typically, <strong>initial contact must be attempted within 3-5 business days</strong> of referral receipt. CalLINKS tracks this via the CLR dashboard.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-title">Best Practice — Progressive Outreach</div>
+          <div class="callout-text">A strong outreach sequence: (1) Warm call with introduction and purpose, (2) Follow-up call if no answer, (3) Text message if member has opted in, (4) Mailed letter with contact info, (5) Field visit if member is high-priority or unreachable. Each step documented in Sprite before the next is attempted.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-1">
+        <div class="scenario-label">🎯 Scenario Practice — Outreach</div>
+        <h3>What Would You Do?</h3>
+        <p>You receive a referral for Maria, a 67-year-old Medi-Cal member who has complex diabetes and housing instability. You call twice with no answer. She doesn't speak English as her primary language. What is your next step?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-1', false, 'Close is not quite right — while sending a letter is good, Spanish-language materials are critical for Maria. The documentation must also precede the letter.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">Send a standard English letter with your contact information and wait for her to call back.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-1', true, 'Correct! You document both call attempts first, then send a letter in Spanish (her primary language), and flag for a field visit given her high-need profile. This is progressive, documented, and culturally appropriate.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">Document both call attempts in Sprite, send a bilingual (Spanish/English) letter, and flag for a field visit given her high-complexity status.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-1', false, 'Incorrect. ECM providers cannot simply close a high-need referral after two unanswered calls. You must continue progressive outreach — especially for members with housing instability.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">Close the referral as "unable to reach" after the two attempts and notify the MCP.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-1-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-1">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text">
+            <h4>Knowledge Check</h4>
+            <p>Answer before advancing to the next section</p>
+          </div>
+        </div>
+        <div class="kc-question">Under DHCS requirements, which of the following BEST describes the documentation standard for outreach attempts?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-1', false, 'Incorrect. DHCS requires documentation of every attempt — not just successful contacts. Undocumented attempts are treated as if they did not occur during audits.')">
+            <div class="kc-opt-letter">A</div>Only successful contacts need to be documented in the member record.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-1', true, 'Correct! DHCS requires ALL outreach attempts to be documented with date, method, and outcome — regardless of whether contact was made. This is a common audit compliance point.')">
+            <div class="kc-opt-letter">B</div>All attempts — successful or not — must be documented with date, method, and outcome.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-1', false, 'Incorrect. Three attempts is a common misconception. The standard is progressive outreach with full documentation until contact is made or a formal closure reason is established.')">
+            <div class="kc-opt-letter">C</div>Documentation is only required after three failed attempts.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-1', false, 'Incorrect. Documentation is the responsibility of the ECM lead care manager, not the supervisor. The supervisor reviews it, but the manager maintains it.')">
+            <div class="kc-opt-letter">D</div>Documentation is the supervisor's responsibility, not the care manager's.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-1-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-1" onclick="completeSection(1)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(0)">← Introduction</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(2)">Service 2: Assessment →</button>
+      </div>
+    </div>
+
+    <!-- ── S2: ASSESSMENT ────────── -->
+    <div class="section-pane" id="pane-2">
+      <div class="section-eyebrow"><span class="section-num">Service 2 of 7</span><span class="section-eyebrow-text">~10 Minutes</span></div>
+      <h1 class="section-h1">Comprehensive Assessment &amp;<br>Care Management Plan</h1>
+      <p class="section-sub">The most complex core service: a thorough, collaborative assessment that drives every subsequent care decision. The Care Management Plan is a living document — not a one-time form.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Service 2 — Core Requirement</div>
+        <h3>The Care Management Plan (CMP)</h3>
+        <p>ECM providers must ensure a <strong>comprehensive assessment</strong> is conducted to develop, implement, and maintain a specialized, member-centered Care Management Plan tailored to each authorized member's unique needs. The CMP is developed in collaboration with the member and supporting parties.</p>
+        <p>Each CMP must outline: member <strong>strengths, risks, needs, and goals</strong>. It is reassessed at a clinically appropriate frequency based on changes in condition or progress.</p>
+      </div>
+
+      <div class="three-col">
+        <div class="highlight-card" style="background:var(--teal-pale);">
+          <div class="hc-icon">🏥</div>
+          <div class="hc-title">Physical &amp; Developmental Health</div>
+          <div class="hc-body">Chronic conditions, developmental needs, oral health, palliative care</div>
+        </div>
+        <div class="highlight-card" style="background:#EDE9FE;">
+          <div class="hc-icon">🧠</div>
+          <div class="hc-title">Mental Health &amp; SUD</div>
+          <div class="hc-body">Mental health diagnoses, dementia, substance use disorder treatment</div>
+        </div>
+        <div class="highlight-card" style="background:var(--green-pale);">
+          <div class="hc-icon">🏠</div>
+          <div class="hc-title">Social &amp; Community</div>
+          <div class="hc-body">Housing, LTSS, community-based services, social drivers of health</div>
+        </div>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <div class="callout-title">Common Compliance Gap</div>
+          <div class="callout-text">Many CBO audits flag CMPs that were created but never updated after initial assessment. DHCS requires reassessment at a <strong>clinically appropriate frequency</strong> — meaning when the member's condition changes OR at minimum intervals specified in the MCP contract. A static CMP is a compliance risk.</div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="card-label">In-Person vs. Telehealth</div>
+        <h3>Engagement Modalities</h3>
+        <p><strong>In-person engagement is prioritized</strong> under DHCS guidance, but innovative alternatives such as telehealth are available when preferred by the member or when in-person interaction is unavailable. The choice of modality must be documented in the CMP with member preference noted.</p>
+      </div>
+
+      <div class="knowledge-check" id="kc-2">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text">
+            <h4>Knowledge Check</h4>
+            <p>Answer before advancing</p>
+          </div>
+        </div>
+        <div class="kc-question">A member's housing situation becomes unstable three months after their initial CMP was completed. According to DHCS requirements, what should the ECM lead care manager do?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-2', false, 'Incorrect. Waiting until the annual review is not clinically appropriate when the member\'s circumstances have materially changed. DHCS requires reassessment when conditions change.')">
+            <div class="kc-opt-letter">A</div>Wait until the annual CMP review to update the housing goals.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-2', true, 'Correct! A significant change in the member\'s social circumstances — especially housing instability — triggers an immediate CMP reassessment. The plan is updated to address the new risk, and the change is documented.')">
+            <div class="kc-opt-letter">B</div>Initiate a CMP reassessment immediately due to the material change in the member's circumstances, and update the plan accordingly.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-2', false, 'Incorrect. The care manager is responsible for initiating the reassessment — not just documenting the change in a progress note. A full CMP update is required.')">
+            <div class="kc-opt-letter">C</div>Add a progress note about the housing issue but leave the CMP unchanged.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-2-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-2" onclick="completeSection(2)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(1)">← Service 1</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(3)">Service 3: Coordination →</button>
+      </div>
+    </div>
+
+    <!-- ── S3: COORDINATION ──────── -->
+    <div class="section-pane" id="pane-3">
+      <div class="section-eyebrow"><span class="section-num">Service 3 of 7</span><span class="section-eyebrow-text">~7 Minutes</span></div>
+      <h1 class="section-h1">Enhanced Coordination<br>of Care</h1>
+      <p class="section-sub">Every ECM member is supported by an active care team. The ECM lead care manager is the hub of that team — connecting providers, supporting appointments, and driving communication.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Service 3 — What Members Receive</div>
+        <h3>The Care Coordination Package</h3>
+        <p>Each member enrolled in ECM is equipped with a well-developed, actively tracked Care Management Plan, an assigned Primary Care Provider (PCP), and a Multi-Disciplinary Care Team. The ECM Lead Care Manager serves as the central coordinator.</p>
+        <ul>
+          <li><strong>Appointment scheduling assistance</strong> — Care manager supports booking and rescheduling across all care settings</li>
+          <li><strong>Transportation coordination</strong> — Links to NEMT and community transport where needed</li>
+          <li><strong>Medication review</strong> — Coordination with prescribers to review polypharmacy risks</li>
+          <li><strong>Critical appointment attendance</strong> — ECM staff may accompany member to high-stakes appointments</li>
+          <li><strong>Regular Care Team meetings</strong> — Scheduled to discuss member goals, needs, and progress</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-policy">
+        <div class="callout-icon">📋</div>
+        <div class="callout-body">
+          <div class="callout-title">Multi-Disciplinary Care Team</div>
+          <div class="callout-text">The care team typically includes: the ECM Lead Care Manager, the member's PCP, behavioral health providers, relevant specialists, community health workers, and family/support persons (with consent). CalLINKS tracks care team composition through Sprite's team configuration feature.</div>
+        </div>
+      </div>
+
+      <div class="knowledge-check" id="kc-3">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
+        </div>
+        <div class="kc-question">Who serves as the primary point of contact for an ECM member's care team coordination?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-3', false, 'Incorrect. While the PCP is a critical care team member, they are not the coordinator. ECM was designed to fill the coordination gap that PCPs often cannot address.')">
+            <div class="kc-opt-letter">A</div>The member's Primary Care Provider (PCP).
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-3', true, 'Correct! The ECM Lead Care Manager is the hub of all coordination activity. They maintain the CMP, facilitate team communication, and serve as the member\'s primary ECM contact.')">
+            <div class="kc-opt-letter">B</div>The ECM Lead Care Manager.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-3', false, 'Incorrect. Behavioral health staff are important team members, but the ECM Lead Care Manager coordinates across all disciplines — not a specific discipline.')">
+            <div class="kc-opt-letter">C</div>The behavioral health case manager.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-3-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-3" onclick="completeSection(3)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(2)">← Service 2</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(4)">Service 4: Health Promotion →</button>
+      </div>
+    </div>
+
+    <!-- ── S4: HEALTH PROMOTION ──── -->
+    <div class="section-pane" id="pane-4">
+      <div class="section-eyebrow"><span class="section-num">Service 4 of 7</span><span class="section-eyebrow-text">~7 Minutes</span></div>
+      <h1 class="section-h1">Health Promotion &amp;<br>Member Self-Management Support</h1>
+      <p class="section-sub">ECM is not just about managing crises. It builds member capacity to manage their own health — using evidence-based techniques and community resources.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Service 4 — Requirements</div>
+        <h3>Health Promotion Standards</h3>
+        <p>The ECM Lead Care Manager shall ensure Health Promotion services are integrated into care management, consistent with Population Health Management (PHM) and Behavioral Population Health Management (BPHM) requirements.</p>
+        <ul>
+          <li><strong>Encourage healthy behaviors</strong> — Support lifestyle choices that reduce chronic disease risk and improve outcomes</li>
+          <li><strong>Build on strengths</strong> — Asset-based approach that leverages existing member strengths and support networks</li>
+          <li><strong>Promote self-management skills</strong> — Teach members to track their own health indicators and manage conditions</li>
+          <li><strong>Provide health education</strong> — Culturally appropriate information on conditions, medications, and treatment options</li>
+          <li><strong>Evidence-based techniques</strong> — Motivational interviewing, shared decision-making, and behavior change frameworks</li>
+          <li><strong>Community resource linkage</strong> — Connect members to health programs, classes, and peer support</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">🎯</div>
+        <div class="callout-body">
+          <div class="callout-title">Motivational Interviewing in ECM</div>
+          <div class="callout-text">DHCS specifically references evidence-based engagement techniques — and motivational interviewing (MI) is the gold standard for ECM. MI training is required for ECM lead care managers (see Module M14). Key MI principles for ECM: express empathy, roll with resistance, support self-efficacy, develop discrepancy.</div>
+        </div>
+      </div>
+
+      <div class="knowledge-check" id="kc-4">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
+        </div>
+        <div class="kc-question">An ECM member tells you "I know I should stop smoking, but I've tried before and it never works." Using a Health Promotion approach, what is the MOST appropriate response?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-4', false, 'Incorrect. Dismissing the member\'s concern ("it will work this time") does not use an evidence-based technique and may damage trust. It ignores the member\'s prior experience.')">
+            <div class="kc-opt-letter">A</div>"Let me enroll you in a smoking cessation program — it will work this time."
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-4', false, 'Incorrect. Skipping the issue is not a health promotion approach. The member opened the door to this conversation — an ECM provider should explore it with curiosity, not avoidance.')">
+            <div class="kc-opt-letter">B</div>Move on — smoking is not an ECM priority if the member isn't interested.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-4', true, 'Correct! This is MI in action — acknowledging the member\'s experience, building on their prior attempts (a strength), and asking open-ended questions to explore ambivalence. You\'re building self-efficacy, not overriding autonomy.')">
+            <div class="kc-opt-letter">C</div>"It sounds like you've put real effort into this before. What worked in those attempts, even a little? I'd love to understand what you think might make a difference this time."
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-4-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-4" onclick="completeSection(4)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(3)">← Service 3</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(5)">Service 5: Transitional Care →</button>
+      </div>
+    </div>
+
+    <!-- ── S5: TRANSITIONAL CARE ── -->
+    <div class="section-pane" id="pane-5">
+      <div class="section-eyebrow"><span class="section-num">Service 5 of 7</span><span class="section-eyebrow-text">~7 Minutes</span></div>
+      <h1 class="section-h1">Comprehensive<br>Transitional Care</h1>
+      <p class="section-sub">Hospital readmissions and avoidable ER visits are a primary driver of Medi-Cal costs. ECM providers are on the front line of preventing them through proactive transitional planning.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Service 5 — Requirements</div>
+        <h3>Reducing Avoidable High-Cost Utilization</h3>
+        <p>The ECM Provider shall implement strategies to reduce avoidable hospitalizations, emergency department visits, and readmissions, and provide comprehensive transitional care for members experiencing or at risk of care transitions.</p>
+        <ul>
+          <li><strong>Proactive strategies</strong> — Develop proactive plans to reduce preventable high-cost services including ER and readmissions</li>
+          <li><strong>Risk identification</strong> — Identify risk factors and follow-up care needs to mitigate transition risk</li>
+          <li><strong>Transitional care planning</strong> — Structured plan activated when member is admitted, discharged, or transferred</li>
+          <li><strong>ADT awareness</strong> — Awareness of member admissions, discharges, and transfers through ADT feeds or notification systems</li>
+          <li><strong>Medication management</strong> — Support medication reconciliation and self-management during care transitions</li>
+        </ul>
+      </div>
+
+      <div class="two-col">
+        <div class="callout callout-warning" style="margin:0;">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-title">Compliance Alert: ADT Notifications</div>
+            <div class="callout-text">CalLINKS must have a process for receiving ADT (Admission, Discharge, Transfer) alerts for enrolled members. When Sprite receives an ADT notification, the ECM care manager must follow up within the timeframe specified in the MCP contract.</div>
+          </div>
+        </div>
+        <div class="callout callout-tip" style="margin:0;">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">Best Practice: Post-Discharge Contact</div>
+            <div class="callout-text">Studies consistently show that contact within 48-72 hours of hospital discharge dramatically reduces readmission risk. ECM providers should establish a standing protocol: ADT discharge alert → same-day care manager notification → contact within 48 hours → transition plan activated.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="knowledge-check" id="kc-5">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
+        </div>
+        <div class="kc-question">You receive an ADT notification that your ECM member was discharged from the hospital yesterday after a 3-day cardiac admission. What is your FIRST action?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-5', true, 'Correct! Contacting the member within 48 hours of discharge is the evidence-based standard for reducing readmission. You\'re also documenting this contact per the DHCS timeliness requirement.')">
+            <div class="kc-opt-letter">A</div>Contact the member (or family/support person) within 48 hours to review medications, follow-up appointments, and activate the transition plan.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-5', false, 'Incorrect. Waiting for the next scheduled visit is not an appropriate response to a hospital discharge for a high-need member. An ADT discharge triggers immediate outreach — not the regular schedule.')">
+            <div class="kc-opt-letter">B</div>Note the discharge in Sprite and continue with the next scheduled visit.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-5', false, 'Incorrect. Referring back to the hospital is not the ECM response here. The member has been discharged — your role is to support the transition to community, not return them to the acute setting.')">
+            <div class="kc-opt-letter">C</div>Refer the member back to the hospital outpatient care management department.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-5-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-5" onclick="completeSection(5)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(4)">← Service 4</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(6)">Service 6: Member & Family →</button>
+      </div>
+    </div>
+
+    <!-- ── S6: MEMBER/FAMILY ──────── -->
+    <div class="section-pane" id="pane-6">
+      <div class="section-eyebrow"><span class="section-num">Service 6 of 7</span><span class="section-eyebrow-text">~7 Minutes</span></div>
+      <h1 class="section-h1">Member &amp; Family<br>Supports</h1>
+      <p class="section-sub">ECM extends beyond the individual member to their support network — with important consent and documentation guardrails that protect member rights.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Service 6 — Requirements</div>
+        <h3>Engaging the Support Network</h3>
+        <p>The ECM Provider shall implement Member and Family Support activities to ensure the member and authorized support persons are informed, engaged, and equipped to support care planning, treatment adherence, and medication management.</p>
+        <ul>
+          <li><strong>Consent is mandatory</strong> — Family and support person participation only occurs with documented member consent and authorization</li>
+          <li><strong>Identify support persons</strong> — Ensure all required authorization is obtained and maintained in the member's record</li>
+          <li><strong>Primary point of contact</strong> — ECM Lead Care Manager serves as primary contact for both member AND support persons</li>
+          <li><strong>Education and information</strong> — Provide appropriate education to member AND support persons about health conditions, care instructions, and medication management</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <div class="callout-title">Critical Compliance Point: Consent Documentation</div>
+          <div class="callout-text">This is one of the most common audit findings: sharing member information with family or support persons without documented, current consent. <strong>Verbal consent is not sufficient.</strong> CalLINKS requires a signed authorization form, stored in Sprite, before any ECM staff shares protected health information with a third party — including family members.</div>
+        </div>
+      </div>
+
+      <div class="knowledge-check" id="kc-6">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
+        </div>
+        <div class="kc-question">A member's adult daughter calls you and says she's been helping her mother manage medications and wants an update on her mother's care plan. You know the daughter and she seems genuinely supportive. What should you do?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-6', false, 'Incorrect. Sharing care plan information with a family member without documented authorization is a HIPAA violation — regardless of how well you know the daughter or how supportive she appears.')">
+            <div class="kc-opt-letter">A</div>Share the care plan update — you know her and she is clearly supportive of her mother.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-6', true, 'Correct! You must first check the member\'s record for a valid authorization. If none exists, you explain the process, obtain the member\'s consent, and then engage the daughter appropriately. Member autonomy and HIPAA compliance are non-negotiable.')">
+            <div class="kc-opt-letter">B</div>Check the member record for a signed authorization form. If none exists, explain to the daughter that you need the member's consent first, and set up a time to complete the authorization with the member.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-6', false, 'Incorrect. Refusing all contact is not appropriate either. If the member provides consent, the daughter is an authorized support person and can receive relevant information. The issue is authorization — not refusal.')">
+            <div class="kc-opt-letter">C</div>Refuse all contact with family members — HIPAA prohibits any communication with third parties.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-6-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-6" onclick="completeSection(6)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(5)">← Service 5</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(7)">Service 7: Community Services →</button>
+      </div>
+    </div>
+
+    <!-- ── S7: COMMUNITY SERVICES ── -->
+    <div class="section-pane" id="pane-7">
+      <div class="section-eyebrow"><span class="section-num">Service 7 of 7</span><span class="section-eyebrow-text">~8 Minutes</span></div>
+      <h1 class="section-h1">Coordination of Community<br>&amp; Social Support Services</h1>
+      <p class="section-sub">ECM providers don't just identify social needs — they coordinate, refer, and follow up through the full Closed-Loop Referral process until the right action is confirmed at every step.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Service 7 — Requirements</div>
+        <h3>Social Needs Are Clinical Needs</h3>
+        <p>The ECM Provider shall identify, coordinate, and follow up on referrals to community and social support services to address members' clinical and social needs, including Social Drivers of Health (SDOH).</p>
+        <ul>
+          <li><strong>Determine appropriate services</strong> — Assess which community supports, public programs, and SDOH interventions align with the member's care plan</li>
+          <li><strong>Coordinate and refer</strong> — Link members to appropriate CBOs, public benefit programs, and CalAIM Community Supports — aligned to the CMP</li>
+          <li><strong>Closed-loop follow-up</strong> — Ensure the appropriate action is taken and confirmed at every step of the referral process</li>
+        </ul>
+      </div>
+
+      <div class="content-card">
+        <div class="card-label">Closed-Loop Referral (CLR)</div>
+        <h3>What "Closed-Loop" Means</h3>
+        <p>A referral is "closed" only when the ECM provider has <strong>confirmed</strong> that the referred service was actually delivered — not just that the referral was sent. DHCS and MCPs track CLR rates as a key ECM performance metric.</p>
+        <p>The CLR process: <strong>Referral Created → Sent to CBO → CBO Acknowledges → Service Delivered → ECM Confirms Outcome → Referral Closed</strong></p>
+        <p>CalLINKS tracks every step of this process in Sprite. The Hub Oversight Dashboard flags referrals that have been open for more than the specified number of days without a confirmed closure.</p>
+      </div>
+
+      <div class="scenario-box" id="scenario-7">
+        <div class="scenario-label">🎯 Scenario Practice — Community Services & CLR</div>
+        <h3>Real-World CLR Scenario</h3>
+        <p>You refer Marcus, an ECM member with housing instability, to a local housing navigator CBO in the CalLINKS network. Three weeks later, the referral still shows "Sent" in Sprite — no acknowledgment from the CBO. Marcus hasn't mentioned receiving any contact. What do you do?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-7', false, 'Incorrect. The CalLINKS CLR standard does not allow referrals to remain unacknowledged for three weeks. This is a flag that should trigger active follow-up, not passive waiting.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">Leave it open and wait another week — CBOs get busy and may just be delayed in updating Sprite.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-7', false, 'Incorrect. Closing the referral without confirmed service delivery is a CLR compliance failure. You cannot close a loop that was never confirmed closed.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">Close the referral as "service arranged" since you sent it three weeks ago and assume it was handled.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-7', true, 'Correct! This is exactly what closed-loop follow-up means. You contact the CBO directly, confirm status, re-engage Marcus, and update the Sprite referral record. If the CBO cannot fulfill, you escalate through CalLINKS and find an alternative — never leaving the member without a confirmed path.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">Contact the CBO directly to check status, update Marcus on what you find, and escalate through CalLINKS if the referral has fallen through. Update the Sprite record with all actions taken.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-7-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-7">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text"><h4>Knowledge Check</h4><p>Final section check before assessment</p></div>
+        </div>
+        <div class="kc-question">Under the CalLINKS CLR process, when is a community referral considered officially "closed"?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-7', false, 'Incorrect. Sending the referral is only the first step. A referral is not closed until service delivery is confirmed — "sending" is not "closing."')">
+            <div class="kc-opt-letter">A</div>When the ECM provider sends the referral to the CBO in Sprite.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-7', false, 'Incorrect. CBO acknowledgment is an important step, but it only means the CBO received the referral — not that the service was delivered. The loop is still open.')">
+            <div class="kc-opt-letter">B</div>When the CBO acknowledges receipt of the referral.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-7', true, 'Correct! The loop is only closed when the ECM provider has confirmed that the service was actually delivered to the member. This is the standard that DHCS and MCPs measure — and what the CalLINKS hub dashboard tracks.')">
+            <div class="kc-opt-letter">C</div>When the ECM provider confirms that the service was actually delivered and documents the outcome in the member's record.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-7-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-7" onclick="completeSection(7)">Mark All 7 Services Complete &amp; Take Final Assessment →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(6)">← Service 6</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(8)">Final Assessment →</button>
+      </div>
+    </div>
+
+    <!-- ── S8: FINAL ASSESSMENT ──── -->
+    <div class="section-pane" id="pane-8">
+      <div class="section-eyebrow"><span class="section-num">Final Assessment</span><span class="section-eyebrow-text">~5 Minutes · 10 Questions</span></div>
+      <h1 class="section-h1">Module Assessment</h1>
+      <p class="section-sub">Answer all 10 questions. You need <strong>80% or higher (8/10)</strong> to receive your completion certificate. You may review section content before answering.</p>
+      <div class="section-divider"></div>
+
+      <div class="quiz-section" id="quizSection">
+        <div class="quiz-progress-bar-wrap">
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+          <div class="quiz-q-counter" id="quizCounter">Question 0 of 10</div>
+        </div>
+
+        <!-- Q1 -->
+        <div class="quiz-question-card active" id="qq-0">
+          <div class="quiz-q-tag">Service 1 — Outreach</div>
+          <div class="quiz-q-text">Which of the following BEST describes the required approach to outreach under DHCS ECM standards?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 0, false)"><div class="kc-opt-letter">A</div>Outreach is conducted once — if no contact is made, the referral is returned to the MCP.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 0, true)"><div class="kc-opt-letter">B</div>Outreach must be proactive, progressive, and documented — using escalating strategies until contact is made.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 0, false)"><div class="kc-opt-letter">C</div>Outreach can be delegated to an administrative assistant as long as the care manager reviews it.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 0, false)"><div class="kc-opt-letter">D</div>Only phone outreach is compliant — field visits are not permitted for first contact.</div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="quiz-question-card" id="qq-1">
+          <div class="quiz-q-tag">Service 2 — Assessment</div>
+          <div class="quiz-q-text">The Care Management Plan (CMP) must be developed in collaboration with the member and should include:</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 1, false)"><div class="kc-opt-letter">A</div>Only the member's medical diagnoses and prescribed treatments.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 1, false)"><div class="kc-opt-letter">B</div>A diagnosis and medication list, completed by the PCP.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 1, true)"><div class="kc-opt-letter">C</div>Member strengths, risks, needs, and goals — covering physical, mental health, SUD, LTSS, housing, and social needs.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 1, false)"><div class="kc-opt-letter">D</div>A list of all Community Supports the member has used in the past 12 months.</div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="quiz-question-card" id="qq-2">
+          <div class="quiz-q-tag">Service 3 — Coordination</div>
+          <div class="quiz-q-text">The Multi-Disciplinary Care Team in ECM typically includes all of the following EXCEPT:</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 2, false)"><div class="kc-opt-letter">A</div>The ECM Lead Care Manager.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 2, false)"><div class="kc-opt-letter">B</div>The member's Primary Care Provider.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 2, false)"><div class="kc-opt-letter">C</div>Relevant behavioral health providers.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 2, true)"><div class="kc-opt-letter">D</div>The member's insurance billing coordinator.</div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="quiz-question-card" id="qq-3">
+          <div class="quiz-q-tag">Service 4 — Health Promotion</div>
+          <div class="quiz-q-text">Health Promotion services under ECM must be consistent with:</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 3, false)"><div class="kc-opt-letter">A</div>The member's personal health insurance plan requirements.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 3, true)"><div class="kc-opt-letter">B</div>PHM and BPHM (Population Health Management and Behavioral Population Health Management) requirements.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 3, false)"><div class="kc-opt-letter">C</div>The CBO's internal wellness program curriculum.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 3, false)"><div class="kc-opt-letter">D</div>The California Public Health Department's community guidelines only.</div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="quiz-question-card" id="qq-4">
+          <div class="quiz-q-tag">Service 5 — Transitional Care</div>
+          <div class="quiz-q-text">Under ECM transitional care requirements, ADT stands for:</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 4, false)"><div class="kc-opt-letter">A</div>Assessment, Documentation, Treatment.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 4, true)"><div class="kc-opt-letter">B</div>Admission, Discharge, Transfer.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 4, false)"><div class="kc-opt-letter">C</div>Authorization, Diagnosis, Transition.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 4, false)"><div class="kc-opt-letter">D</div>Acute, Discharge, Transition.</div>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="quiz-question-card" id="qq-5">
+          <div class="quiz-q-tag">Service 6 — Member & Family</div>
+          <div class="quiz-q-text">Before sharing a member's care information with a family member, the ECM provider MUST:</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 5, false)"><div class="kc-opt-letter">A</div>Get verbal consent from the member during a phone call.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 5, false)"><div class="kc-opt-letter">B</div>Confirm that the family member is a close relative (parent, spouse, or child).</div>
+            <div class="kc-option" onclick="answerQuiz(this, 5, true)"><div class="kc-opt-letter">C</div>Obtain and document a signed member authorization form, stored in the member's record in Sprite.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 5, false)"><div class="kc-opt-letter">D</div>Check with the supervisor — HIPAA decisions are above the care manager's authority.</div>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="quiz-question-card" id="qq-6">
+          <div class="quiz-q-tag">Service 7 — Community Services</div>
+          <div class="quiz-q-text">A Closed-Loop Referral (CLR) is considered "closed" when:</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 6, false)"><div class="kc-opt-letter">A</div>The ECM provider sends the referral to a CBO in Sprite.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 6, false)"><div class="kc-opt-letter">B</div>The CBO acknowledges receiving the referral within Sprite.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 6, false)"><div class="kc-opt-letter">C</div>30 days have passed since the referral was sent.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 6, true)"><div class="kc-opt-letter">D</div>The ECM provider confirms service delivery and documents the outcome in the member's record.</div>
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="quiz-question-card" id="qq-7">
+          <div class="quiz-q-tag">Cross-Service</div>
+          <div class="quiz-q-text">In-person engagement is described by DHCS as:</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 7, true)"><div class="kc-opt-letter">A</div>The prioritized modality — with telehealth available when in-person is not feasible or preferred by the member.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 7, false)"><div class="kc-opt-letter">B</div>Optional — all ECM services can be delivered via telehealth with no preference stated.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 7, false)"><div class="kc-opt-letter">C</div>Prohibited in rural areas — all ECM must be telehealth-based for distance compliance.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 7, false)"><div class="kc-opt-letter">D</div>Required for all 7 core services without exception.</div>
+          </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="quiz-question-card" id="qq-8">
+          <div class="quiz-q-tag">Service 2 — CMP</div>
+          <div class="quiz-q-text">When must a Care Management Plan (CMP) be reassessed?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 8, false)"><div class="kc-opt-letter">A</div>Only at the annual review, regardless of the member's condition changes.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 8, false)"><div class="kc-opt-letter">B</div>Every 30 days — DHCS requires monthly CMP reviews for all members.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 8, true)"><div class="kc-opt-letter">C</div>At a clinically appropriate frequency — including whenever there is a significant change in the member's condition or circumstances.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 8, false)"><div class="kc-opt-letter">D</div>Only when requested by the MCP or DHCS.</div>
+          </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="quiz-question-card" id="qq-9">
+          <div class="quiz-q-tag">Policy — ECM Overview</div>
+          <div class="quiz-q-text">SDOH stands for:</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 9, false)"><div class="kc-opt-letter">A</div>Systematic Delivery of Health Options.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 9, false)"><div class="kc-opt-letter">B</div>State Department of Health Operations.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 9, true)"><div class="kc-opt-letter">C</div>Social Drivers (or Determinants) of Health — non-medical factors that influence health outcomes.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 9, false)"><div class="kc-opt-letter">D</div>Shared Decision-making and Outreach Handbook.</div>
+          </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div id="quizResults" style="display:none; animation: fadeIn .4s ease;">
+          <div class="results-card">
+            <div class="results-score-ring" id="scoreRing"></div>
+            <h2 id="resultsTitle"></h2>
+            <p class="results-sub" id="resultsSub"></p>
+            <div class="results-breakdown">
+              <div class="rb-item"><div class="rb-num" id="rb-correct">—</div><div class="rb-label">Correct</div></div>
+              <div class="rb-item"><div class="rb-num" id="rb-incorrect">—</div><div class="rb-label">Incorrect</div></div>
+              <div class="rb-item"><div class="rb-num" id="rb-score">—</div><div class="rb-label">Score</div></div>
+            </div>
+            <div class="results-actions" id="resultsActions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── S9: CERTIFICATE ────────── -->
+    <div class="section-pane" id="pane-9">
+      <div class="section-eyebrow"><span class="section-num">Completion</span><span class="section-eyebrow-text">Module M01 Complete</span></div>
+      <h1 class="section-h1">🎓 Certificate of Completion</h1>
+      <p class="section-sub">Congratulations — you have successfully completed ECM Foundations: 7 Core Services. Your completion has been recorded.</p>
+      <div class="section-divider"></div>
+
+      <div class="cert-card fade-up" id="certCard">
+        <div class="cert-watermark">🎓</div>
+        <div class="cert-awarded">Certificate of Completion</div>
+        <div class="cert-name" id="certName">CalLINKS Training Center</div>
+        <div class="cert-desc">This certifies successful completion of the following training module with a passing score of 80% or above on the final assessment.</div>
+        <div class="cert-module">M01: ECM Foundations — 7 Core Services</div>
+        <div class="cert-org">CalLINKS Pathways · Community Care Hub Training Program</div>
+        <div class="cert-meta">
+          <div class="cert-meta-item">
+            <div class="cert-meta-value" id="certDate"></div>
+            <div class="cert-meta-label">Completion Date</div>
+          </div>
+          <div class="cert-meta-item">
+            <div class="cert-meta-value" id="certScore"></div>
+            <div class="cert-meta-label">Assessment Score</div>
+          </div>
+          <div class="cert-meta-item">
+            <div class="cert-meta-value">~60 Min</div>
+            <div class="cert-meta-label">Duration</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:12px; justify-content:center; margin-top:24px; flex-wrap:wrap;">
+        <button onclick="window.print()" class="nav-btn nav-btn-primary" style="font-family:var(--font-body);">🖨 Print Certificate</button>
+        <a href="index.html" class="nav-btn" style="font-family:var(--font-body);">← Return to Training Hub</a>
+        <a href="dashboard.html" class="nav-btn" style="font-family:var(--font-body);">📊 View Dashboard</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────
+const SECTIONS = [
+  { id:0, title:'Introduction', time:'3 min', icon:'📖' },
+  { id:1, title:'Service 1: Outreach & Engagement', time:'7 min', icon:'📡' },
+  { id:2, title:'Service 2: Assessment & CMP', time:'10 min', icon:'📋' },
+  { id:3, title:'Service 3: Care Coordination', time:'7 min', icon:'🔗' },
+  { id:4, title:'Service 4: Health Promotion', time:'7 min', icon:'💪' },
+  { id:5, title:'Service 5: Transitional Care', time:'7 min', icon:'🏥' },
+  { id:6, title:'Service 6: Member & Family', time:'7 min', icon:'👨‍👩‍👧' },
+  { id:7, title:'Service 7: Community Services', time:'8 min', icon:'🌐' },
+  { id:8, title:'Final Assessment', time:'5 min', icon:'📝' },
+  { id:9, title:'Certificate', time:'', icon:'🎓' },
+];
+
+let currentSection = 0;
+let completed = new Set();
+let quizAnswers = new Array(10).fill(null);
+let quizCorrect = new Array(10).fill(false);
+let currentQuizQ = 0;
+let quizScore = 0;
+let startTime = Date.now();
+let timerInterval;
+
+// ── TIMER ─────────────────────────────────────────
+function startTimer() {
+  timerInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const m = Math.floor(elapsed / 60);
+    const s = elapsed % 60;
+    document.getElementById('timerDisplay').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  }, 1000);
+}
+
+// ── SIDEBAR ───────────────────────────────────────
+function buildSidebar() {
+  const nav = document.getElementById('sidebarNav');
+  nav.innerHTML = SECTIONS.map(s => `
+    <div class="sidebar-section-item ${s.id === currentSection ? 'active' : ''} ${completed.has(s.id) ? 'complete' : ''}"
+         id="nav-${s.id}" onclick="goToSection(${s.id})">
+      <div class="ssi-num">${completed.has(s.id) ? '✓' : s.icon}</div>
+      <div class="ssi-info">
+        <div class="ssi-title">${s.title}</div>
+        ${s.time ? `<div class="ssi-time">⏱ ${s.time}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateSidebarProgress() {
+  const pct = Math.round((completed.size / (SECTIONS.length - 1)) * 100);
+  document.getElementById('sidebarProgress').style.width = pct + '%';
+  document.getElementById('sidebarPct').textContent = pct + '%';
+  document.getElementById('sidebarSections').textContent = `${completed.size}/${SECTIONS.length - 1}`;
+}
+
+// ── NAVIGATION ────────────────────────────────────
+function goToSection(n) {
+  document.querySelectorAll('.section-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById(`pane-${n}`).classList.add('active');
+  currentSection = n;
+  buildSidebar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (n > 0 && n < 8) completed.add(0); // mark intro done when navigating past
+  updateSidebarProgress();
+}
+
+function completeSection(n) {
+  completed.add(n);
+  const btn = document.getElementById(`complete-${n}`);
+  if (btn) { btn.disabled = true; btn.textContent = '✓ Section Complete'; }
+  updateSidebarProgress();
+  buildSidebar();
+  setTimeout(() => goToSection(n + 1), 400);
+}
+
+// ── SCENARIOS ─────────────────────────────────────
+function checkScenario(el, scenarioId, isCorrect, feedback) {
+  const container = el.closest('.scenario-choices');
+  if (container.querySelector('.correct, .incorrect')) return; // already answered
+  container.querySelectorAll('.scenario-choice').forEach(c => {
+    c.onclick = null;
+    if (c !== el) c.classList.add('revealed-correct');
+  });
+  el.classList.add(isCorrect ? 'correct' : 'incorrect');
+  const fb = document.getElementById(scenarioId + '-feedback');
+  fb.className = 'scenario-feedback show ' + (isCorrect ? 'feedback-correct' : 'feedback-incorrect');
+  fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + feedback;
+}
+
+// ── KNOWLEDGE CHECKS ──────────────────────────────
+function checkKC(el, kcId, isCorrect, feedback) {
+  const container = el.closest('.kc-options');
+  if (container.querySelector('.correct, .incorrect')) return;
+  container.querySelectorAll('.kc-option').forEach(c => {
+    c.onclick = null;
+    if (c !== el) c.classList.add('revealed');
+  });
+  el.classList.add(isCorrect ? 'correct' : 'incorrect');
+  const fb = document.getElementById(kcId + '-feedback');
+  fb.className = 'kc-feedback show ' + (isCorrect ? 'kc-feedback-correct' : 'kc-feedback-incorrect');
+  fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + feedback;
+}
+
+// ── QUIZ ──────────────────────────────────────────
+function answerQuiz(el, qIndex, isCorrect) {
+  const card = el.closest('.quiz-question-card');
+  if (card.querySelector('.correct, .incorrect')) return;
+  card.querySelectorAll('.kc-option').forEach(c => {
+    c.onclick = null;
+    if (c !== el) c.classList.add('revealed');
+  });
+  el.classList.add(isCorrect ? 'correct' : 'incorrect');
+  quizAnswers[qIndex] = el;
+  quizCorrect[qIndex] = isCorrect;
+  if (isCorrect) quizScore++;
+
+  // Auto-advance after 1.2s
+  setTimeout(() => {
+    if (currentQuizQ < 9) {
+      currentQuizQ++;
+      card.classList.remove('active');
+      document.getElementById(`qq-${currentQuizQ}`).classList.add('active');
+      const pct = (currentQuizQ / 10) * 100;
+      document.getElementById('quizProgressFill').style.width = pct + '%';
+      document.getElementById('quizCounter').textContent = `Question ${currentQuizQ + 1} of 10`;
+    } else {
+      showQuizResults();
+    }
+  }, 1200);
+}
+
+function showQuizResults() {
+  document.getElementById('quizProgressFill').style.width = '100%';
+  document.getElementById('quizCounter').textContent = 'Complete';
+  const passed = quizScore >= 8;
+  const pct = (quizScore / 10) * 100;
+  const ring = document.getElementById('scoreRing');
+  ring.style.background = passed
+    ? `conic-gradient(#2E8B4A ${pct*3.6}deg, #E2E8F0 0deg)`
+    : `conic-gradient(#C0392B ${pct*3.6}deg, #E2E8F0 0deg)`;
+  ring.innerHTML = `<span style="font-size:28px; color:${passed ? '#2E8B4A' : '#C0392B'}">${quizScore}/10</span>`;
+  document.getElementById('resultsTitle').textContent = passed ? '🎉 Congratulations!' : '📚 Keep Reviewing';
+  document.getElementById('resultsSub').textContent = passed
+    ? `You scored ${pct}% — above the 80% passing threshold. Your completion certificate is ready.`
+    : `You scored ${pct}%. You need 80% (8/10) to pass. Review the sections and try again.`;
+  document.getElementById('rb-correct').textContent = quizScore;
+  document.getElementById('rb-incorrect').textContent = 10 - quizScore;
+  document.getElementById('rb-score').textContent = pct + '%';
+  document.getElementById('resultsActions').innerHTML = passed
+    ? `<button onclick="goToSection(9); markComplete();" class="section-complete-btn" style="margin:0; max-width:280px; font-family:var(--font-body);">🎓 Get Certificate →</button>
+       <a href="index.html" class="nav-btn" style="font-family:var(--font-body);">Return to Hub</a>`
+    : `<button onclick="resetQuiz()" class="section-complete-btn" style="margin:0; max-width:280px; background:var(--navy); font-family:var(--font-body);">Retake Assessment →</button>
+       <button onclick="goToSection(1)" class="nav-btn" style="font-family:var(--font-body);">Review Content</button>`;
+  // Show results
+  document.querySelectorAll('.quiz-question-card').forEach(c => c.style.display = 'none');
+  document.getElementById('quizResults').style.display = 'block';
+}
+
+function resetQuiz() {
+  quizScore = 0; currentQuizQ = 0;
+  quizAnswers.fill(null); quizCorrect.fill(false);
+  document.getElementById('quizResults').style.display = 'none';
+  document.querySelectorAll('.quiz-question-card').forEach((c, i) => {
+    c.style.display = '';
+    c.classList.toggle('active', i === 0);
+    c.querySelectorAll('.kc-option').forEach(o => {
+      o.classList.remove('correct','incorrect','revealed');
+      o.onclick = function() { answerQuiz(this, i, this.querySelector('.kc-opt-letter').textContent === 'B' || this.querySelector('.kc-opt-letter').textContent === 'C'); };
+    });
+  });
+  document.getElementById('quizProgressFill').style.width = '0%';
+  document.getElementById('quizCounter').textContent = 'Question 1 of 10';
+  // Reinstall handlers
+  installQuizHandlers();
+}
+
+function installQuizHandlers() {
+  // Handlers are inline onclick — just reset class states
+}
+
+function markComplete() {
+  // Save to localStorage
+  const elapsed = Math.floor((Date.now() - startTime) / 60000);
+  localStorage.setItem('ecm_module_complete', 'true');
+  localStorage.setItem('ecm_module_score', quizScore * 10);
+  localStorage.setItem('ecm_module_date', new Date().toLocaleDateString());
+  // Cert details
+  document.getElementById('certDate').textContent = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+  document.getElementById('certScore').textContent = (quizScore * 10) + '%';
+  completed.add(8); completed.add(9);
+  updateSidebarProgress(); buildSidebar();
+}
+
+// ── INIT ──────────────────────────────────────────
+buildSidebar();
+startTimer();
+
+// Load saved state
+if (localStorage.getItem('ecm_module_complete')) {
+  const score = localStorage.getItem('ecm_module_score');
+  document.getElementById('certDate').textContent = localStorage.getItem('ecm_module_date') || new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('certScore').textContent = score + '%';
+}
+</script>
+</body>
+</html>

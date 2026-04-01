@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M03: Community Supports: Housing Trio | CalLINKS Training Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1B3A6B; --navy-deep: #112448; --navy-light: #243E75;
+  --teal: #2A8FA4; --teal-light: #3AAFCA; --teal-pale: #D6EEF3;
+  --gold: #E8A020; --gold-pale: #FEF3DC;
+  --green: #2E8B4A; --green-pale: #E4F4EB;
+  --red: #C0392B; --red-pale: #FDECEA;
+  --purple: #6D28D9; --purple-pale: #EDE9FE;
+  --white: #FFFFFF; --off-white: #F7F9FC;
+  --gray-100: #F1F4F8; --gray-200: #E2E8F0; --gray-400: #94A3B8; --gray-600: #64748B; --gray-800: #2D3748;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --shadow-sm: 0 1px 3px rgba(27,58,107,.08); --shadow-md: 0 4px 16px rgba(27,58,107,.12); --shadow-lg: 0 10px 40px rgba(27,58,107,.18);
+  --radius: 12px; --radius-lg: 20px;
+  --sidebar-w: 300px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--off-white); color: var(--gray-800); line-height: 1.65; overflow-x: hidden; }
+
+/* ── HEADER ─────────────────────── */
+.header {
+  background: var(--navy-deep); position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  border-bottom: 2px solid var(--teal); height: 56px;
+  display: flex; align-items: center; padding: 0 20px; gap: 16px;
+}
+.header-back {
+  display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,.6);
+  text-decoration: none; font-size: 13px; padding: 6px 10px; border-radius: 8px;
+  transition: all .2s; flex-shrink: 0;
+}
+.header-back:hover { background: rgba(255,255,255,.1); color: white; }
+.header-divider { width: 1px; height: 24px; background: rgba(255,255,255,.15); }
+.header-title { font-size: 14px; font-weight: 600; color: white; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-badge { background: rgba(42,143,164,.25); border: 1px solid rgba(42,143,164,.5); border-radius: 6px; padding: 3px 10px; font-size: 11px; color: var(--teal-light); font-weight: 600; flex-shrink: 0; }
+.header-timer {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.08); border-radius: 8px; padding: 5px 12px;
+  font-size: 13px; font-weight: 600; color: white; flex-shrink: 0;
+}
+.timer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+/* ── LAYOUT ─────────────────────── */
+.layout { display: flex; padding-top: 56px; min-height: 100vh; }
+
+/* ── SIDEBAR ────────────────────── */
+.sidebar {
+  width: var(--sidebar-w); flex-shrink: 0; position: fixed; top: 56px; bottom: 0; left: 0;
+  background: var(--navy); overflow-y: auto; display: flex; flex-direction: column;
+  transition: transform .3s;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.2); border-radius: 2px; }
+
+.sidebar-top { padding: 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.sidebar-module-name { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.sidebar-progress-track { height: 6px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+.sidebar-progress-fill { height: 100%; background: var(--teal-light); border-radius: 3px; transition: width .5s ease; }
+.sidebar-progress-text { font-size: 11px; color: rgba(255,255,255,.5); }
+
+.sidebar-sections { padding: 12px 0; flex: 1; }
+.sidebar-section-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 20px; cursor: pointer; transition: all .15s;
+  border-left: 3px solid transparent; position: relative;
+}
+.sidebar-section-item:hover { background: rgba(255,255,255,.05); }
+.sidebar-section-item.active { background: rgba(42,143,164,.15); border-left-color: var(--teal-light); }
+.sidebar-section-item.complete .ssi-num { background: var(--green); color: white; }
+.ssi-num {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; background: rgba(255,255,255,.12); color: rgba(255,255,255,.6);
+  transition: all .3s;
+}
+.sidebar-section-item.active .ssi-num { background: var(--teal); color: white; }
+.ssi-info { flex: 1; min-width: 0; }
+.ssi-title { font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.7); line-height: 1.3; }
+.sidebar-section-item.active .ssi-title { color: white; font-weight: 600; }
+.sidebar-section-item.complete .ssi-title { color: rgba(255,255,255,.5); }
+.ssi-time { font-size: 10.5px; color: rgba(255,255,255,.3); margin-top: 1px; }
+.ssi-check { font-size: 12px; }
+
+/* ── MAIN CONTENT ───────────────── */
+.main-content {
+  flex: 1; margin-left: var(--sidebar-w);
+  max-width: calc(100% - var(--sidebar-w)); padding: 36px;
+  min-height: calc(100vh - 56px);
+}
+
+/* ── SECTION SHELL ──────────────── */
+.section-pane { display: none; animation: fadeIn .3s ease; }
+.section-pane.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: none; } }
+
+/* ── SECTION HEADER ─────────────── */
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal-pale); border-radius: 20px; padding: 4px 14px;
+  margin-bottom: 14px;
+}
+.section-eyebrow-text { font-size: 11px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.5px; }
+.section-num { font-size: 14px; font-weight: 700; color: var(--teal); }
+.section-h1 { font-family: var(--font-display); font-size: 34px; color: var(--navy); line-height: 1.15; margin-bottom: 10px; }
+.section-sub { font-size: 15px; color: var(--gray-600); margin-bottom: 28px; max-width: 680px; }
+.section-divider { height: 3px; width: 60px; background: var(--teal); border-radius: 2px; margin-bottom: 28px; }
+
+/* ── CONTENT CARDS ──────────────── */
+.content-card {
+  background: white; border-radius: var(--radius); border: 1px solid var(--gray-200);
+  padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+}
+.card-label {
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--teal); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+}
+.card-label::before { content:''; width: 14px; height: 2px; background: var(--teal); border-radius: 1px; }
+.content-card h3 { font-family: var(--font-display); font-size: 20px; color: var(--navy); margin-bottom: 12px; }
+.content-card p { font-size: 14.5px; color: var(--gray-700); margin-bottom: 12px; line-height: 1.7; }
+.content-card p:last-child { margin-bottom: 0; }
+.content-card ul { padding-left: 0; list-style: none; }
+.content-card ul li {
+  padding: 7px 0 7px 24px; border-bottom: 1px solid var(--gray-100);
+  font-size: 14px; color: var(--gray-700); position: relative; line-height: 1.5;
+}
+.content-card ul li:last-child { border-bottom: none; }
+.content-card ul li::before { content:'\2192'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+
+/* ── 2-COL GRID ─────────────────── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+
+/* ── HIGHLIGHT CARD ─────────────── */
+.highlight-card {
+  border-radius: var(--radius); padding: 20px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.hc-icon { font-size: 28px; margin-bottom: 4px; }
+.hc-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+.hc-body { font-size: 13px; color: var(--gray-600); line-height: 1.55; }
+
+/* ── CALLOUT BOX ────────────────── */
+.callout {
+  border-radius: var(--radius); padding: 18px 20px;
+  display: flex; gap: 14px; margin-bottom: 20px;
+}
+.callout-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+.callout-body { flex: 1; }
+.callout-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.callout-text { font-size: 13.5px; line-height: 1.6; }
+.callout-policy { background: var(--teal-pale); }
+.callout-policy .callout-title { color: var(--teal); }
+.callout-policy .callout-text { color: var(--gray-700); }
+.callout-warning { background: var(--gold-pale); }
+.callout-warning .callout-title { color: #B8780A; }
+.callout-warning .callout-text { color: var(--gray-700); }
+.callout-tip { background: var(--green-pale); }
+.callout-tip .callout-title { color: var(--green); }
+.callout-tip .callout-text { color: var(--gray-700); }
+
+/* ── SCENARIO BOX ───────────────── */
+.scenario-box {
+  background: linear-gradient(135deg, #1B3A6B 0%, #1E5070 100%);
+  border-radius: var(--radius-lg); padding: 28px; margin-bottom: 20px; color: white;
+}
+.scenario-label { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal-light); margin-bottom: 12px; }
+.scenario-box h3 { font-family: var(--font-display); font-size: 20px; color: white; margin-bottom: 12px; }
+.scenario-box p { font-size: 14px; color: rgba(255,255,255,.8); margin-bottom: 14px; line-height: 1.65; }
+.scenario-choices { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.scenario-choice {
+  background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.15);
+  border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: all .2s;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.scenario-choice:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); }
+.scenario-choice.correct { background: rgba(46,139,74,.2); border-color: #2E8B4A; }
+.scenario-choice.incorrect { background: rgba(192,57,43,.2); border-color: var(--red); }
+.scenario-choice.revealed-correct { background: rgba(46,139,74,.15); border-color: rgba(46,139,74,.5); opacity:.6; }
+.choice-letter {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; transition: all .2s;
+}
+.scenario-choice.correct .choice-letter { background: var(--green); }
+.scenario-choice.incorrect .choice-letter { background: var(--red); }
+.choice-text { font-size: 13.5px; color: rgba(255,255,255,.85); line-height: 1.5; }
+.scenario-feedback {
+  margin-top: 16px; padding: 14px 16px; border-radius: 10px;
+  display: none; font-size: 13.5px; line-height: 1.6;
+}
+.scenario-feedback.show { display: block; }
+.feedback-correct { background: rgba(46,139,74,.2); border: 1px solid rgba(46,139,74,.4); color: #7DFFA8; }
+.feedback-incorrect { background: rgba(192,57,43,.2); border: 1px solid rgba(192,57,43,.4); color: #FFB3AC; }
+
+/* ── KNOWLEDGE CHECK ────────────── */
+.knowledge-check {
+  background: white; border-radius: var(--radius-lg);
+  border: 2px solid var(--navy); padding: 28px; margin-bottom: 20px;
+}
+.kc-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.kc-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.kc-header-text h4 { font-size: 16px; font-weight: 700; color: var(--navy); }
+.kc-header-text p { font-size: 12px; color: var(--gray-600); }
+.kc-question { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 16px; line-height: 1.5; }
+.kc-options { display: flex; flex-direction: column; gap: 10px; }
+.kc-option {
+  border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 13px 16px;
+  cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 12px;
+  font-size: 14px; color: var(--gray-700);
+}
+.kc-option:hover { border-color: var(--teal); background: var(--teal-pale); color: var(--navy); }
+.kc-option.selected { border-color: var(--navy); background: var(--teal-pale); color: var(--navy); font-weight: 600; }
+.kc-option.correct { border-color: var(--green); background: var(--green-pale); color: var(--green); font-weight: 600; }
+.kc-option.incorrect { border-color: var(--red); background: var(--red-pale); color: var(--red); }
+.kc-option.revealed { border-color: rgba(46,139,74,.3); background: rgba(46,139,74,.05); opacity:.6; }
+.kc-opt-letter { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--gray-600); transition: all .2s; }
+.kc-option.correct .kc-opt-letter { background: var(--green); color: white; }
+.kc-option.incorrect .kc-opt-letter { background: var(--red); color: white; }
+.kc-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13.5px; display: none; line-height: 1.6; }
+.kc-feedback.show { display: block; }
+.kc-feedback-correct { background: var(--green-pale); color: var(--green); }
+.kc-feedback-incorrect { background: var(--red-pale); color: var(--red); }
+
+/* ── COMPLETE BUTTON ────────────── */
+.section-complete-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 15px; border-radius: 12px; border: none;
+  background: var(--teal); color: white; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all .2s; margin-top: 8px;
+  font-family: var(--font-body);
+}
+.section-complete-btn:hover { background: var(--teal-light); transform: translateY(-1px); }
+.section-complete-btn:disabled { background: var(--green); cursor: default; transform: none; }
+
+/* ── NAV BUTTONS ────────────────── */
+.nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--gray-200); }
+.nav-btn {
+  display: flex; align-items: center; gap: 8px; padding: 11px 24px;
+  border-radius: 10px; border: 1.5px solid var(--gray-200); background: white;
+  font-size: 14px; font-weight: 600; color: var(--gray-700); cursor: pointer;
+  transition: all .2s; font-family: var(--font-body);
+}
+.nav-btn:hover { border-color: var(--teal); color: var(--teal); }
+.nav-btn-primary { background: var(--navy); color: white; border-color: var(--navy); }
+.nav-btn-primary:hover { background: var(--navy-light); color: white; border-color: var(--navy-light); }
+.nav-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* ── QUIZ SECTION ───────────────── */
+.quiz-section { max-width: 700px; }
+.quiz-header { text-align: center; margin-bottom: 36px; }
+.quiz-progress-bar-wrap { margin: 24px 0; }
+.quiz-progress-bar { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; }
+.quiz-progress-fill { height: 100%; background: var(--teal); transition: width .4s ease; }
+.quiz-q-counter { font-size: 12px; color: var(--gray-400); margin-top: 8px; text-align: right; }
+.quiz-question-card {
+  background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200);
+  padding: 28px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+  display: none;
+}
+.quiz-question-card.active { display: block; animation: fadeIn .3s ease; }
+.quiz-q-text { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 20px; line-height: 1.5; }
+.quiz-q-tag { display: inline-block; background: var(--teal-pale); color: var(--teal); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── RESULTS PAGE ───────────────── */
+.results-card {
+  background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200);
+  padding: 40px; text-align: center; box-shadow: var(--shadow-md); max-width: 600px; margin: 0 auto;
+}
+.results-score-ring {
+  width: 120px; height: 120px; margin: 0 auto 24px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; font-family: var(--font-display); font-size: 36px; font-weight: 700;
+  position: relative;
+}
+.results-card h2 { font-family: var(--font-display); font-size: 28px; color: var(--navy); margin-bottom: 8px; }
+.results-sub { font-size: 14px; color: var(--gray-600); margin-bottom: 28px; }
+.results-breakdown { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+.rb-item { background: var(--gray-100); border-radius: 10px; padding: 16px; }
+.rb-num { font-size: 26px; font-weight: 700; color: var(--navy); }
+.rb-label { font-size: 11px; color: var(--gray-600); margin-top: 4px; }
+.results-actions { display: flex; gap: 12px; justify-content: center; }
+
+/* ── CERT ───────────────────────── */
+.cert-card {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, #1E5070 100%);
+  border-radius: var(--radius-lg); padding: 48px; text-align: center; color: white;
+  position: relative; overflow: hidden; max-width: 640px; margin: 0 auto;
+  border: 2px solid rgba(42,143,164,.4);
+}
+.cert-card::before { content:''; position: absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background: rgba(255,255,255,.04); }
+.cert-card::after { content:''; position: absolute; bottom:-40px; left:-40px; width:140px; height:140px; border-radius:50%; background: rgba(42,143,164,.08); }
+.cert-watermark { font-size: 60px; margin-bottom: 16px; }
+.cert-awarded { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-light); margin-bottom: 12px; }
+.cert-name { font-family: var(--font-display); font-size: 32px; color: white; margin-bottom: 8px; }
+.cert-desc { font-size: 14px; color: rgba(255,255,255,.65); margin-bottom: 24px; line-height: 1.6; }
+.cert-module { font-size: 18px; font-weight: 700; color: var(--teal-light); margin-bottom: 4px; }
+.cert-org { font-size: 13px; color: rgba(255,255,255,.5); margin-bottom: 28px; }
+.cert-meta { display: flex; justify-content: center; gap: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); }
+.cert-meta-item { text-align: center; }
+.cert-meta-value { font-size: 14px; font-weight: 700; color: white; }
+.cert-meta-label { font-size: 10px; color: rgba(255,255,255,.4); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── INTRO SECTION ──────────────── */
+.intro-hero {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #1E5070 100%);
+  border-radius: var(--radius-lg); padding: 40px; color: white; margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.intro-hero::before { content:''; position:absolute; top:-20px; right:-20px; width:160px; height:160px; border-radius:50%; background:rgba(42,143,164,.1); }
+.intro-hero h1 { font-family: var(--font-display); font-size: 38px; color: white; margin-bottom: 12px; line-height: 1.1; }
+.intro-hero p { font-size: 15px; color: rgba(255,255,255,.75); max-width: 560px; margin-bottom: 24px; }
+.intro-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.intro-chip {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px; padding: 5px 14px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,.8);
+}
+.services-overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+.so-card {
+  background: white; border-radius: var(--radius); border: 1.5px solid var(--gray-200);
+  padding: 18px 14px; text-align: center; cursor: pointer; transition: all .2s;
+}
+.so-card:hover { border-color: var(--teal); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.so-num { font-family: var(--font-display); font-size: 28px; color: var(--teal); }
+.so-title { font-size: 12px; font-weight: 600; color: var(--navy); margin-top: 4px; line-height: 1.3; }
+
+/* Scrollbar */
+.sidebar::-webkit-scrollbar { width: 3px; }
+.main-content::-webkit-scrollbar { width: 5px; }
+.main-content::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 3px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-300px); width: 300px; }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; max-width: 100%; padding: 24px; }
+  .three-col { grid-template-columns: 1fr 1fr; }
+  .services-overview { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .two-col { grid-template-columns: 1fr; }
+  .three-col { grid-template-columns: 1fr; }
+  .results-breakdown { grid-template-columns: 1fr; }
+  .section-h1 { font-size: 26px; }
+}
+
+/* Transitions */
+.fade-up { animation: fadeIn .4s ease; }
+.chip-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px;
+  border-radius: 8px; border: 1.5px solid var(--teal); background: transparent;
+  color: var(--teal); font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all .2s; font-family: var(--font-body);
+}
+.chip-btn:hover { background: var(--teal); color: white; }
+.chip-btn.active { background: var(--teal); color: white; }
+</style>
+</head>
+<body>
+
+<!-- FIXED HEADER -->
+<header class="header">
+  <a href="index.html" class="header-back">← Training Hub</a>
+  <div class="header-divider"></div>
+  <div class="header-title">M03: Community Supports: Housing Trio</div>
+  <div class="header-badge">Required · Phase 1</div>
+  <div class="header-timer">
+    <div class="timer-dot"></div>
+    <span id="timerDisplay">0:00</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-module-name">Module M03</div>
+      <div class="sidebar-progress-track">
+        <div class="sidebar-progress-fill" id="sidebarProgress" style="width:0%"></div>
+      </div>
+      <div class="sidebar-progress-text"><span id="sidebarPct">0%</span> complete · <span id="sidebarSections">0/8</span> sections</div>
+    </div>
+    <nav class="sidebar-sections" id="sidebarNav">
+      <!-- Injected by JS -->
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ── S0: INTRO ─────────────── -->
+    <div class="section-pane active" id="pane-0">
+      <div class="intro-hero fade-up">
+        <h1>Community Supports: Housing Trio</h1>
+        <p>This 2-hour training covers the three housing-related Community Supports (CS) under CalAIM: Housing Transition Navigation (HTN), Housing Tenancy and Sustainment (HTS), and Short-Term Respite. You will learn eligibility, authorization, documentation, and Closed-Loop Referral (CLR) requirements for each service.</p>
+        <div class="intro-chips">
+          <span class="intro-chip">⏱ ~2 hours</span>
+          <span class="intro-chip">📋 6 Content Sections</span>
+          <span class="intro-chip">✅ Knowledge Checks</span>
+          <span class="intro-chip">🎓 Certificate on Completion</span>
+          <span class="intro-chip">📄 DHCS APL 21-017 Aligned</span>
+        </div>
+      </div>
+
+      <div class="services-overview fade-up">
+        <div class="so-card" onclick="goToSection(1)"><div class="so-num">1</div><div class="so-title">CS Under CalAIM</div></div>
+        <div class="so-card" onclick="goToSection(2)"><div class="so-num">2</div><div class="so-title">Housing Transition Navigation</div></div>
+        <div class="so-card" onclick="goToSection(3)"><div class="so-num">3</div><div class="so-title">Housing Tenancy &amp; Sustainment</div></div>
+        <div class="so-card" onclick="goToSection(4)"><div class="so-num">4</div><div class="so-title">Short-Term Respite</div></div>
+        <div class="so-card" onclick="goToSection(5)"><div class="so-num">5</div><div class="so-title">Authorization &amp; CLR</div></div>
+        <div class="so-card" onclick="goToSection(6)"><div class="so-num">6</div><div class="so-title">Documentation Standards</div></div>
+        <div class="so-card" onclick="goToSection(7)" style="background:var(--teal-pale); border-color:var(--teal);"><div class="so-num" style="color:var(--navy);">📝</div><div class="so-title" style="color:var(--navy);">Final Assessment</div></div>
+      </div>
+
+      <div class="content-card fade-up">
+        <div class="card-label">Learning Objectives</div>
+        <h3>What You Will Know After This Module</h3>
+        <ul>
+          <li>Define Community Supports under CalAIM and identify the 14 recognized CS service types</li>
+          <li>Describe the Housing Trio: Housing Transition Navigation (HTN), Housing Tenancy and Sustainment (HTS), and Short-Term Respite</li>
+          <li>Distinguish between HTN and HTS and determine when each applies to a member's situation</li>
+          <li>Explain the Managed Care Plan (MCP) authorization requirement for all CS services</li>
+          <li>Apply the Closed-Loop Referral (CLR) process to CS referrals from creation through confirmed closure</li>
+          <li>Identify documentation standards for CS encounters and common audit findings to avoid</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-policy">
+        <div class="callout-icon">📋</div>
+        <div class="callout-body">
+          <div class="callout-title">Policy Reference</div>
+          <div class="callout-text">This module is aligned to <strong>DHCS APL 21-017</strong> (Community Supports Policy). Community Supports are non-medical, housing-related services covered under CalAIM that require MCP authorization and CLR documentation. CalLINKS staff delivering CS services must complete this training before serving members.</div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-btn" disabled>← Previous</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(1)">Begin Training →</button>
+      </div>
+    </div>
+
+    <!-- ── S1: COMMUNITY SUPPORTS UNDER CALAIM ──────── -->
+    <div class="section-pane" id="pane-1">
+      <div class="section-eyebrow"><span class="section-num">Section 1 of 6</span><span class="section-eyebrow-text">~15 Minutes</span></div>
+      <h1 class="section-h1">Community Supports<br>Under CalAIM</h1>
+      <p class="section-sub">Community Supports (CS) are non-medical services that address the social drivers of health for Medi-Cal members. They are a distinct benefit category under CalAIM, separate from Enhanced Care Management (ECM).</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 1: Overview</div>
+        <h3>What Are Community Supports?</h3>
+        <p>Community Supports are medically appropriate and cost-effective alternatives to traditional medical services or settings. Under CalAIM, the California Department of Health Care Services (DHCS) has identified <strong>14 CS service types</strong> that Managed Care Plans (MCPs) may elect to offer to their members.</p>
+        <p>CS services are <strong>not entitlements</strong>. Each MCP decides which CS services to include in their benefit package. Members must meet eligibility criteria and receive MCP authorization before services can begin.</p>
+        <ul>
+          <li><strong>Housing Transition Navigation (HTN)</strong>: Helps members find and secure housing</li>
+          <li><strong>Housing Tenancy and Sustainment (HTS)</strong>: Helps members maintain housing stability</li>
+          <li><strong>Short-Term Respite</strong>: Temporary housing for members in crisis</li>
+          <li><strong>Day Habilitation Programs</strong>: Skill-building for members with developmental or intellectual needs</li>
+          <li><strong>Nursing Facility Transition/Diversion</strong>: Alternatives to institutional care placement</li>
+          <li><strong>Community Transition Services</strong>: Support moving from institutional to community settings</li>
+          <li><strong>Personal Care and Homemaker Services</strong>: Assistance with daily living activities</li>
+          <li><strong>Environmental Accessibility Adaptations</strong>: Home modifications for accessibility</li>
+          <li><strong>Medically Supportive Food/Meals/Nutrition</strong>: Nutritional support for members with medical needs</li>
+          <li><strong>Sobering Centers</strong>: Safe environments for individuals experiencing acute intoxication</li>
+          <li><strong>Recuperative Care (Medical Respite)</strong>: Post-acute care for members experiencing homelessness</li>
+          <li><strong>Medically Tailored Meals</strong>: Condition-specific meal services</li>
+          <li><strong>Asthma Remediation</strong>: Home-based interventions for asthma triggers</li>
+          <li><strong>Community Health Worker Services</strong>: Culturally appropriate outreach and navigation</li>
+        </ul>
+      </div>
+
+      <div class="three-col">
+        <div class="highlight-card" style="background:var(--teal-pale);">
+          <div class="hc-icon">🏠</div>
+          <div class="hc-title">Housing Transition Navigation</div>
+          <div class="hc-body">Finding and securing housing: search assistance, applications, move-in support</div>
+        </div>
+        <div class="highlight-card" style="background:var(--green-pale);">
+          <div class="hc-icon">🔑</div>
+          <div class="hc-title">Housing Tenancy &amp; Sustainment</div>
+          <div class="hc-body">Keeping housing stable: landlord mediation, independent living skills, benefits</div>
+        </div>
+        <div class="highlight-card" style="background:var(--gold-pale);">
+          <div class="hc-icon">🛏</div>
+          <div class="hc-title">Short-Term Respite</div>
+          <div class="hc-body">Crisis temporary housing: safe shelter during acute transitions</div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="card-label">CS vs ECM</div>
+        <h3>How Community Supports Relate to ECM</h3>
+        <p>ECM and CS are complementary but distinct CalAIM benefits. <strong>ECM is a care management service</strong> focused on coordination, assessment, and whole-person planning. <strong>CS are direct services</strong> that address specific social needs identified through the ECM care plan or other assessments.</p>
+        <p>A member enrolled in ECM may also receive CS services, but CS does not require ECM enrollment. Similarly, a member can receive ECM without any CS services. The key distinction: ECM coordinates, CS delivers.</p>
+      </div>
+
+      <div class="callout callout-policy">
+        <div class="callout-icon">📋</div>
+        <div class="callout-body">
+          <div class="callout-title">Policy: DHCS APL 21-017</div>
+          <div class="callout-text">APL 21-017 establishes the Community Supports framework under CalAIM. It defines the 14 service types, outlines MCP responsibilities for authorization and oversight, and sets documentation and reporting requirements. CalLINKS focuses on the <strong>Housing Trio</strong> because these are the most commonly authorized CS services for members in our network.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-1">
+        <div class="scenario-label">🎯 Scenario Practice: CS vs ECM</div>
+        <h3>What Would You Do?</h3>
+        <p>A new staff member asks you: "If a member is already enrolled in ECM and their care manager identified housing instability, does the ECM program automatically cover help finding an apartment?" How do you respond?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-1', false, 'Incorrect. ECM coordinates care but does not directly deliver housing services. The housing search assistance falls under Community Supports (HTN), which requires a separate MCP authorization.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">Yes, ECM covers all services the member needs, including housing search and placement.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-1', true, 'Correct! ECM identifies the need through the care plan, but housing search assistance is a Community Support (HTN) that requires its own MCP authorization. ECM coordinates; CS delivers the direct service.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">No. ECM identified the need, but housing search assistance is a Community Support called Housing Transition Navigation. It requires a separate MCP authorization before services can begin.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-1', false, 'Incorrect. While coordination is important, the care manager does not need to wait for a quarterly review. CS referrals should be initiated promptly when needs are identified, and they require MCP authorization regardless of timing.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">The care manager should wait until the next quarterly care plan review to determine if housing support is appropriate.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-1-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-1">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text">
+            <h4>Knowledge Check</h4>
+            <p>Answer before advancing to the next section</p>
+          </div>
+        </div>
+        <div class="kc-question">Which statement BEST describes the relationship between ECM and Community Supports under CalAIM?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-1', false, 'Incorrect. CS and ECM are separate CalAIM benefit categories. A member can receive CS without being enrolled in ECM, and an ECM member does not automatically receive CS.')">
+            <div class="kc-opt-letter">A</div>Community Supports are a required component of every ECM care plan.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-1', true, 'Correct! ECM is a care management service focused on coordination and planning. CS are direct services addressing specific social needs. They are complementary but distinct, each with their own authorization requirements.')">
+            <div class="kc-opt-letter">B</div>ECM coordinates care; CS delivers direct services. They are complementary but distinct benefits with separate authorization requirements.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-1', false, 'Incorrect. CS services do not replace ECM. They address different needs. ECM manages the whole-person care plan; CS addresses specific social service gaps like housing.')">
+            <div class="kc-opt-letter">C</div>Community Supports replace ECM once a member is stably housed.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-1', false, 'Incorrect. While MCPs authorize CS services, the services themselves are delivered by Community-Based Organizations (CBOs) like those in the CalLINKS network, not by the MCP directly.')">
+            <div class="kc-opt-letter">D</div>Community Supports are delivered directly by the MCP, not by CBOs.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-1-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-1" onclick="completeSection(1)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(0)">← Introduction</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(2)">Section 2: HTN →</button>
+      </div>
+    </div>
+
+    <!-- ── S2: HOUSING TRANSITION NAVIGATION ──────── -->
+    <div class="section-pane" id="pane-2">
+      <div class="section-eyebrow"><span class="section-num">Section 2 of 6</span><span class="section-eyebrow-text">~20 Minutes</span></div>
+      <h1 class="section-h1">Housing Transition<br>Navigation (HTN)</h1>
+      <p class="section-sub">HTN helps members who need housing find, apply for, and move into a stable living situation. It is the most commonly authorized CS service in the CalLINKS network.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 2: What HTN Covers</div>
+        <h3>Housing Transition Navigation Services</h3>
+        <p>HTN provides individualized support to help members experiencing homelessness or housing instability find and secure appropriate housing. Services begin after MCP authorization and continue through successful move-in.</p>
+        <ul>
+          <li><strong>Housing needs assessment</strong>: Evaluate the member's preferences, barriers, income, and location needs</li>
+          <li><strong>Housing search assistance</strong>: Identify available units, contact landlords, schedule viewings</li>
+          <li><strong>Application support</strong>: Help members complete rental applications, gather required documents, and address background check concerns</li>
+          <li><strong>Move-in coordination</strong>: Arrange move-in logistics, utility setup, and initial supplies</li>
+          <li><strong>Benefit and subsidy navigation</strong>: Connect members to housing vouchers, rental assistance, and deposit programs</li>
+          <li><strong>Landlord engagement</strong>: Build relationships with landlords willing to work with members who have complex histories</li>
+        </ul>
+      </div>
+
+      <div class="two-col">
+        <div class="content-card">
+          <div class="card-label">Eligibility</div>
+          <h3>Who Qualifies for HTN?</h3>
+          <p>Members must meet the MCP's eligibility criteria, which typically include: <strong>current homelessness or imminent risk of homelessness</strong>, a Medi-Cal managed care enrollment, and a determination that HTN services are medically appropriate and cost-effective. The MCP must authorize HTN before services begin.</p>
+        </div>
+        <div class="content-card">
+          <div class="card-label">Timeline Expectations</div>
+          <h3>From Referral to Placement</h3>
+          <p>HTN is not an emergency intervention. Typical timelines from referral to housing placement range from <strong>30 to 120 days</strong> depending on market conditions, member barriers, and subsidy availability. All outreach and search activities must be documented in Sprite throughout the process.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <div class="callout-title">Common Compliance Gap: Documentation During Search</div>
+          <div class="callout-text">A frequent audit finding is that HTN staff document the outcome (member housed) but not the process. <strong>Every housing search activity must be documented</strong>: units identified, viewings attended, applications submitted, landlord responses received, and barriers encountered. Undocumented activities are treated as if they did not occur.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-title">Best Practice: Sprite Documentation for HTN</div>
+          <div class="callout-text">Use the HTN service template in Sprite for every encounter. Record: date of activity, type of activity (search, application, landlord contact), outcome, next steps planned, and any barriers identified. This creates the audit trail that DHCS and MCPs require for CS services.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-2">
+        <div class="scenario-label">🎯 Scenario Practice: HTN</div>
+        <h3>What Would You Do?</h3>
+        <p>James is a 45-year-old member experiencing homelessness. His ECM care manager submits an HTN referral. You receive the authorized referral and call James to begin the housing search. He tells you he was evicted two years ago and has a felony conviction, and he is worried no landlord will accept him. What is your first step?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-2', false, 'Incorrect. Telling James his situation is too complex would abandon the member. HTN exists specifically to help members with barriers like eviction history and criminal records navigate the housing search process.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">Explain to James that his background issues make housing placement unlikely and suggest he focus on other goals first.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-2', true, 'Correct! You complete a thorough housing needs assessment, document his barriers (eviction history, felony conviction), and develop a targeted search strategy. This includes identifying landlords in the CalLINKS network who accept members with complex backgrounds and connecting James to legal aid for any record expungement options.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">Complete a housing needs assessment that documents his barriers, then develop a targeted search strategy that includes landlords who work with members with complex histories and legal aid referrals for potential record expungement.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-2', false, 'Incorrect. While shelter is a reasonable interim step, starting there without a housing assessment skips a required HTN activity. You must assess his needs and barriers first, then develop a plan that may include shelter alongside active housing search.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">Skip the assessment and immediately place him in the nearest emergency shelter while you look for permanent options.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-2-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-2">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text">
+            <h4>Knowledge Check</h4>
+            <p>Answer before advancing to the next section</p>
+          </div>
+        </div>
+        <div class="kc-question">Which of the following is NOT a standard HTN service activity?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-2', false, 'Incorrect. Housing search assistance is a core HTN activity. Helping members identify available units and contact landlords is fundamental to HTN services.')">
+            <div class="kc-opt-letter">A</div>Helping a member search for available housing units and contact landlords.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-2', false, 'Incorrect. Application support is a core HTN activity. Assisting members with completing rental applications and gathering required documents is part of HTN.')">
+            <div class="kc-opt-letter">B</div>Assisting a member with completing a rental application.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-2', true, 'Correct! Ongoing monthly rent payments are not an HTN service. HTN focuses on finding and securing housing, not paying ongoing housing costs. Rent subsidies and vouchers are separate programs that HTN may connect members to, but HTN itself does not fund rent.')">
+            <div class="kc-opt-letter">C</div>Paying the member's monthly rent on an ongoing basis after move-in.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-2', false, 'Incorrect. Move-in coordination is a core HTN activity. Arranging logistics for the actual move, including utility setup and initial supplies, falls within HTN services.')">
+            <div class="kc-opt-letter">D</div>Coordinating move-in logistics and utility setup.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-2-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-2" onclick="completeSection(2)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(1)">← Section 1</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(3)">Section 3: HTS →</button>
+      </div>
+    </div>
+
+    <!-- ── S3: HOUSING TENANCY AND SUSTAINMENT ──────── -->
+    <div class="section-pane" id="pane-3">
+      <div class="section-eyebrow"><span class="section-num">Section 3 of 6</span><span class="section-eyebrow-text">~20 Minutes</span></div>
+      <h1 class="section-h1">Housing Tenancy &amp;<br>Sustainment (HTS)</h1>
+      <p class="section-sub">HTS helps members who have housing keep it. Where HTN focuses on finding housing, HTS focuses on maintaining stability after move-in.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 3: What HTS Covers</div>
+        <h3>Housing Tenancy and Sustainment Services</h3>
+        <p>HTS provides ongoing support to help members maintain their housing and avoid returning to homelessness or institutional settings. Services are authorized by the MCP and continue as long as the member meets eligibility criteria and the MCP renews authorization.</p>
+        <ul>
+          <li><strong>Landlord mediation</strong>: Intervene when conflicts arise between the member and landlord to prevent lease violations or eviction</li>
+          <li><strong>Independent living skills</strong>: Coach members on household management, budgeting, and maintaining a safe living environment</li>
+          <li><strong>Benefits coordination</strong>: Help members access rental assistance, utility assistance, and other financial supports to maintain housing</li>
+          <li><strong>Early warning identification</strong>: Monitor for signs of housing instability (late rent, lease complaints, hoarding) and intervene proactively</li>
+          <li><strong>Crisis intervention</strong>: Respond to housing emergencies (eviction notices, utility shutoffs) with immediate support and resource connection</li>
+          <li><strong>Connection to community resources</strong>: Link members to food banks, mental health services, employment programs, and other supports that reinforce housing stability</li>
+        </ul>
+      </div>
+
+      <div class="two-col">
+        <div class="content-card">
+          <div class="card-label">Key Distinction</div>
+          <h3>HTN vs HTS: When Each Applies</h3>
+          <p><strong>HTN</strong> is for members who need housing. The goal is placement. <strong>HTS</strong> is for members who have housing but are at risk of losing it. The goal is retention. A member may transition from HTN to HTS after being housed, but this requires a <strong>new MCP authorization</strong> for HTS services.</p>
+        </div>
+        <div class="content-card">
+          <div class="card-label">Eligibility</div>
+          <h3>Who Qualifies for HTS?</h3>
+          <p>Members who are <strong>currently housed but at risk of housing instability</strong>. Risk factors include: history of homelessness, eviction history, mental health or substance use challenges that affect tenancy, fixed income with rising costs, or difficulty managing household responsibilities independently.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <div class="callout-title">Critical: HTS Requires Its Own Authorization</div>
+          <div class="callout-text">A common mistake is assuming that an HTN authorization automatically covers HTS services once the member is housed. <strong>It does not.</strong> HTN and HTS are separate CS service types, each requiring its own MCP authorization. When a member transitions from HTN to HTS, a new authorization request must be submitted.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-title">Best Practice: Proactive Transition Planning</div>
+          <div class="callout-text">Begin the HTS authorization request before the HTN placement is finalized. When a member is close to signing a lease, submit the HTS authorization to the MCP so there is no gap in services between move-in and tenancy support. Continuous support during the first 90 days is critical for housing retention.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-3">
+        <div class="scenario-label">🎯 Scenario Practice: HTS</div>
+        <h3>What Would You Do?</h3>
+        <p>Rosa was housed through HTN services three months ago. She calls you in distress: she received a lease violation notice from her landlord about noise complaints, and she is afraid of being evicted. She has a history of two prior evictions. What is your approach?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-3', false, 'Incorrect. This response abandons the member at a critical moment. Rosa is at high risk of losing her housing. HTS services exist precisely for situations like this, and waiting could result in eviction.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">Tell Rosa that lease violations are between her and the landlord, and that your role ended when she moved in under HTN.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-3', false, 'Incorrect. While contacting the landlord is appropriate, doing so before confirming HTS authorization means you may be providing services without proper coverage. Always verify authorization status first, then act within the scope of authorized services.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">Immediately call the landlord to dispute the noise complaint and tell them Rosa is a good tenant.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-3', true, 'Correct! First, verify that HTS authorization is active (or submit an urgent request if it is not). Then, under HTS, provide landlord mediation to address the lease violation, help Rosa understand her rights and obligations, and develop a plan to prevent future complaints. Document all actions in Sprite using the HTS template.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">Verify that HTS authorization is in place, then provide landlord mediation services to address the violation. Help Rosa understand her lease obligations, develop a plan to prevent future issues, and document everything in Sprite.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-3-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-3">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text">
+            <h4>Knowledge Check</h4>
+            <p>Answer before advancing to the next section</p>
+          </div>
+        </div>
+        <div class="kc-question">A member was successfully housed through HTN and now needs ongoing tenancy support. What must happen before HTS services can begin?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-3', false, 'Incorrect. The HTN authorization does not extend to HTS services. HTN and HTS are separate CS service types, each requiring its own MCP authorization.')">
+            <div class="kc-opt-letter">A</div>Nothing additional. The original HTN authorization covers HTS automatically.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-3', true, 'Correct! HTN and HTS are distinct CS service types. A new MCP authorization must be obtained before HTS services can begin, even if the member was already receiving HTN. Best practice is to submit the HTS authorization before the HTN placement is finalized.')">
+            <div class="kc-opt-letter">B</div>A new, separate MCP authorization for HTS must be obtained.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-3', false, 'Incorrect. There is no mandatory 30-day waiting period between HTN and HTS. In fact, best practice is to have HTS authorization in place before move-in so there is no gap in services.')">
+            <div class="kc-opt-letter">C</div>The member must wait 30 days after move-in before HTS can be requested.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-3', false, 'Incorrect. While the ECM care manager may support coordination, HTS authorization is requested from the MCP, not obtained through an internal CBO process. The MCP must authorize the service.')">
+            <div class="kc-opt-letter">D</div>The CBO must obtain approval from the ECM care manager, who converts the HTN referral to HTS.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-3-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-3" onclick="completeSection(3)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(2)">← Section 2</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(4)">Section 4: Short-Term Respite →</button>
+      </div>
+    </div>
+
+    <!-- ── S4: SHORT-TERM RESPITE ──────── -->
+    <div class="section-pane" id="pane-4">
+      <div class="section-eyebrow"><span class="section-num">Section 4 of 6</span><span class="section-eyebrow-text">~15 Minutes</span></div>
+      <h1 class="section-h1">Short-Term Respite</h1>
+      <p class="section-sub">Short-term respite provides temporary housing for members in crisis who need a safe place to stay while longer-term housing solutions are arranged.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 4: What Respite Covers</div>
+        <h3>Short-Term Respite Services</h3>
+        <p>Short-term respite is a Community Support that provides <strong>temporary, short-duration housing</strong> for Medi-Cal members who are experiencing a crisis and have no safe place to stay. It is not a long-term housing solution. The goal is to stabilize the member while transition planning occurs.</p>
+        <ul>
+          <li><strong>Safe, temporary shelter</strong>: A bed and basic necessities in a respite facility or approved setting</li>
+          <li><strong>Time-limited by design</strong>: Duration limits are set by the MCP authorization, typically ranging from days to a few weeks</li>
+          <li><strong>Crisis stabilization</strong>: Address the immediate crisis (medical discharge, domestic violence, natural disaster) while planning next steps</li>
+          <li><strong>Transition planning</strong>: Develop a clear exit plan from respite to stable housing, whether through HTN, HTS, shelter, or other arrangements</li>
+          <li><strong>Service connection</strong>: Link the member to medical, behavioral health, and social services during the respite stay</li>
+        </ul>
+      </div>
+
+      <div class="two-col">
+        <div class="content-card">
+          <div class="card-label">Authorization Requirements</div>
+          <h3>Duration Limits and Approval</h3>
+          <p>Short-term respite <strong>requires MCP authorization</strong> before placement. The authorization specifies the approved duration. Extensions may be requested but require additional MCP approval. If a member's respite authorization expires before stable housing is secured, the provider must submit an extension request with justification.</p>
+        </div>
+        <div class="content-card">
+          <div class="card-label">When Respite Is Appropriate</div>
+          <h3>Respite vs. Other Interventions</h3>
+          <p>Respite is appropriate when the member faces an <strong>acute housing crisis</strong> and needs temporary stabilization. It is <strong>not</strong> appropriate as a substitute for permanent housing, as a long-term shelter placement, or when the member's needs require a higher level of care (such as recuperative care or skilled nursing).</p>
+        </div>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <div class="callout-title">Critical: Transition Planning Must Begin Immediately</div>
+          <div class="callout-text">Do not wait until the respite authorization is about to expire to begin transition planning. <strong>Transition planning starts on day one.</strong> The respite stay is a window of stability, and every day should include documented progress toward a permanent housing solution. Audit findings commonly cite respite stays that ended without a documented transition plan.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-policy">
+        <div class="callout-icon">📋</div>
+        <div class="callout-body">
+          <div class="callout-title">Documentation for Respite Stays</div>
+          <div class="callout-text">Respite documentation must include: reason for placement, authorization dates, daily or regular check-in notes, services provided during the stay, transition plan with target exit date, and actual exit outcome. The Sprite respite template captures all of these fields. Missing transition planning documentation is a leading audit flag.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-4">
+        <div class="scenario-label">🎯 Scenario Practice: Short-Term Respite</div>
+        <h3>What Would You Do?</h3>
+        <p>David is a 58-year-old member who was just discharged from the hospital after a cardiac procedure. He has been living in his car and has no safe place to recover. His ECM care manager contacts you requesting respite placement. The MCP has pre-authorized 14 days of respite. What should happen on day one of the respite stay?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-4', false, 'Incorrect. While rest is important, using the first several days solely for rest wastes critical time. Transition planning must begin immediately because the authorization window is limited. You can allow David to rest while still beginning the planning process.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">Let David rest and settle in for the first few days before discussing any plans. He just had a medical procedure and needs time.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-4', true, 'Correct! On day one, you document the placement, begin a transition plan, and initiate an HTN referral for permanent housing. You also coordinate with his ECM care manager on medical follow-up needs. Every day of respite should include documented progress toward stable housing.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">Document the placement in Sprite, begin transition planning with David, initiate an HTN referral for permanent housing, and coordinate with his ECM care manager on post-discharge medical follow-up needs.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-4', false, 'Incorrect. While extending the stay may eventually be necessary, requesting an extension on day one without first attempting transition planning is premature. The focus on day one should be initiating the transition plan, not extending the stay.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">Contact the MCP immediately to request a 30-day extension since 14 days is not enough time to find housing.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-4-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-4">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text">
+            <h4>Knowledge Check</h4>
+            <p>Answer before advancing to the next section</p>
+          </div>
+        </div>
+        <div class="kc-question">When should transition planning begin for a member placed in short-term respite?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-4', true, 'Correct! Transition planning begins on day one of the respite stay. The authorization window is limited, and every day should include documented progress toward permanent housing. Waiting reduces the likelihood of a successful transition and is a common audit finding.')">
+            <div class="kc-opt-letter">A</div>On day one of the respite stay.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-4', false, 'Incorrect. Waiting until the halfway point wastes valuable time. If a 14-day stay begins transition planning on day 7, only one week remains to secure housing. Planning must start immediately.')">
+            <div class="kc-opt-letter">B</div>At the halfway point of the authorized respite duration.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-4', false, 'Incorrect. Waiting until the last few days to begin planning is a compliance failure. By then, the member may have no housing arranged and the respite authorization expires, creating a new crisis.')">
+            <div class="kc-opt-letter">C</div>Within 3 days of the authorization expiration date.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-4', false, 'Incorrect. The member does not need to be fully medically stabilized before transition planning can begin. Planning activities (assessments, referrals, housing search) can occur alongside medical recovery.')">
+            <div class="kc-opt-letter">D</div>After the member has been medically cleared by their physician.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-4-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-4" onclick="completeSection(4)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(3)">← Section 3</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(5)">Section 5: Authorization &amp; CLR →</button>
+      </div>
+    </div>
+
+    <!-- ── S5: AUTHORIZATION AND CLR PROCESS ──────── -->
+    <div class="section-pane" id="pane-5">
+      <div class="section-eyebrow"><span class="section-num">Section 5 of 6</span><span class="section-eyebrow-text">~15 Minutes</span></div>
+      <h1 class="section-h1">Authorization &amp;<br>Closed-Loop Referral Process</h1>
+      <p class="section-sub">Every CS service requires MCP authorization before delivery can begin. The Closed-Loop Referral (CLR) process ensures that every referral is tracked from creation through confirmed service delivery.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 5: MCP Authorization</div>
+        <h3>Authorization Must Come First</h3>
+        <p>Unlike some social services, Community Supports under CalAIM <strong>require MCP authorization before services can begin</strong>. Providing CS services without authorization means the service may not be reimbursable and creates a compliance risk for the CBO.</p>
+        <ul>
+          <li><strong>Authorization request submitted</strong>: The CBO or ECM provider submits a request to the MCP with member information, service type, and clinical justification</li>
+          <li><strong>MCP reviews and approves</strong>: The MCP evaluates the request against eligibility criteria and medical appropriateness standards</li>
+          <li><strong>Authorization issued</strong>: The MCP issues an authorization specifying the service type, duration, and any conditions</li>
+          <li><strong>Services begin</strong>: Only after authorization is received can the CBO begin delivering CS services to the member</li>
+          <li><strong>Reauthorization</strong>: If services need to continue beyond the authorized period, a reauthorization request must be submitted before the current authorization expires</li>
+        </ul>
+      </div>
+
+      <div class="content-card">
+        <div class="card-label">Closed-Loop Referral (CLR)</div>
+        <h3>The CLR Process for Community Supports</h3>
+        <p>The CLR process tracks every CS referral through a defined sequence of steps. A referral is only "closed" when service delivery has been <strong>confirmed</strong>, not just when it has been sent or acknowledged.</p>
+        <ul>
+          <li><strong>Referral Created</strong>: The referring party (ECM provider, MCP, or CBO) creates the referral in Sprite</li>
+          <li><strong>Referral Sent</strong>: The referral is transmitted to the receiving CBO</li>
+          <li><strong>Referral Acknowledged</strong>: The receiving CBO confirms receipt and accepts the referral</li>
+          <li><strong>Service Delivered</strong>: The CBO provides the authorized CS service to the member</li>
+          <li><strong>Outcome Confirmed</strong>: The referring party verifies that the service was delivered and documents the outcome</li>
+          <li><strong>Referral Closed</strong>: The loop is officially closed with documentation of the confirmed outcome</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <div class="callout-title">"Sent" Is NOT "Closed"</div>
+          <div class="callout-text">This is one of the most common and most critical errors in CLR compliance. <strong>Sending a referral does not close the loop.</strong> A referral sitting in "Sent" status for weeks or months is an open compliance risk. The CalLINKS Hub Oversight Dashboard flags referrals that remain unacknowledged or unconfirmed beyond specified timeframes. Staff must actively follow up on every open referral.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-title">Timeline and Escalation</div>
+          <div class="callout-text">CalLINKS establishes timeline expectations for each CLR step. If a referral has not been acknowledged within the specified timeframe, the referring provider must follow up with the receiving CBO. If follow-up does not resolve the delay, the issue is escalated through the CalLINKS hub for resolution. Never allow a referral to sit in limbo without action.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-5">
+        <div class="scenario-label">🎯 Scenario Practice: Authorization &amp; CLR</div>
+        <h3>What Would You Do?</h3>
+        <p>You are an ECM care manager who has identified that your member, Lisa, needs HTS services to prevent an eviction. You want to get HTS started as quickly as possible. A colleague suggests you go ahead and have the CBO start providing landlord mediation while the MCP authorization is being processed. What do you do?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-5', false, 'Incorrect. Starting CS services before MCP authorization is a compliance violation. The service may not be reimbursable, and the CBO assumes financial and regulatory risk. Authorization must be obtained first, regardless of urgency.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">Agree with your colleague. Lisa's situation is urgent, so starting services now and getting authorization later is the right call.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-5', true, 'Correct! CS services cannot begin without MCP authorization. You submit an urgent authorization request to the MCP, clearly documenting the eviction risk and time-sensitive nature. While waiting, you can still provide ECM coordination services (which are already authorized) to support Lisa, but the CBO cannot deliver HTS until authorization is received.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">Decline the suggestion. Submit an urgent HTS authorization request to the MCP with documentation of the eviction risk. Continue providing ECM coordination while waiting for authorization, but do not start HTS services until approved.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-5', false, 'Incorrect. While waiting to see if the eviction proceeds might seem cautious, it delays intervention and increases the risk of the member losing housing. The appropriate step is to submit an urgent authorization request immediately while continuing ECM support.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">Wait to see if the eviction actually proceeds before requesting authorization. Many eviction threats do not result in actual eviction.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-5-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-5">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text">
+            <h4>Knowledge Check</h4>
+            <p>Answer before advancing to the next section</p>
+          </div>
+        </div>
+        <div class="kc-question">In the CLR process for Community Supports, at which step is the referral officially considered "closed"?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-5', false, 'Incorrect. Sending the referral is only the second step. A referral in \"Sent\" status is still open and requires active follow-up until service delivery is confirmed.')">
+            <div class="kc-opt-letter">A</div>When the referral is sent to the receiving CBO.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-5', false, 'Incorrect. CBO acknowledgment confirms receipt but does not confirm service delivery. The loop remains open until the service is delivered and the outcome is confirmed.')">
+            <div class="kc-opt-letter">B</div>When the receiving CBO acknowledges receipt of the referral.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-5', true, 'Correct! The referral is closed only when service delivery has been confirmed and the outcome documented. This is the standard that DHCS and MCPs measure, and it is what the CalLINKS Hub Oversight Dashboard tracks.')">
+            <div class="kc-opt-letter">C</div>When service delivery is confirmed and the outcome is documented by the referring provider.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-5', false, 'Incorrect. Calendar-based closure is not a valid CLR step. A referral does not automatically close based on time elapsed. It closes only when service delivery is confirmed.')">
+            <div class="kc-opt-letter">D</div>After 30 calendar days have passed since the referral was created.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-5-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-5" onclick="completeSection(5)">Mark Section Complete &amp; Continue →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(4)">← Section 4</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(6)">Section 6: Documentation →</button>
+      </div>
+    </div>
+
+    <!-- ── S6: CS DOCUMENTATION STANDARDS ──────── -->
+    <div class="section-pane" id="pane-6">
+      <div class="section-eyebrow"><span class="section-num">Section 6 of 6</span><span class="section-eyebrow-text">~15 Minutes</span></div>
+      <h1 class="section-h1">CS Documentation<br>Standards</h1>
+      <p class="section-sub">Accurate, complete, and timely documentation is the foundation of CS compliance. Every encounter must be recorded, and every record must link to the member's care plan and authorization.</p>
+      <div class="section-divider"></div>
+
+      <div class="content-card">
+        <div class="card-label">Section 6: Documentation Requirements</div>
+        <h3>What Must Be Documented for Every CS Encounter</h3>
+        <p>DHCS and MCPs require detailed documentation for every Community Supports service encounter. Incomplete records are treated as evidence that the service was not provided, which can result in recoupment of payments and compliance findings.</p>
+        <ul>
+          <li><strong>Date and time of service</strong>: When the encounter occurred</li>
+          <li><strong>Type of service provided</strong>: HTN, HTS, or respite, with specific activity description</li>
+          <li><strong>Duration of encounter</strong>: How long the service interaction lasted</li>
+          <li><strong>Location of service</strong>: Where the encounter took place (field, office, phone, telehealth)</li>
+          <li><strong>Summary of activities</strong>: What was done during the encounter, including member response</li>
+          <li><strong>Progress toward goals</strong>: How the encounter connects to the member's care plan goals</li>
+          <li><strong>Next steps planned</strong>: What will happen next and when</li>
+          <li><strong>Staff name and credentials</strong>: Who delivered the service</li>
+        </ul>
+      </div>
+
+      <div class="content-card">
+        <div class="card-label">Care Plan Linkage</div>
+        <h3>Connecting CS Documentation to the Care Plan</h3>
+        <p>Every CS encounter note must demonstrate a connection to the member's care plan. If a member's care plan includes a goal of "secure stable housing within 90 days," each HTN encounter note should reference this goal and describe progress toward it. <strong>Documentation without care plan linkage is a compliance risk.</strong></p>
+        <p>In Sprite, the HTN, HTS, and respite templates include fields that link directly to care plan goals. Staff should always select the relevant goal when completing an encounter note.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="content-card">
+          <div class="card-label">Common Errors</div>
+          <h3>Documentation Mistakes to Avoid</h3>
+          <ul>
+            <li><strong>Vague activity descriptions</strong>:"Worked on housing" is not sufficient. Specify what was done.</li>
+            <li><strong>Missing next steps</strong>: Every note must include what happens next and when.</li>
+            <li><strong>Backdated entries</strong>: Notes should be entered on the same day as the encounter or within 24 hours.</li>
+            <li><strong>No care plan linkage</strong>: Every encounter must connect to a documented care plan goal.</li>
+            <li><strong>Copy-paste notes</strong>: Identical notes across encounters suggest the service was not individualized.</li>
+          </ul>
+        </div>
+        <div class="content-card">
+          <div class="card-label">Audit Readiness</div>
+          <h3>What DHCS and MCPs Review</h3>
+          <ul>
+            <li><strong>Authorization verification</strong>: Was the service authorized before delivery?</li>
+            <li><strong>Encounter completeness</strong>: Does each note include all required fields?</li>
+            <li><strong>Timeliness</strong>: Were notes entered within the required timeframe?</li>
+            <li><strong>Goal alignment</strong>: Do encounters reflect progress toward care plan goals?</li>
+            <li><strong>CLR compliance</strong>: Are referrals tracked through confirmed closure?</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-title">Best Practice: Document in Real Time</div>
+          <div class="callout-text">The most reliable way to ensure complete documentation is to enter notes during or immediately after each encounter. Waiting until the end of the week to document multiple encounters leads to incomplete records, missed details, and backdating. Use the Sprite mobile app for field-based encounters so notes are captured in real time.</div>
+        </div>
+      </div>
+
+      <div class="scenario-box" id="scenario-6">
+        <div class="scenario-label">🎯 Scenario Practice: Documentation</div>
+        <h3>What Would You Do?</h3>
+        <p>You are reviewing your colleague's HTN encounter notes for a member. The most recent note reads: "Met with member. Discussed housing. Will follow up next week." There is no date, no location, no care plan goal reference, and no specific description of what was discussed. Your supervisor asks if this note is audit-ready. What do you say?</p>
+        <div class="scenario-choices">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-6', false, 'Incorrect. This note is missing nearly every required documentation element: date, location, duration, specific activities, care plan linkage, and next steps with a specific date. It would not pass an audit.')">
+            <div class="choice-letter">A</div>
+            <div class="choice-text">Yes, it captures the key information: a meeting happened and follow-up is planned.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-6', true, 'Correct! The note is missing required elements: date/time, location, duration, specific activity description, care plan goal linkage, and a concrete next step with a date. In an audit, this note would be flagged as insufficient, and the service could be treated as if it did not occur. The note must be corrected to include all required fields.')">
+            <div class="choice-letter">B</div>
+            <div class="choice-text">No. The note is missing date, location, duration, specific activities, care plan goal reference, and a concrete next step with a timeline. It would be flagged in an audit and the encounter may be treated as if it did not occur.</div>
+          </div>
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-6', false, 'Incorrect. While brief notes are acceptable in some contexts, this note is not simply brief. It is missing required fields that DHCS and MCPs look for during audits. Brevity is fine as long as all required elements are present.')">
+            <div class="choice-letter">C</div>
+            <div class="choice-text">It depends on the MCP. Some MCPs accept brief notes as long as the service was delivered.</div>
+          </div>
+        </div>
+        <div class="scenario-feedback" id="scenario-6-feedback"></div>
+      </div>
+
+      <div class="knowledge-check" id="kc-6">
+        <div class="kc-header">
+          <div class="kc-icon">❓</div>
+          <div class="kc-header-text">
+            <h4>Knowledge Check</h4>
+            <p>Final section check before assessment</p>
+          </div>
+        </div>
+        <div class="kc-question">Which of the following is the MOST critical documentation requirement for CS encounter notes?</div>
+        <div class="kc-options">
+          <div class="kc-option" onclick="checkKC(this, 'kc-6', false, 'Incorrect. While using the correct template is helpful, the critical requirement is that the note includes all required elements and connects to the member\'s care plan. A note can use the right template but still be incomplete.')">
+            <div class="kc-opt-letter">A</div>Using the correct Sprite template for the service type.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-6', false, 'Incorrect. While supervisor review is important for quality assurance, the most critical requirement is the content and completeness of the note itself. A supervisor cannot fix what was never documented.')">
+            <div class="kc-opt-letter">B</div>Having a supervisor review and sign off on every note.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-6', true, 'Correct! Every CS encounter note must include all required fields (date, time, type, duration, location, activities, progress toward goals, next steps, staff credentials) and must link to the member\'s care plan. Without these elements, the encounter may be treated as if it did not occur during an audit.')">
+            <div class="kc-opt-letter">C</div>Including all required fields (date, type, duration, location, activities, goal linkage, next steps) and connecting the note to the member's care plan.
+          </div>
+          <div class="kc-option" onclick="checkKC(this, 'kc-6', false, 'Incorrect. While detailed narrative is helpful, the most critical requirement is completeness of required fields and care plan linkage. A long narrative that misses required fields is still non-compliant.')">
+            <div class="kc-opt-letter">D</div>Writing at least one full paragraph of narrative for each encounter.
+          </div>
+        </div>
+        <div class="kc-feedback" id="kc-6-feedback"></div>
+      </div>
+
+      <button class="section-complete-btn" id="complete-6" onclick="completeSection(6)">Mark All 6 Sections Complete &amp; Take Final Assessment →</button>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goToSection(5)">← Section 5</button>
+        <button class="nav-btn nav-btn-primary" onclick="goToSection(7)">Final Assessment →</button>
+      </div>
+    </div>
+
+    <!-- ── S7: FINAL ASSESSMENT ──── -->
+    <div class="section-pane" id="pane-7">
+      <div class="section-eyebrow"><span class="section-num">Final Assessment</span><span class="section-eyebrow-text">~10 Minutes · 10 Questions</span></div>
+      <h1 class="section-h1">Module Assessment</h1>
+      <p class="section-sub">Answer all 10 questions. You need <strong>80% or higher (8/10)</strong> to receive your completion certificate. You may review section content before answering.</p>
+      <div class="section-divider"></div>
+
+      <div class="quiz-section" id="quizSection">
+        <div class="quiz-progress-bar-wrap">
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+          <div class="quiz-q-counter" id="quizCounter">Question 0 of 10</div>
+        </div>
+
+        <!-- Q1 -->
+        <div class="quiz-question-card active" id="qq-0">
+          <div class="quiz-q-tag">CS Under CalAIM</div>
+          <div class="quiz-q-text">How many Community Supports service types has DHCS recognized under CalAIM?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 0, false)"><div class="kc-opt-letter">A</div>7 service types, matching the 7 ECM core services.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 0, false)"><div class="kc-opt-letter">B</div>3 service types, all related to housing.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 0, true)"><div class="kc-opt-letter">C</div>14 service types, of which MCPs choose which to offer.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 0, false)"><div class="kc-opt-letter">D</div>21 service types, all of which MCPs must offer.</div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="quiz-question-card" id="qq-1">
+          <div class="quiz-q-tag">HTN Services</div>
+          <div class="quiz-q-text">Which of the following BEST describes Housing Transition Navigation (HTN)?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 1, false)"><div class="kc-opt-letter">A</div>Ongoing rent payment assistance for members who cannot afford housing.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 1, true)"><div class="kc-opt-letter">B</div>Services that help members find, apply for, and move into housing, including search assistance and move-in coordination.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 1, false)"><div class="kc-opt-letter">C</div>Emergency shelter placement for members in immediate danger.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 1, false)"><div class="kc-opt-letter">D</div>Landlord mediation and independent living skills for currently housed members.</div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="quiz-question-card" id="qq-2">
+          <div class="quiz-q-tag">HTS Services</div>
+          <div class="quiz-q-text">A member was successfully housed through HTN three months ago and now faces an eviction threat. Which CS service type addresses this need?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 2, false)"><div class="kc-opt-letter">A</div>A new HTN authorization, since the member needs housing assistance again.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 2, true)"><div class="kc-opt-letter">B</div>Housing Tenancy and Sustainment (HTS), which provides landlord mediation and tenancy preservation support.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 2, false)"><div class="kc-opt-letter">C</div>Short-Term Respite, since the member may soon lose housing.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 2, false)"><div class="kc-opt-letter">D</div>ECM transitional care services, since this is a care transition event.</div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="quiz-question-card" id="qq-3">
+          <div class="quiz-q-tag">Short-Term Respite</div>
+          <div class="quiz-q-text">When should transition planning begin for a member placed in short-term respite?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 3, true)"><div class="kc-opt-letter">A</div>On day one of the respite stay.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 3, false)"><div class="kc-opt-letter">B</div>At the halfway point of the authorized duration.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 3, false)"><div class="kc-opt-letter">C</div>After the member has been medically stabilized.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 3, false)"><div class="kc-opt-letter">D</div>When the MCP notifies the CBO that the authorization is expiring.</div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="quiz-question-card" id="qq-4">
+          <div class="quiz-q-tag">Authorization Process</div>
+          <div class="quiz-q-text">When can a CBO begin delivering Community Supports services to a member?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 4, false)"><div class="kc-opt-letter">A</div>As soon as the referral is received from the ECM provider.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 4, false)"><div class="kc-opt-letter">B</div>After the member verbally consents to receiving services.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 4, true)"><div class="kc-opt-letter">C</div>Only after MCP authorization has been obtained for the specific CS service type.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 4, false)"><div class="kc-opt-letter">D</div>Immediately in urgent situations, with authorization requested retroactively.</div>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="quiz-question-card" id="qq-5">
+          <div class="quiz-q-tag">CLR Process</div>
+          <div class="quiz-q-text">A CS referral has been in "Sent" status for three weeks with no CBO acknowledgment. What should the referring provider do?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 5, false)"><div class="kc-opt-letter">A</div>Close the referral as "service arranged" since it was sent three weeks ago.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 5, false)"><div class="kc-opt-letter">B</div>Wait another two weeks. CBOs often have processing delays.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 5, true)"><div class="kc-opt-letter">C</div>Contact the CBO directly to check status, and escalate through CalLINKS if the referral has not been actioned.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 5, false)"><div class="kc-opt-letter">D</div>Cancel the referral and submit a new one to a different CBO.</div>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="quiz-question-card" id="qq-6">
+          <div class="quiz-q-tag">Documentation Standards</div>
+          <div class="quiz-q-text">Which element is required in EVERY CS encounter note?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 6, false)"><div class="kc-opt-letter">A</div>A supervisor co-signature.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 6, true)"><div class="kc-opt-letter">B</div>A link to the member's care plan goals and documented next steps.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 6, false)"><div class="kc-opt-letter">C</div>The member's full medical history summary.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 6, false)"><div class="kc-opt-letter">D</div>A photograph of the service location.</div>
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="quiz-question-card" id="qq-7">
+          <div class="quiz-q-tag">MCP Oversight</div>
+          <div class="quiz-q-text">What happens if a CBO provides CS services to a member without MCP authorization?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 7, false)"><div class="kc-opt-letter">A</div>The MCP will retroactively authorize the services as long as the member was eligible.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 7, true)"><div class="kc-opt-letter">B</div>The service may not be reimbursable, creating a financial and compliance risk for the CBO.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 7, false)"><div class="kc-opt-letter">C</div>The ECM provider assumes financial responsibility for the unauthorized services.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 7, false)"><div class="kc-opt-letter">D</div>Nothing. Authorization is preferred but not required for CS delivery.</div>
+          </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="quiz-question-card" id="qq-8">
+          <div class="quiz-q-tag">Member Eligibility</div>
+          <div class="quiz-q-text">Which statement about CS eligibility is correct?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 8, false)"><div class="kc-opt-letter">A</div>All Medi-Cal members are automatically eligible for all 14 CS service types.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 8, false)"><div class="kc-opt-letter">B</div>CS services are only available to members who are also enrolled in ECM.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 8, true)"><div class="kc-opt-letter">C</div>Members must meet MCP eligibility criteria, and the MCP decides which CS types to offer in their benefit package.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 8, false)"><div class="kc-opt-letter">D</div>Eligibility is determined solely by the CBO based on the member's self-reported needs.</div>
+          </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="quiz-question-card" id="qq-9">
+          <div class="quiz-q-tag">Common Errors</div>
+          <div class="quiz-q-text">An HTN encounter note reads: "Met with member. Discussed housing. Will follow up." What is the primary problem with this note?</div>
+          <div class="kc-options">
+            <div class="kc-option" onclick="answerQuiz(this, 9, false)"><div class="kc-opt-letter">A</div>It is too short. CS notes must be at least one full page.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 9, false)"><div class="kc-opt-letter">B</div>It does not include the member's medical diagnoses.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 9, true)"><div class="kc-opt-letter">C</div>It is missing required fields: date, location, duration, specific activities, care plan goal linkage, and a concrete next step with a timeline.</div>
+            <div class="kc-option" onclick="answerQuiz(this, 9, false)"><div class="kc-opt-letter">D</div>It was not written in the Sprite HTN template format.</div>
+          </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div id="quizResults" style="display:none; animation: fadeIn .4s ease;">
+          <div class="results-card">
+            <div class="results-score-ring" id="scoreRing"></div>
+            <h2 id="resultsTitle"></h2>
+            <p class="results-sub" id="resultsSub"></p>
+            <div class="results-breakdown">
+              <div class="rb-item"><div class="rb-num" id="rb-correct">-</div><div class="rb-label">Correct</div></div>
+              <div class="rb-item"><div class="rb-num" id="rb-incorrect">-</div><div class="rb-label">Incorrect</div></div>
+              <div class="rb-item"><div class="rb-num" id="rb-score">-</div><div class="rb-label">Score</div></div>
+            </div>
+            <div class="results-actions" id="resultsActions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── S8: CERTIFICATE ────────── -->
+    <div class="section-pane" id="pane-8">
+      <div class="section-eyebrow"><span class="section-num">Completion</span><span class="section-eyebrow-text">Module M03 Complete</span></div>
+      <h1 class="section-h1">Certificate of Completion</h1>
+      <p class="section-sub">Congratulations. You have successfully completed Community Supports: Housing Trio. Your completion has been recorded.</p>
+      <div class="section-divider"></div>
+
+      <div class="cert-card fade-up" id="certCard">
+        <div class="cert-watermark">🎓</div>
+        <div class="cert-awarded">Certificate of Completion</div>
+        <div class="cert-name" id="certName">CalLINKS Training Center</div>
+        <div class="cert-desc">This certifies successful completion of the following training module with a passing score of 80% or above on the final assessment.</div>
+        <div class="cert-module">M03: Community Supports: Housing Trio</div>
+        <div class="cert-org">CalLINKS Pathways · Community Care Hub Training Program</div>
+        <div class="cert-meta">
+          <div class="cert-meta-item">
+            <div class="cert-meta-value" id="certDate"></div>
+            <div class="cert-meta-label">Completion Date</div>
+          </div>
+          <div class="cert-meta-item">
+            <div class="cert-meta-value" id="certScore"></div>
+            <div class="cert-meta-label">Assessment Score</div>
+          </div>
+          <div class="cert-meta-item">
+            <div class="cert-meta-value">~2 Hours</div>
+            <div class="cert-meta-label">Duration</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:12px; justify-content:center; margin-top:24px; flex-wrap:wrap;">
+        <button onclick="window.print()" class="nav-btn nav-btn-primary" style="font-family:var(--font-body);">Print Certificate</button>
+        <a href="index.html" class="nav-btn" style="font-family:var(--font-body);">← Return to Training Hub</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────
+const SECTIONS = [
+  { id:0, title:'Introduction', time:'5 min', icon:'📖' },
+  { id:1, title:'Section 1: CS Under CalAIM', time:'15 min', icon:'📋' },
+  { id:2, title:'Section 2: Housing Transition Navigation', time:'20 min', icon:'🏠' },
+  { id:3, title:'Section 3: Housing Tenancy & Sustainment', time:'20 min', icon:'🔑' },
+  { id:4, title:'Section 4: Short-Term Respite', time:'15 min', icon:'🛏' },
+  { id:5, title:'Section 5: Authorization & CLR', time:'15 min', icon:'📝' },
+  { id:6, title:'Section 6: Documentation Standards', time:'15 min', icon:'📄' },
+  { id:7, title:'Final Assessment', time:'10 min', icon:'✅' },
+  { id:8, title:'Certificate', time:'', icon:'🎓' },
+];
+
+let currentSection = 0;
+let completed = new Set();
+let quizAnswers = new Array(10).fill(null);
+let quizCorrect = new Array(10).fill(false);
+let currentQuizQ = 0;
+let quizScore = 0;
+let startTime = Date.now();
+let timerInterval;
+
+// ── TIMER ─────────────────────────────────────────
+function startTimer() {
+  timerInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const m = Math.floor(elapsed / 60);
+    const s = elapsed % 60;
+    document.getElementById('timerDisplay').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  }, 1000);
+}
+
+// ── SIDEBAR ───────────────────────────────────────
+function buildSidebar() {
+  const nav = document.getElementById('sidebarNav');
+  nav.innerHTML = SECTIONS.map(s => `
+    <div class="sidebar-section-item ${s.id === currentSection ? 'active' : ''} ${completed.has(s.id) ? 'complete' : ''}"
+         id="nav-${s.id}" onclick="goToSection(${s.id})">
+      <div class="ssi-num">${completed.has(s.id) ? '✓' : s.icon}</div>
+      <div class="ssi-info">
+        <div class="ssi-title">${s.title}</div>
+        ${s.time ? `<div class="ssi-time">⏱ ${s.time}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateSidebarProgress() {
+  const pct = Math.round((completed.size / (SECTIONS.length - 1)) * 100);
+  document.getElementById('sidebarProgress').style.width = pct + '%';
+  document.getElementById('sidebarPct').textContent = pct + '%';
+  document.getElementById('sidebarSections').textContent = `${completed.size}/${SECTIONS.length - 1}`;
+}
+
+// ── NAVIGATION ────────────────────────────────────
+function goToSection(n) {
+  document.querySelectorAll('.section-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById(`pane-${n}`).classList.add('active');
+  currentSection = n;
+  buildSidebar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (n > 0 && n < 7) completed.add(0); // mark intro done when navigating past
+  updateSidebarProgress();
+}
+
+function completeSection(n) {
+  completed.add(n);
+  const btn = document.getElementById(`complete-${n}`);
+  if (btn) { btn.disabled = true; btn.textContent = '✓ Section Complete'; }
+  updateSidebarProgress();
+  buildSidebar();
+  setTimeout(() => goToSection(n + 1), 400);
+}
+
+// ── SCENARIOS ─────────────────────────────────────
+function checkScenario(el, scenarioId, isCorrect, feedback) {
+  const container = el.closest('.scenario-choices');
+  if (container.querySelector('.correct, .incorrect')) return; // already answered
+  container.querySelectorAll('.scenario-choice').forEach(c => {
+    c.onclick = null;
+    if (c !== el) c.classList.add('revealed-correct');
+  });
+  el.classList.add(isCorrect ? 'correct' : 'incorrect');
+  const fb = document.getElementById(scenarioId + '-feedback');
+  fb.className = 'scenario-feedback show ' + (isCorrect ? 'feedback-correct' : 'feedback-incorrect');
+  fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + feedback;
+}
+
+// ── KNOWLEDGE CHECKS ──────────────────────────────
+function checkKC(el, kcId, isCorrect, feedback) {
+  const container = el.closest('.kc-options');
+  if (container.querySelector('.correct, .incorrect')) return;
+  container.querySelectorAll('.kc-option').forEach(c => {
+    c.onclick = null;
+    if (c !== el) c.classList.add('revealed');
+  });
+  el.classList.add(isCorrect ? 'correct' : 'incorrect');
+  const fb = document.getElementById(kcId + '-feedback');
+  fb.className = 'kc-feedback show ' + (isCorrect ? 'kc-feedback-correct' : 'kc-feedback-incorrect');
+  fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + feedback;
+}
+
+// ── QUIZ ──────────────────────────────────────────
+function answerQuiz(el, qIndex, isCorrect) {
+  const card = el.closest('.quiz-question-card');
+  if (card.querySelector('.correct, .incorrect')) return;
+  card.querySelectorAll('.kc-option').forEach(c => {
+    c.onclick = null;
+    if (c !== el) c.classList.add('revealed');
+  });
+  el.classList.add(isCorrect ? 'correct' : 'incorrect');
+  quizAnswers[qIndex] = el;
+  quizCorrect[qIndex] = isCorrect;
+  if (isCorrect) quizScore++;
+
+  // Auto-advance after 1.2s
+  setTimeout(() => {
+    if (currentQuizQ < 9) {
+      currentQuizQ++;
+      card.classList.remove('active');
+      document.getElementById(`qq-${currentQuizQ}`).classList.add('active');
+      const pct = (currentQuizQ / 10) * 100;
+      document.getElementById('quizProgressFill').style.width = pct + '%';
+      document.getElementById('quizCounter').textContent = `Question ${currentQuizQ + 1} of 10`;
+    } else {
+      showQuizResults();
+    }
+  }, 1200);
+}
+
+function showQuizResults() {
+  document.getElementById('quizProgressFill').style.width = '100%';
+  document.getElementById('quizCounter').textContent = 'Complete';
+  const passed = quizScore >= 8;
+  const pct = (quizScore / 10) * 100;
+  const ring = document.getElementById('scoreRing');
+  ring.style.background = passed
+    ? `conic-gradient(#2E8B4A ${pct*3.6}deg, #E2E8F0 0deg)`
+    : `conic-gradient(#C0392B ${pct*3.6}deg, #E2E8F0 0deg)`;
+  ring.innerHTML = `<span style="font-size:28px; color:${passed ? '#2E8B4A' : '#C0392B'}">${quizScore}/10</span>`;
+  document.getElementById('resultsTitle').textContent = passed ? 'Congratulations!' : 'Keep Reviewing';
+  document.getElementById('resultsSub').textContent = passed
+    ? `You scored ${pct}%, above the 80% passing threshold. Your completion certificate is ready.`
+    : `You scored ${pct}%. You need 80% (8/10) to pass. Review the sections and try again.`;
+  document.getElementById('rb-correct').textContent = quizScore;
+  document.getElementById('rb-incorrect').textContent = 10 - quizScore;
+  document.getElementById('rb-score').textContent = pct + '%';
+  document.getElementById('resultsActions').innerHTML = passed
+    ? `<button onclick="goToSection(8); markComplete();" class="section-complete-btn" style="margin:0; max-width:280px; font-family:var(--font-body);">Get Certificate →</button>
+       <a href="index.html" class="nav-btn" style="font-family:var(--font-body);">Return to Hub</a>`
+    : `<button onclick="resetQuiz()" class="section-complete-btn" style="margin:0; max-width:280px; background:var(--navy); font-family:var(--font-body);">Retake Assessment →</button>
+       <button onclick="goToSection(1)" class="nav-btn" style="font-family:var(--font-body);">Review Content</button>`;
+  // Show results
+  document.querySelectorAll('.quiz-question-card').forEach(c => c.style.display = 'none');
+  document.getElementById('quizResults').style.display = 'block';
+}
+
+function resetQuiz() {
+  quizScore = 0; currentQuizQ = 0;
+  quizAnswers.fill(null); quizCorrect.fill(false);
+  document.getElementById('quizResults').style.display = 'none';
+  document.querySelectorAll('.quiz-question-card').forEach((c, i) => {
+    c.style.display = '';
+    c.classList.toggle('active', i === 0);
+    c.querySelectorAll('.kc-option').forEach(o => {
+      o.classList.remove('correct','incorrect','revealed');
+    });
+  });
+  document.getElementById('quizProgressFill').style.width = '0%';
+  document.getElementById('quizCounter').textContent = 'Question 1 of 10';
+  installQuizHandlers();
+}
+
+function installQuizHandlers() {
+  // Handlers are inline onclick: just reset class states
+}
+
+function markComplete() {
+  // Save to localStorage
+  const elapsed = Math.floor((Date.now() - startTime) / 60000);
+  localStorage.setItem('callinks_module_M03_complete', 'true');
+  localStorage.setItem('callinks_module_M03_score', quizScore * 10);
+  localStorage.setItem('callinks_module_M03_date', new Date().toLocaleDateString());
+  // Cert details
+  document.getElementById('certDate').textContent = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+  document.getElementById('certScore').textContent = (quizScore * 10) + '%';
+  completed.add(7); completed.add(8);
+  updateSidebarProgress(); buildSidebar();
+}
+
+// ── INIT ──────────────────────────────────────────
+buildSidebar();
+startTimer();
+
+// Load saved state
+if (localStorage.getItem('callinks_module_M03_complete')) {
+  const score = localStorage.getItem('callinks_module_M03_score');
+  document.getElementById('certDate').textContent = localStorage.getItem('callinks_module_M03_date') || new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('certScore').textContent = score + '%';
+}
+</script>
+</body>
+</html>
