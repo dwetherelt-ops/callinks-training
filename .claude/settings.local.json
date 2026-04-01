@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp \"files/index.html\" .)",
+      "Bash(cp \"files/dashboard.html\" .)",
+      "Bash(cp \"files/ecm-core-services.html\" .)",
+      "Bash(cp \"training files/CLAUDE.md\" .)",
+      "Bash(cp \"training files/SPEC.md\" .)",
+      "Bash(bash -c 'cd \"\"/c/Users/David/DEV/CalLinks Training\"\" && cp files/*.html . && cp \"\"training files\"\"/*.md .')",
+      "Bash(cmd.exe /c \"copy \"\"C:\\\\Users\\\\David\\\\DEV\\\\CalLinks Training\\\\files\\\\index.html\"\" \"\"C:\\\\Users\\\\David\\\\DEV\\\\CalLinks Training\"\"\")"
+    ]
+  }
+}
