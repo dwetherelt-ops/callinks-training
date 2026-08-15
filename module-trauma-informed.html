@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M14: Trauma-Informed Care &amp; Motivational Interviewing | CalLINKS Training Center</title>
+<title>M14: Trauma-Informed Care &amp; MI | CalLINKS Training Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -35,13 +35,13 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 }
 .header-back {
   display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,.6);
-  text-decoration: none; font-size: 13px; padding: 6px 10px; border-radius: 8px;
+  text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 8px;
   transition: all .2s; flex-shrink: 0;
 }
 .header-back:hover { background: rgba(255,255,255,.1); color: white; }
 .header-divider { width: 1px; height: 24px; background: rgba(255,255,255,.15); }
-.header-title { font-size: 14px; font-weight: 600; color: white; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.header-badge { background: rgba(42,143,164,.25); border: 1px solid rgba(42,143,164,.5); border-radius: 6px; padding: 3px 10px; font-size: 11px; color: var(--teal-light); font-weight: 600; flex-shrink: 0; }
+.header-title { font-size: 15px; font-weight: 600; color: white; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-badge { background: rgba(42,143,164,.25); border: 1px solid rgba(42,143,164,.5); border-radius: 6px; padding: 4px 10px; font-size: 12px; color: var(--teal-light); font-weight: 600; flex-shrink: 0; }
 .header-timer {
   display: flex; align-items: center; gap: 6px;
   background: rgba(255,255,255,.08); border-radius: 8px; padding: 5px 12px;
@@ -63,10 +63,10 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.2); border-radius: 2px; }
 
 .sidebar-top { padding: 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
-.sidebar-module-name { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.sidebar-module-name { font-size: 12px; font-weight: 700; color: rgba(255,255,255,.7); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
 .sidebar-progress-track { height: 6px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
 .sidebar-progress-fill { height: 100%; background: var(--teal-light); border-radius: 3px; transition: width .5s ease; }
-.sidebar-progress-text { font-size: 11px; color: rgba(255,255,255,.5); }
+.sidebar-progress-text { font-size: 13px; color: rgba(255,255,255,.75); }
 
 .sidebar-sections { padding: 12px 0; flex: 1; }
 .sidebar-section-item {
@@ -80,15 +80,15 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 .ssi-num {
   width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 700; background: rgba(255,255,255,.12); color: rgba(255,255,255,.6);
+  font-size: 12px; font-weight: 700; background: rgba(255,255,255,.12); color: rgba(255,255,255,.75);
   transition: all .3s;
 }
 .sidebar-section-item.active .ssi-num { background: var(--teal); color: white; }
 .ssi-info { flex: 1; min-width: 0; }
-.ssi-title { font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.7); line-height: 1.3; }
+.ssi-title { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.82); line-height: 1.3; }
 .sidebar-section-item.active .ssi-title { color: white; font-weight: 600; }
-.sidebar-section-item.complete .ssi-title { color: rgba(255,255,255,.5); }
-.ssi-time { font-size: 10.5px; color: rgba(255,255,255,.3); margin-top: 1px; }
+.sidebar-section-item.complete .ssi-title { color: rgba(255,255,255,.65); }
+.ssi-time { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 1px; }
 .ssi-check { font-size: 12px; }
 
 /* ── MAIN CONTENT ───────────────── */
@@ -109,10 +109,10 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
   background: var(--teal-pale); border-radius: 20px; padding: 4px 14px;
   margin-bottom: 14px;
 }
-.section-eyebrow-text { font-size: 11px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.5px; }
-.section-num { font-size: 14px; font-weight: 700; color: var(--teal); }
+.section-eyebrow-text { font-size: 12px; font-weight: 700; color: var(--teal-text); text-transform: uppercase; letter-spacing: 0.5px; }
+.section-num { font-size: 14px; font-weight: 700; color: var(--teal-text); }
 .section-h1 { font-family: var(--font-display); font-size: 34px; color: var(--navy); line-height: 1.15; margin-bottom: 10px; }
-.section-sub { font-size: 15px; color: var(--gray-600); margin-bottom: 28px; max-width: 680px; }
+.section-sub { font-size: 16px; color: var(--gray-600); margin-bottom: 28px; max-width: 680px; }
 .section-divider { height: 3px; width: 60px; background: var(--teal); border-radius: 2px; margin-bottom: 28px; }
 
 /* ── CONTENT CARDS ──────────────── */
@@ -121,17 +121,17 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
   padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
 }
 .card-label {
-  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
-  color: var(--teal); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--teal-text); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
 }
 .card-label::before { content:''; width: 14px; height: 2px; background: var(--teal); border-radius: 1px; }
 .content-card h3 { font-family: var(--font-display); font-size: 20px; color: var(--navy); margin-bottom: 12px; }
-.content-card p { font-size: 14.5px; color: var(--gray-700); margin-bottom: 12px; line-height: 1.7; }
+.content-card p { font-size: 16px; color: var(--gray-700); margin-bottom: 12px; line-height: 1.7; }
 .content-card p:last-child { margin-bottom: 0; }
 .content-card ul { padding-left: 0; list-style: none; }
 .content-card ul li {
   padding: 7px 0 7px 24px; border-bottom: 1px solid var(--gray-100);
-  font-size: 14px; color: var(--gray-700); position: relative; line-height: 1.5;
+  font-size: 15px; color: var(--gray-700); position: relative; line-height: 1.5;
 }
 .content-card ul li:last-child { border-bottom: none; }
 .content-card ul li::before { content:'→'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
@@ -147,7 +147,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 }
 .hc-icon { font-size: 28px; margin-bottom: 4px; }
 .hc-title { font-size: 14px; font-weight: 700; color: var(--navy); }
-.hc-body { font-size: 13px; color: var(--gray-600); line-height: 1.55; }
+.hc-body { font-size: 14px; color: var(--gray-600); line-height: 1.55; }
 
 /* ── CALLOUT BOX ────────────────── */
 .callout {
@@ -156,13 +156,13 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 }
 .callout-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
 .callout-body { flex: 1; }
-.callout-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-.callout-text { font-size: 13.5px; line-height: 1.6; }
+.callout-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.callout-text { font-size: 15px; line-height: 1.6; }
 .callout-policy { background: var(--teal-pale); }
 .callout-policy .callout-title { color: var(--teal); }
 .callout-policy .callout-text { color: var(--gray-700); }
 .callout-warning { background: var(--gold-pale); }
-.callout-warning .callout-title { color: #B8780A; }
+.callout-warning .callout-title { color: var(--gold-text); }
 .callout-warning .callout-text { color: var(--gray-700); }
 .callout-tip { background: var(--green-pale); }
 .callout-tip .callout-title { color: var(--green); }
@@ -173,9 +173,9 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
   background: linear-gradient(135deg, #1B3A6B 0%, #1E5070 100%);
   border-radius: var(--radius-lg); padding: 28px; margin-bottom: 20px; color: white;
 }
-.scenario-label { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal-light); margin-bottom: 12px; }
+.scenario-label { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal-light); margin-bottom: 12px; }
 .scenario-box h3 { font-family: var(--font-display); font-size: 20px; color: white; margin-bottom: 12px; }
-.scenario-box p { font-size: 14px; color: rgba(255,255,255,.8); margin-bottom: 14px; line-height: 1.65; }
+.scenario-box p { font-size: 15px; color: rgba(255,255,255,.8); margin-bottom: 14px; line-height: 1.65; }
 .scenario-choices { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 .scenario-choice {
   background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.15);
@@ -193,10 +193,10 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 }
 .scenario-choice.correct .choice-letter { background: var(--green); }
 .scenario-choice.incorrect .choice-letter { background: var(--red); }
-.choice-text { font-size: 13.5px; color: rgba(255,255,255,.85); line-height: 1.5; }
+.choice-text { font-size: 15px; color: rgba(255,255,255,.92); line-height: 1.5; }
 .scenario-feedback {
   margin-top: 16px; padding: 14px 16px; border-radius: 10px;
-  display: none; font-size: 13.5px; line-height: 1.6;
+  display: none; font-size: 15px; line-height: 1.6;
 }
 .scenario-feedback.show { display: block; }
 .feedback-correct { background: rgba(46,139,74,.2); border: 1px solid rgba(46,139,74,.4); color: #7DFFA8; }
@@ -210,37 +210,37 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 .kc-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 .kc-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
 .kc-header-text h4 { font-size: 16px; font-weight: 700; color: var(--navy); }
-.kc-header-text p { font-size: 12px; color: var(--gray-600); }
-.kc-question { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 16px; line-height: 1.5; }
+.kc-header-text p { font-size: 13px; color: var(--gray-600); }
+.kc-question { font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 16px; line-height: 1.5; }
 .kc-options { display: flex; flex-direction: column; gap: 10px; }
 .kc-option {
   border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 13px 16px;
   cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 12px;
-  font-size: 14px; color: var(--gray-700);
+  font-size: 15px; color: var(--gray-700);
 }
 .kc-option:hover { border-color: var(--teal); background: var(--teal-pale); color: var(--navy); }
 .kc-option.selected { border-color: var(--navy); background: var(--teal-pale); color: var(--navy); font-weight: 600; }
-.kc-option.correct { border-color: var(--green); background: var(--green-pale); color: var(--green); font-weight: 600; }
+.kc-option.correct { border-color: var(--green); background: var(--green-pale); color: var(--green-text); font-weight: 600; }
 .kc-option.incorrect { border-color: var(--red); background: var(--red-pale); color: var(--red); }
 .kc-option.revealed { border-color: rgba(46,139,74,.3); background: rgba(46,139,74,.05); opacity:.6; }
-.kc-opt-letter { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--gray-600); transition: all .2s; }
+.kc-opt-letter { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--gray-700); transition: all .2s; }
 .kc-option.correct .kc-opt-letter { background: var(--green); color: white; }
 .kc-option.incorrect .kc-opt-letter { background: var(--red); color: white; }
-.kc-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13.5px; display: none; line-height: 1.6; }
+.kc-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 15px; display: none; line-height: 1.6; }
 .kc-feedback.show { display: block; }
-.kc-feedback-correct { background: var(--green-pale); color: var(--green); }
+.kc-feedback-correct { background: var(--green-pale); color: var(--green-text); }
 .kc-feedback-incorrect { background: var(--red-pale); color: var(--red); }
 
 /* ── COMPLETE BUTTON ────────────── */
 .section-complete-btn {
   display: flex; align-items: center; justify-content: center; gap: 10px;
   width: 100%; padding: 15px; border-radius: 12px; border: none;
-  background: var(--teal); color: white; font-size: 15px; font-weight: 700;
+  background: var(--teal-deep); color: white; font-size: 15px; font-weight: 700;
   cursor: pointer; transition: all .2s; margin-top: 8px;
   font-family: var(--font-body);
 }
-.section-complete-btn:hover { background: var(--teal-light); transform: translateY(-1px); }
-.section-complete-btn:disabled { background: var(--green); cursor: default; transform: none; }
+.section-complete-btn:hover { background: var(--teal-deeper); transform: translateY(-1px); }
+.section-complete-btn:disabled { background: var(--green-strong); cursor: default; transform: none; }
 
 /* ── NAV BUTTONS ────────────────── */
 .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--gray-200); }
@@ -250,7 +250,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
   font-size: 14px; font-weight: 600; color: var(--gray-700); cursor: pointer;
   transition: all .2s; font-family: var(--font-body);
 }
-.nav-btn:hover { border-color: var(--teal); color: var(--teal); }
+.nav-btn:hover { border-color: var(--teal-text); color: var(--teal-text); }
 .nav-btn-primary { background: var(--navy); color: white; border-color: var(--navy); }
 .nav-btn-primary:hover { background: var(--navy-light); color: white; border-color: var(--navy-light); }
 .nav-btn:disabled { opacity: .4; cursor: not-allowed; }
@@ -261,7 +261,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 .quiz-progress-bar-wrap { margin: 24px 0; }
 .quiz-progress-bar { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; }
 .quiz-progress-fill { height: 100%; background: var(--teal); transition: width .4s ease; }
-.quiz-q-counter { font-size: 12px; color: var(--gray-400); margin-top: 8px; text-align: right; }
+.quiz-q-counter { font-size: 13px; color: var(--gray-600); margin-top: 8px; text-align: right; }
 .quiz-question-card {
   background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200);
   padding: 28px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
@@ -269,7 +269,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 }
 .quiz-question-card.active { display: block; animation: fadeIn .3s ease; }
 .quiz-q-text { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 20px; line-height: 1.5; }
-.quiz-q-tag { display: inline-block; background: var(--teal-pale); color: var(--teal); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.quiz-q-tag { display: inline-block; background: var(--teal-pale); color: var(--teal-text); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
 
 /* ── RESULTS PAGE ───────────────── */
 .results-card {
@@ -283,11 +283,11 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
   position: relative;
 }
 .results-card h2 { font-family: var(--font-display); font-size: 28px; color: var(--navy); margin-bottom: 8px; }
-.results-sub { font-size: 14px; color: var(--gray-600); margin-bottom: 28px; }
+.results-sub { font-size: 15px; color: var(--gray-600); margin-bottom: 28px; }
 .results-breakdown { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 28px; }
 .rb-item { background: var(--gray-100); border-radius: 10px; padding: 16px; }
 .rb-num { font-size: 26px; font-weight: 700; color: var(--navy); }
-.rb-label { font-size: 11px; color: var(--gray-600); margin-top: 4px; }
+.rb-label { font-size: 13px; color: var(--gray-600); margin-top: 4px; }
 .results-actions { display: flex; gap: 12px; justify-content: center; }
 
 /* ── CERT ───────────────────────── */
@@ -300,15 +300,15 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 .cert-card::before { content:''; position: absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background: rgba(255,255,255,.04); }
 .cert-card::after { content:''; position: absolute; bottom:-40px; left:-40px; width:140px; height:140px; border-radius:50%; background: rgba(42,143,164,.08); }
 .cert-watermark { font-size: 60px; margin-bottom: 16px; }
-.cert-awarded { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-light); margin-bottom: 12px; }
+.cert-awarded { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-light); margin-bottom: 12px; }
 .cert-name { font-family: var(--font-display); font-size: 32px; color: white; margin-bottom: 8px; }
-.cert-desc { font-size: 14px; color: rgba(255,255,255,.65); margin-bottom: 24px; line-height: 1.6; }
+.cert-desc { font-size: 15px; color: rgba(255,255,255,.65); margin-bottom: 24px; line-height: 1.6; }
 .cert-module { font-size: 18px; font-weight: 700; color: var(--teal-light); margin-bottom: 4px; }
 .cert-org { font-size: 13px; color: rgba(255,255,255,.5); margin-bottom: 28px; }
 .cert-meta { display: flex; justify-content: center; gap: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); }
 .cert-meta-item { text-align: center; }
 .cert-meta-value { font-size: 14px; font-weight: 700; color: white; }
-.cert-meta-label { font-size: 10px; color: rgba(255,255,255,.4); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+.cert-meta-label { font-size: 12px; color: rgba(255,255,255,.65); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
 
 /* ── INTRO SECTION ──────────────── */
 .intro-hero {
@@ -318,11 +318,11 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 }
 .intro-hero::before { content:''; position:absolute; top:-20px; right:-20px; width:160px; height:160px; border-radius:50%; background:rgba(42,143,164,.1); }
 .intro-hero h1 { font-family: var(--font-display); font-size: 38px; color: white; margin-bottom: 12px; line-height: 1.1; }
-.intro-hero p { font-size: 15px; color: rgba(255,255,255,.75); max-width: 560px; margin-bottom: 24px; }
+.intro-hero p { font-size: 16px; color: rgba(255,255,255,.75); max-width: 560px; margin-bottom: 24px; }
 .intro-chips { display: flex; gap: 10px; flex-wrap: wrap; }
 .intro-chip {
   background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
-  border-radius: 20px; padding: 5px 14px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,.8);
+  border-radius: 20px; padding: 5px 14px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.85);
 }
 .services-overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
 .so-card {
@@ -331,7 +331,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 }
 .so-card:hover { border-color: var(--teal); box-shadow: var(--shadow-md); transform: translateY(-2px); }
 .so-num { font-family: var(--font-display); font-size: 28px; color: var(--teal); }
-.so-title { font-size: 12px; font-weight: 600; color: var(--navy); margin-top: 4px; line-height: 1.3; }
+.so-title { font-size: 13px; font-weight: 600; color: var(--navy); margin-top: 4px; line-height: 1.3; }
 
 /* Scrollbar */
 .sidebar::-webkit-scrollbar { width: 3px; }
@@ -358,32 +358,80 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 .fade-up { animation: fadeIn .4s ease; }
 .chip-btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px;
-  border-radius: 8px; border: 1.5px solid var(--teal); background: transparent;
-  color: var(--teal); font-size: 13px; font-weight: 600; cursor: pointer;
+  border-radius: 8px; border: 1.5px solid var(--teal-text); background: transparent;
+  color: var(--teal-text); font-size: 13px; font-weight: 600; cursor: pointer;
   transition: all .2s; font-family: var(--font-body);
 }
-.chip-btn:hover { background: var(--teal); color: white; }
-.chip-btn.active { background: var(--teal); color: white; }
+.chip-btn:hover { background: var(--teal-deep); color: white; }
+.chip-btn.active { background: var(--teal-deep); color: white; }
+
+/* == Remediation layer: tokens, focus, motion, mobile nav, answer marks == */
+:root { --gray-700: #4A5568; --teal-text: #1E7286; --teal-deep: #1E7286; --teal-deeper: #175D6E; --gold-text: #8A5A08; --green-text: #24703C; --green-strong: #27753F; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.header :focus-visible, .sidebar :focus-visible, .scenario-box :focus-visible,
+.cert-card :focus-visible, .intro-hero :focus-visible { outline-color: #9BDCEB; }
+.svg-icon { width: 1.2em; height: 1.2em; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; }
+.callout-icon .svg-icon { width: 22px; height: 22px; }
+.callout-policy .callout-icon { color: var(--teal-text); }
+.callout-warning .callout-icon { color: var(--gold-text); }
+.callout-tip .callout-icon { color: var(--green-text); }
+.kc-icon { color: white; }
+.kc-icon .svg-icon { width: 22px; height: 22px; }
+.menu-btn {
+  display: none; align-items: center; justify-content: center;
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: rgba(255,255,255,.08); border: none; border-radius: 8px;
+  color: white; cursor: pointer;
+}
+.menu-btn:hover { background: rgba(255,255,255,.18); }
+.menu-btn .svg-icon { width: 22px; height: 22px; }
+.sidebar-scrim { display: none; position: fixed; inset: 56px 0 0 0; z-index: 150; background: rgba(17,36,72,.5); border: none; padding: 0; }
+@media (max-width: 900px) {
+  .menu-btn { display: inline-flex; }
+  .sidebar { z-index: 180; box-shadow: var(--shadow-lg); }
+  .sidebar-scrim.show { display: block; }
+}
+.sidebar-section-item { width: 100%; text-align: left; background: none; border: none; border-left: 3px solid transparent; font-family: var(--font-body); }
+.sidebar-section-item.active { background: rgba(42,143,164,.15); border-left-color: var(--teal-light); }
+.ssi-info { display: block; }
+.ssi-title, .ssi-time { display: block; }
+.kc-option, .scenario-choice { position: relative; min-height: 44px; font-family: var(--font-body); text-align: left; }
+.kc-option.correct::after, .scenario-choice.correct::after { content: '\2713'; font-weight: 800; margin-left: auto; padding-left: 10px; flex-shrink: 0; }
+.kc-option.incorrect::after, .scenario-choice.incorrect::after { content: '\2715'; font-weight: 800; margin-left: auto; padding-left: 10px; flex-shrink: 0; }
+.nav-btn, .chip-btn, .section-complete-btn { min-height: 44px; }
+.header-back { min-height: 40px; }
+.so-card { font-family: var(--font-body); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 </head>
 <body>
 
 <!-- FIXED HEADER -->
 <header class="header">
+  <button type="button" class="menu-btn" id="menuBtn" onclick="toggleSidebar()" aria-expanded="false" aria-controls="sidebar" aria-label="Show module sections"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
   <a href="index.html" class="header-back">← Training Hub</a>
   <div class="header-divider"></div>
   <div class="header-title">M14: Trauma-Informed Care &amp; Motivational Interviewing</div>
   <div class="header-badge">Required · Phase 1</div>
-  <div class="header-timer">
+  <div class="header-timer" role="timer" aria-label="Time elapsed">
     <div class="timer-dot"></div>
     <span id="timerDisplay">0:00</span>
   </div>
 </header>
 
 <div class="layout">
+  <div class="sidebar-scrim" id="sidebarScrim" onclick="toggleSidebar(false)"></div>
 
   <!-- SIDEBAR -->
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar" id="sidebar" aria-label="Module sections">
     <div class="sidebar-top">
       <div class="sidebar-module-name">Module M14</div>
       <div class="sidebar-progress-track">
@@ -405,11 +453,11 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
         <h1>Trauma-Informed Care &amp; Motivational Interviewing</h1>
         <p>This 3-hour training covers the foundations of Trauma-Informed Care (TIC) and Motivational Interviewing (MI) for ECM care managers. You will learn to recognize trauma responses, build trust with members, apply MI techniques in ECM practice, and maintain your own wellbeing through self-care strategies.</p>
         <div class="intro-chips">
-          <span class="intro-chip">⏱ ~3 Hours</span>
-          <span class="intro-chip">📋 8 Content Sections</span>
-          <span class="intro-chip">✅ Knowledge Checks</span>
-          <span class="intro-chip">🎓 Certificate on Completion</span>
-          <span class="intro-chip">📄 SAMHSA TIC Framework Aligned</span>
+          <span class="intro-chip">~3 Hours</span>
+          <span class="intro-chip">8 Content Sections</span>
+          <span class="intro-chip">Knowledge Checks</span>
+          <span class="intro-chip">Certificate on Completion</span>
+          <span class="intro-chip">SAMHSA TIC Framework Aligned</span>
         </div>
       </div>
 
@@ -438,7 +486,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="callout callout-policy">
-        <div class="callout-icon">📋</div>
+        <div class="callout-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div>
         <div class="callout-body">
           <div class="callout-title">Policy Reference</div>
           <div class="callout-text">This module is aligned to the <strong>SAMHSA Trauma-Informed Care framework</strong>, <strong>DHCS APL 23-032</strong> (ECM Program Requirements), and <strong>CalLINKS practice standards</strong>. All CBO staff delivering ECM services through the CalLINKS Community Care Hub (CCH) must complete this training during Phase 1 onboarding.</div>
@@ -446,8 +494,8 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="nav-row">
-        <button class="nav-btn" disabled>← Previous</button>
-        <button class="nav-btn nav-btn-primary" onclick="goToSection(1)">Begin Training →</button>
+        <button type="button" class="nav-btn" disabled>← Previous</button>
+        <button type="button" class="nav-btn nav-btn-primary" onclick="goToSection(1)">Begin Training →</button>
       </div>
     </div>
 
@@ -510,7 +558,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="callout callout-policy">
-        <div class="callout-icon">📋</div>
+        <div class="callout-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div>
         <div class="callout-body">
           <div class="callout-title">Policy Reference: SAMHSA TIC Framework</div>
           <div class="callout-text">The six principles above are drawn directly from SAMHSA's concept of a trauma-informed approach. DHCS APL 23-032 requires that ECM providers use evidence-based engagement techniques, and CalLINKS practice standards require all CBO staff to apply TIC principles in every member interaction.</div>
@@ -540,7 +588,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 
       <div class="knowledge-check" id="kc-1">
         <div class="kc-header">
-          <div class="kc-icon">❓</div>
+          <div class="kc-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
           <div class="kc-header-text">
             <h4>Knowledge Check</h4>
             <p>Answer before advancing to the next section</p>
@@ -564,10 +612,10 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
         <div class="kc-feedback" id="kc-1-feedback"></div>
       </div>
 
-      <button class="section-complete-btn" id="complete-1" onclick="completeSection(1)">Mark Section Complete &amp; Continue →</button>
+      <button type="button" class="section-complete-btn" id="complete-1" onclick="completeSection(1)">Mark Section Complete &amp; Continue →</button>
       <div class="nav-row">
-        <button class="nav-btn" onclick="goToSection(0)">← Introduction</button>
-        <button class="nav-btn nav-btn-primary" onclick="goToSection(2)">Section 2: Trauma Responses →</button>
+        <button type="button" class="nav-btn" onclick="goToSection(0)">← Introduction</button>
+        <button type="button" class="nav-btn nav-btn-primary" onclick="goToSection(2)">Section 2: Trauma Responses →</button>
       </div>
     </div>
 
@@ -592,7 +640,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="callout callout-warning">
-        <div class="callout-icon">⚠️</div>
+        <div class="callout-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
         <div class="callout-body">
           <div class="callout-title">The "Difficult Client" Reframe</div>
           <div class="callout-text">When you find yourself thinking "this member is difficult," pause and reframe: <strong>"What happened to this person that makes this behavior make sense?"</strong> This shift from "What is wrong with you?" to "What happened to you?" is the foundation of trauma-informed practice. It does not excuse harmful behavior, but it changes how you respond to it.</div>
@@ -613,7 +661,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="callout callout-tip">
-        <div class="callout-icon">💡</div>
+        <div class="callout-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div>
         <div class="callout-body">
           <div class="callout-title">Documentation Best Practice</div>
           <div class="callout-text">In Sprite, document observable behavior without interpreting it. Write: "Member raised their voice and asked to end the visit early. Care manager acknowledged their preference and scheduled a follow-up call." Do NOT write: "Member was aggressive and non-compliant." Language matters in the permanent record.</div>
@@ -643,7 +691,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 
       <div class="knowledge-check" id="kc-2">
         <div class="kc-header">
-          <div class="kc-icon">❓</div>
+          <div class="kc-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
           <div class="kc-header-text">
             <h4>Knowledge Check</h4>
             <p>Answer before advancing</p>
@@ -667,10 +715,10 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
         <div class="kc-feedback" id="kc-2-feedback"></div>
       </div>
 
-      <button class="section-complete-btn" id="complete-2" onclick="completeSection(2)">Mark Section Complete &amp; Continue →</button>
+      <button type="button" class="section-complete-btn" id="complete-2" onclick="completeSection(2)">Mark Section Complete &amp; Continue →</button>
       <div class="nav-row">
-        <button class="nav-btn" onclick="goToSection(1)">← Section 1</button>
-        <button class="nav-btn nav-btn-primary" onclick="goToSection(3)">Section 3: Safety &amp; Trust →</button>
+        <button type="button" class="nav-btn" onclick="goToSection(1)">← Section 1</button>
+        <button type="button" class="nav-btn nav-btn-primary" onclick="goToSection(3)">Section 3: Safety &amp; Trust →</button>
       </div>
     </div>
 
@@ -708,7 +756,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="callout callout-tip">
-        <div class="callout-icon">💡</div>
+        <div class="callout-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div>
         <div class="callout-body">
           <div class="callout-title">Why Schedule Reliability Matters More Than Content</div>
           <div class="callout-text">For members with trauma histories, <strong>predictability is a form of safety</strong>. Showing up when you said you would, calling at the agreed time, and following through on small commitments builds more trust than any clinical intervention. If you must cancel or reschedule, notify the member as early as possible and acknowledge the change.</div>
@@ -728,7 +776,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="callout callout-warning">
-        <div class="callout-icon">⚠️</div>
+        <div class="callout-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
         <div class="callout-body">
           <div class="callout-title">Common Compliance Gap</div>
           <div class="callout-text">Audit findings frequently cite inconsistent member contact as a compliance issue. Beyond the regulatory risk, inconsistent contact actively damages the trust relationship with trauma-impacted members. Reliability is both a clinical best practice and a compliance requirement under DHCS APL 23-032.</div>
@@ -758,7 +806,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 
       <div class="knowledge-check" id="kc-3">
         <div class="kc-header">
-          <div class="kc-icon">❓</div>
+          <div class="kc-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
           <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
         </div>
         <div class="kc-question">You missed a scheduled phone call with a member due to a scheduling conflict. The next time you speak, what is the MOST trauma-informed response?</div>
@@ -779,10 +827,10 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
         <div class="kc-feedback" id="kc-3-feedback"></div>
       </div>
 
-      <button class="section-complete-btn" id="complete-3" onclick="completeSection(3)">Mark Section Complete &amp; Continue →</button>
+      <button type="button" class="section-complete-btn" id="complete-3" onclick="completeSection(3)">Mark Section Complete &amp; Continue →</button>
       <div class="nav-row">
-        <button class="nav-btn" onclick="goToSection(2)">← Section 2</button>
-        <button class="nav-btn nav-btn-primary" onclick="goToSection(4)">Section 4: Cultural Humility →</button>
+        <button type="button" class="nav-btn" onclick="goToSection(2)">← Section 2</button>
+        <button type="button" class="nav-btn nav-btn-primary" onclick="goToSection(4)">Section 4: Cultural Humility →</button>
       </div>
     </div>
 
@@ -818,7 +866,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="callout callout-policy">
-        <div class="callout-icon">📋</div>
+        <div class="callout-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div>
         <div class="callout-body">
           <div class="callout-title">Housing-First Framework</div>
           <div class="callout-text">CalLINKS practice standards align with the Housing-First model, which requires a <strong>non-judgmental stance</strong> on substance use, lifestyle choices, and housing readiness. You do not require sobriety, treatment compliance, or behavioral conditions as prerequisites for housing support or ECM services. Meet members where they are.</div>
@@ -838,7 +886,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="callout callout-tip">
-        <div class="callout-icon">💡</div>
+        <div class="callout-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div>
         <div class="callout-body">
           <div class="callout-title">Practical Tip: The "Pause and Check" Habit</div>
           <div class="callout-text">Before entering a member interaction, pause and ask yourself: "What assumptions am I carrying into this visit? What do I think I know about this person that I have not actually learned from them?" This 10-second habit can shift the entire dynamic of the encounter.</div>
@@ -868,7 +916,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 
       <div class="knowledge-check" id="kc-4">
         <div class="kc-header">
-          <div class="kc-icon">❓</div>
+          <div class="kc-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
           <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
         </div>
         <div class="kc-question">Which of the following BEST describes cultural humility?</div>
@@ -889,10 +937,10 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
         <div class="kc-feedback" id="kc-4-feedback"></div>
       </div>
 
-      <button class="section-complete-btn" id="complete-4" onclick="completeSection(4)">Mark Section Complete &amp; Continue →</button>
+      <button type="button" class="section-complete-btn" id="complete-4" onclick="completeSection(4)">Mark Section Complete &amp; Continue →</button>
       <div class="nav-row">
-        <button class="nav-btn" onclick="goToSection(3)">← Section 3</button>
-        <button class="nav-btn nav-btn-primary" onclick="goToSection(5)">Section 5: MI Core Principles →</button>
+        <button type="button" class="nav-btn" onclick="goToSection(3)">← Section 3</button>
+        <button type="button" class="nav-btn nav-btn-primary" onclick="goToSection(5)">Section 5: MI Core Principles →</button>
       </div>
     </div>
 
@@ -958,7 +1006,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="callout callout-warning">
-        <div class="callout-icon">⚠️</div>
+        <div class="callout-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
         <div class="callout-body">
           <div class="callout-title">Change Talk vs. Sustain Talk</div>
           <div class="callout-text"><strong>Change talk</strong> is any statement by the member that favors movement toward change: "I know I need to do something about my drinking." <strong>Sustain talk</strong> is any statement favoring the status quo: "But it's the only thing that helps me relax." Your job is to recognize both, explore sustain talk with curiosity (not correction), and gently reinforce change talk when it appears.</div>
@@ -974,7 +1022,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
             <div class="choice-letter">A</div>
             <div class="choice-text">The entire statement is change talk because the member is thinking about seeing a doctor.</div>
           </div>
-          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-5', true, 'Correct! The change talk is the member acknowledging they should see a doctor and describing the impact on their daily life (functional impairment as a motivator). The sustain talk is their negative past experience with doctors. Both are important. You would reflect the change talk to strengthen it: "Your knee is really affecting your ability to get around, and that matters to you."')">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-5', true, 'Correct! The change talk is the member acknowledging they should see a doctor and describing the impact on their daily life (functional impairment as a motivator). The sustain talk is their negative past experience with doctors. Both are important. You would reflect the change talk to strengthen it: &quot;Your knee is really affecting your ability to get around, and that matters to you.&quot;')">
             <div class="choice-letter">B</div>
             <div class="choice-text">Change talk: considering seeing a doctor, describing how the knee affects daily life. Sustain talk: hating doctors, feeling unheard. Both parts are important to acknowledge.</div>
           </div>
@@ -988,7 +1036,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 
       <div class="knowledge-check" id="kc-5">
         <div class="kc-header">
-          <div class="kc-icon">❓</div>
+          <div class="kc-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
           <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
         </div>
         <div class="kc-question">In the MI spirit (PACE), what does "Evocation" mean?</div>
@@ -1009,10 +1057,10 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
         <div class="kc-feedback" id="kc-5-feedback"></div>
       </div>
 
-      <button class="section-complete-btn" id="complete-5" onclick="completeSection(5)">Mark Section Complete &amp; Continue →</button>
+      <button type="button" class="section-complete-btn" id="complete-5" onclick="completeSection(5)">Mark Section Complete &amp; Continue →</button>
       <div class="nav-row">
-        <button class="nav-btn" onclick="goToSection(4)">← Section 4</button>
-        <button class="nav-btn nav-btn-primary" onclick="goToSection(6)">Section 6: MI in ECM Practice →</button>
+        <button type="button" class="nav-btn" onclick="goToSection(4)">← Section 4</button>
+        <button type="button" class="nav-btn nav-btn-primary" onclick="goToSection(6)">Section 6: MI in ECM Practice →</button>
       </div>
     </div>
 
@@ -1049,7 +1097,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="callout callout-tip">
-        <div class="callout-icon">💡</div>
+        <div class="callout-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div>
         <div class="callout-body">
           <div class="callout-title">Handling Ambivalence About ECM Enrollment</div>
           <div class="callout-text">Some members are ambivalent about ECM itself. They may have been enrolled by their MCP without fully understanding the program, or they may have had negative experiences with similar services. Use MI: "It sounds like you have mixed feelings about having a care manager. Can you tell me more about what concerns you?" Do not argue for the program. Let their own reasons for staying or going emerge naturally.</div>
@@ -1069,7 +1117,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="callout callout-warning">
-        <div class="callout-icon">⚠️</div>
+        <div class="callout-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
         <div class="callout-body">
           <div class="callout-title">Common Documentation Mistake</div>
           <div class="callout-text">Avoid writing notes that sound like you told the member what to do. Phrases like "Advised member to..." or "Instructed member on..." suggest a directive approach, not MI. Instead, use language like "Explored with member...", "Member identified...", or "Discussed member's perspective on..." This reflects the collaborative MI spirit and aligns with CalLINKS documentation standards.</div>
@@ -1099,18 +1147,18 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 
       <div class="knowledge-check" id="kc-6">
         <div class="kc-header">
-          <div class="kc-icon">❓</div>
+          <div class="kc-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
           <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
         </div>
         <div class="kc-question">When documenting an MI-based interaction in Sprite, which of the following note entries BEST reflects MI practice?</div>
         <div class="kc-options">
-          <div class="kc-option" onclick="checkKC(this, 'kc-6', false, 'Incorrect. This language is directive: \"educated\" and \"advised\" suggest you told the member what to do, which is the opposite of the MI approach.')">
+          <div class="kc-option" onclick="checkKC(this, 'kc-6', false, 'Incorrect. This language is directive: &quot;educated&quot; and &quot;advised&quot; suggest you told the member what to do, which is the opposite of the MI approach.')">
             <div class="kc-opt-letter">A</div>"Educated member on importance of medication adherence. Advised member to resume taking metformin as prescribed."
           </div>
           <div class="kc-option" onclick="checkKC(this, 'kc-6', true, 'Correct! This note reflects MI in action. It describes what the care manager did (explored), captures the member\'s own words (change talk), and records the collaborative next step. The language centers the member\'s perspective, which is exactly how MI-based documentation should read.')">
             <div class="kc-opt-letter">B</div>"Explored member's experience with medication. Member identified stomach side effects as primary barrier. Member stated: 'I want to manage my sugar, I just need something that doesn't make me sick.' Agreed to discuss alternatives with PCP at next visit."
           </div>
-          <div class="kc-option" onclick="checkKC(this, 'kc-6', false, 'Incorrect. While this note references MI, simply stating that you \"used MI techniques\" without describing what actually happened in the conversation is not meaningful documentation. The note should reflect the content and the member\'s response.')">
+          <div class="kc-option" onclick="checkKC(this, 'kc-6', false, 'Incorrect. While this note references MI, simply stating that you &quot;used MI techniques&quot; without describing what actually happened in the conversation is not meaningful documentation. The note should reflect the content and the member\'s response.')">
             <div class="kc-opt-letter">C</div>"Used MI techniques to encourage member to reconsider medication. Member agreed to think about it."
           </div>
           <div class="kc-option" onclick="checkKC(this, 'kc-6', false, 'Incorrect. This note documents the member\'s behavior (non-compliant) rather than the care manager\'s approach or the member\'s perspective. Labeling a member as non-compliant is not trauma-informed and does not reflect MI practice.')">
@@ -1120,10 +1168,10 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
         <div class="kc-feedback" id="kc-6-feedback"></div>
       </div>
 
-      <button class="section-complete-btn" id="complete-6" onclick="completeSection(6)">Mark Section Complete &amp; Continue →</button>
+      <button type="button" class="section-complete-btn" id="complete-6" onclick="completeSection(6)">Mark Section Complete &amp; Continue →</button>
       <div class="nav-row">
-        <button class="nav-btn" onclick="goToSection(5)">← Section 5</button>
-        <button class="nav-btn nav-btn-primary" onclick="goToSection(7)">Section 7: Self-Care →</button>
+        <button type="button" class="nav-btn" onclick="goToSection(5)">← Section 5</button>
+        <button type="button" class="nav-btn nav-btn-primary" onclick="goToSection(7)">Section 7: Self-Care →</button>
       </div>
     </div>
 
@@ -1184,7 +1232,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="callout callout-policy">
-        <div class="callout-icon">📋</div>
+        <div class="callout-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div>
         <div class="callout-body">
           <div class="callout-title">CalLINKS Practice Standard</div>
           <div class="callout-text">CalLINKS practice standards require that CBO supervisors provide regular clinical supervision for ECM care managers working with high-acuity, trauma-impacted members. Supervision should include dedicated time to process the emotional impact of the work, not just case review and compliance checks.</div>
@@ -1214,7 +1262,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 
       <div class="knowledge-check" id="kc-7">
         <div class="kc-header">
-          <div class="kc-icon">❓</div>
+          <div class="kc-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
           <div class="kc-header-text"><h4>Knowledge Check</h4><p>Answer before advancing</p></div>
         </div>
         <div class="kc-question">Which of the following BEST describes why self-care is considered a professional obligation for ECM care managers, not just a personal benefit?</div>
@@ -1235,10 +1283,10 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
         <div class="kc-feedback" id="kc-7-feedback"></div>
       </div>
 
-      <button class="section-complete-btn" id="complete-7" onclick="completeSection(7)">Mark Section Complete &amp; Continue →</button>
+      <button type="button" class="section-complete-btn" id="complete-7" onclick="completeSection(7)">Mark Section Complete &amp; Continue →</button>
       <div class="nav-row">
-        <button class="nav-btn" onclick="goToSection(6)">← Section 6</button>
-        <button class="nav-btn nav-btn-primary" onclick="goToSection(8)">Section 8: Practice Scenarios →</button>
+        <button type="button" class="nav-btn" onclick="goToSection(6)">← Section 6</button>
+        <button type="button" class="nav-btn nav-btn-primary" onclick="goToSection(8)">Section 8: Practice Scenarios →</button>
       </div>
     </div>
 
@@ -1305,7 +1353,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
         <h3>David, 45, Ambivalent About Mental Health Services</h3>
         <p>David has been your ECM member for four months. He has stabilized his housing and is managing his diabetes well. During a routine visit, he mentions: "My PCP keeps telling me I should see a therapist for my anxiety. Maybe she's right. But therapy is for people who are really messed up, you know? I've handled things on my own my whole life." What do you say?</p>
         <div class="scenario-choices">
-          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-8c', false, 'Incorrect. While supportive of the PCP\'s recommendation, this response tells David what to do rather than exploring his ambivalence. He expressed both change talk (\"maybe she\'s right\") and sustain talk (\"therapy is for people who are really messed up\"). MI requires exploring both, not pushing past the sustain talk.')">
+          <div class="scenario-choice" onclick="checkScenario(this, 'scenario-8c', false, 'Incorrect. While supportive of the PCP\'s recommendation, this response tells David what to do rather than exploring his ambivalence. He expressed both change talk (&quot;maybe she\'s right&quot;) and sustain talk (&quot;therapy is for people who are really messed up&quot;). MI requires exploring both, not pushing past the sustain talk.')">
             <div class="choice-letter">A</div>
             <div class="choice-text">Encourage him to follow his PCP's recommendation and offer to help schedule the first therapy appointment.</div>
           </div>
@@ -1322,7 +1370,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div class="callout callout-tip">
-        <div class="callout-icon">💡</div>
+        <div class="callout-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div>
         <div class="callout-body">
           <div class="callout-title">Reflection</div>
           <div class="callout-text">Notice how each scenario required you to slow down, listen, and respond to the member's actual concern rather than the surface-level problem. This is the integration of TIC and MI in practice. The member's behavior always makes sense when you understand their context.</div>
@@ -1331,7 +1379,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
 
       <div class="knowledge-check" id="kc-8">
         <div class="kc-header">
-          <div class="kc-icon">❓</div>
+          <div class="kc-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
           <div class="kc-header-text"><h4>Knowledge Check</h4><p>Final section check before assessment</p></div>
         </div>
         <div class="kc-question">A member who was recently incarcerated gives one-word answers and says they do not want "another person in their business." Using a trauma-informed MI approach, what is the BEST first response?</div>
@@ -1352,10 +1400,10 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
         <div class="kc-feedback" id="kc-8-feedback"></div>
       </div>
 
-      <button class="section-complete-btn" id="complete-8" onclick="completeSection(8)">Mark All 8 Sections Complete &amp; Take Final Assessment →</button>
+      <button type="button" class="section-complete-btn" id="complete-8" onclick="completeSection(8)">Mark All 8 Sections Complete &amp; Take Final Assessment →</button>
       <div class="nav-row">
-        <button class="nav-btn" onclick="goToSection(7)">← Section 7</button>
-        <button class="nav-btn nav-btn-primary" onclick="goToSection(9)">Final Assessment →</button>
+        <button type="button" class="nav-btn" onclick="goToSection(7)">← Section 7</button>
+        <button type="button" class="nav-btn nav-btn-primary" onclick="goToSection(9)">Final Assessment →</button>
       </div>
     </div>
 
@@ -1517,12 +1565,12 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       <div class="section-divider"></div>
 
       <div class="cert-card fade-up" id="certCard">
-        <div class="cert-watermark">🎓</div>
+        <div class="cert-watermark" aria-hidden="true"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
         <div class="cert-awarded">Certificate of Completion</div>
         <div class="cert-name" id="certName">CalLINKS Training Center</div>
         <div class="cert-desc">This certifies successful completion of the following training module with a passing score of 80% or above on the final assessment.</div>
         <div class="cert-module">M14: Trauma-Informed Care &amp; Motivational Interviewing</div>
-        <div class="cert-org">CalLINKS Pathways · Community Care Hub Training Program</div>
+        <div class="cert-org">CalLINKS Training Center · Community Care Hub Training Program</div>
         <div class="cert-meta">
           <div class="cert-meta-item">
             <div class="cert-meta-value" id="certDate"></div>
@@ -1540,7 +1588,7 @@ body { font-family: var(--font-body); background: var(--off-white); color: var(-
       </div>
 
       <div style="display:flex; gap:12px; justify-content:center; margin-top:24px; flex-wrap:wrap;">
-        <button onclick="window.print()" class="nav-btn nav-btn-primary" style="font-family:var(--font-body);">Print Certificate</button>
+        <button type="button" onclick="window.print()" class="nav-btn nav-btn-primary" style="font-family:var(--font-body);">Print Certificate</button>
         <a href="index.html" class="nav-btn" style="font-family:var(--font-body);">← Return to Training Hub</a>
       </div>
     </div>
@@ -1587,14 +1635,14 @@ function startTimer() {
 function buildSidebar() {
   const nav = document.getElementById('sidebarNav');
   nav.innerHTML = SECTIONS.map(s => `
-    <div class="sidebar-section-item ${s.id === currentSection ? 'active' : ''} ${completed.has(s.id) ? 'complete' : ''}"
-         id="nav-${s.id}" onclick="goToSection(${s.id})">
-      <div class="ssi-num">${completed.has(s.id) ? '✓' : s.icon}</div>
-      <div class="ssi-info">
-        <div class="ssi-title">${s.title}</div>
-        ${s.time ? `<div class="ssi-time">⏱ ${s.time}</div>` : ''}
-      </div>
-    </div>
+    <button type="button" class="sidebar-section-item ${s.id === currentSection ? 'active' : ''} ${completed.has(s.id) ? 'complete' : ''}"
+         id="nav-${s.id}" onclick="goToSection(${s.id})"${s.id === currentSection ? ' aria-current="true"' : ''}>
+      <span class="ssi-num" aria-hidden="true">${completed.has(s.id) ? '✓' : (s.id === 0 ? '•' : s.id)}</span>
+      <span class="ssi-info">
+        <span class="ssi-title">${s.title}</span>
+        ${s.time ? `<span class="ssi-time">${s.time}</span>` : ''}
+      </span>
+    </button>
   `).join('');
 }
 
@@ -1611,7 +1659,8 @@ function goToSection(n) {
   document.getElementById(`pane-${n}`).classList.add('active');
   currentSection = n;
   buildSidebar();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  scrollTopSmart();
+  toggleSidebar(false);
   if (n > 0 && n < 9) completed.add(0); // mark intro done when navigating past
   updateSidebarProgress();
 }
@@ -1636,7 +1685,7 @@ function checkScenario(el, scenarioId, isCorrect, feedback) {
   el.classList.add(isCorrect ? 'correct' : 'incorrect');
   const fb = document.getElementById(scenarioId + '-feedback');
   fb.className = 'scenario-feedback show ' + (isCorrect ? 'feedback-correct' : 'feedback-incorrect');
-  fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + feedback;
+  fb.innerHTML = (isCorrect ? '✓ ' : '✕ ') + feedback;
 }
 
 // ── KNOWLEDGE CHECKS ──────────────────────────────
@@ -1650,7 +1699,7 @@ function checkKC(el, kcId, isCorrect, feedback) {
   el.classList.add(isCorrect ? 'correct' : 'incorrect');
   const fb = document.getElementById(kcId + '-feedback');
   fb.className = 'kc-feedback show ' + (isCorrect ? 'kc-feedback-correct' : 'kc-feedback-incorrect');
-  fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + feedback;
+  fb.innerHTML = (isCorrect ? '✓ ' : '✕ ') + feedback;
 }
 
 // ── QUIZ ──────────────────────────────────────────
@@ -1658,7 +1707,6 @@ function answerQuiz(el, qIndex, isCorrect) {
   const card = el.closest('.quiz-question-card');
   if (card.querySelector('.correct, .incorrect')) return;
   card.querySelectorAll('.kc-option').forEach(c => {
-    c.onclick = null;
     if (c !== el) c.classList.add('revealed');
   });
   el.classList.add(isCorrect ? 'correct' : 'incorrect');
@@ -1699,10 +1747,10 @@ function showQuizResults() {
   document.getElementById('rb-incorrect').textContent = 10 - quizScore;
   document.getElementById('rb-score').textContent = pct + '%';
   document.getElementById('resultsActions').innerHTML = passed
-    ? `<button onclick="goToSection(10); markComplete();" class="section-complete-btn" style="margin:0; max-width:280px; font-family:var(--font-body);">Get Certificate →</button>
+    ? `<button type="button" onclick="goToSection(10); markComplete();" class="section-complete-btn" style="margin:0; max-width:280px; font-family:var(--font-body);">Get Certificate →</button>
        <a href="index.html" class="nav-btn" style="font-family:var(--font-body);">Return to Hub</a>`
-    : `<button onclick="resetQuiz()" class="section-complete-btn" style="margin:0; max-width:280px; background:var(--navy); font-family:var(--font-body);">Retake Assessment →</button>
-       <button onclick="goToSection(1)" class="nav-btn" style="font-family:var(--font-body);">Review Content</button>`;
+    : `<button type="button" onclick="resetQuiz()" class="section-complete-btn" style="margin:0; max-width:280px; background:var(--navy); font-family:var(--font-body);">Retake Assessment →</button>
+       <button type="button" onclick="goToSection(1)" class="nav-btn" style="font-family:var(--font-body);">Review Content</button>`;
   // Show results
   document.querySelectorAll('.quiz-question-card').forEach(c => c.style.display = 'none');
   document.getElementById('quizResults').style.display = 'block';
@@ -1751,6 +1799,44 @@ if (localStorage.getItem('callinks_module_M14_complete')) {
   document.getElementById('certDate').textContent = localStorage.getItem('callinks_module_M14_date') || new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
   document.getElementById('certScore').textContent = score + '%';
 }
+
+// == Remediation: mobile section rail, keyboard access, reduced motion ==
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function scrollTopSmart() { window.scrollTo({ top: 0, behavior: prefersReducedMotion.matches ? 'auto' : 'smooth' }); }
+function toggleSidebar(force) {
+  const sb = document.getElementById('sidebar');
+  const scrim = document.getElementById('sidebarScrim');
+  const btn = document.getElementById('menuBtn');
+  const wasOpen = sb.classList.contains('open');
+  const open = typeof force === 'boolean' ? force : !wasOpen;
+  if (open === wasOpen) return;
+  sb.classList.toggle('open', open);
+  scrim.classList.toggle('show', open);
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) {
+    const current = sb.querySelector('.sidebar-section-item.active') || sb.querySelector('.sidebar-section-item');
+    if (current) current.focus();
+  } else if (document.activeElement && sb.contains(document.activeElement)) {
+    btn.focus();
+  }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleSidebar(false); });
+// Static answer choices become keyboard-operable buttons
+document.querySelectorAll('.kc-option, .scenario-choice, .so-card').forEach(el => {
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', '0');
+});
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if ((e.key === 'Enter' || e.key === ' ') && t instanceof Element && t.matches('.kc-option, .scenario-choice, .so-card')) {
+    e.preventDefault();
+    t.click();
+  }
+});
+// Answer feedback is announced to assistive tech
+document.querySelectorAll('.kc-feedback, .scenario-feedback').forEach(el => el.setAttribute('role', 'status'));
+// Progress bars are described by their adjacent text
+document.querySelectorAll('.sidebar-progress-track, .quiz-progress-bar').forEach(el => el.setAttribute('aria-hidden', 'true'));
 </script>
 </body>
 </html>

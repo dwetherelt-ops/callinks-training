@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CalLINKS Pathways — Training Center</title>
+<title>CalLINKS Training Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -26,7 +26,13 @@
   --gray-200: #E2E8F0;
   --gray-400: #94A3B8;
   --gray-600: #64748B;
+  --gray-700: #4A5568;
   --gray-800: #2D3748;
+  --teal-text: #1E7286;
+  --teal-deep: #1E7286;
+  --teal-deeper: #175D6E;
+  --gold-text: #8A5A08;
+  --green-text: #24703C;
   --font-display: 'DM Serif Display', Georgia, serif;
   --font-body: 'DM Sans', sans-serif;
   --shadow-sm: 0 1px 3px rgba(27,58,107,0.08), 0 1px 2px rgba(27,58,107,0.06);
@@ -68,11 +74,11 @@ body {
 }
 .nav-brand-text { display: flex; flex-direction: column; }
 .nav-brand-name { font-size: 15px; font-weight: 700; color: white; line-height: 1.1; }
-.nav-brand-sub { font-size: 10px; color: var(--teal-light); text-transform: uppercase; letter-spacing: 1px; }
+.nav-brand-sub { font-size: 12px; color: var(--teal-light); text-transform: uppercase; letter-spacing: 1px; }
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-link {
   padding: 6px 14px; border-radius: 8px; text-decoration: none;
-  font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.7);
+  font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.75);
   transition: all .2s; cursor: pointer; background: none; border: none;
 }
 .nav-link:hover, .nav-link.active { color: white; background: rgba(255,255,255,0.1); }
@@ -81,7 +87,7 @@ body {
 .nav-user {
   display: flex; align-items: center; gap: 8px;
   padding: 6px 12px; border-radius: 8px;
-  background: rgba(255,255,255,0.08); cursor: pointer;
+  background: rgba(255,255,255,0.08);
 }
 .nav-avatar {
   width: 28px; height: 28px; border-radius: 50%;
@@ -114,16 +120,16 @@ body {
   color: white; margin-bottom: 14px;
 }
 .hero h1 em { color: var(--teal-light); font-style: normal; }
-.hero-sub { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 28px; max-width: 520px; }
+.hero-sub { font-size: 16px; color: rgba(255,255,255,0.78); line-height: 1.6; margin-bottom: 28px; max-width: 520px; }
 .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
 .btn-primary {
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--teal); color: white; border: none;
+  background: var(--teal-deep); color: white; border: none;
   padding: 11px 24px; border-radius: 10px; font-size: 14px; font-weight: 600;
   cursor: pointer; text-decoration: none;
   transition: all .2s; box-shadow: 0 4px 14px rgba(42,143,164,0.4);
 }
-.btn-primary:hover { background: var(--teal-light); transform: translateY(-1px); }
+.btn-primary:hover { background: var(--teal-deeper); transform: translateY(-1px); }
 .btn-outline {
   display: inline-flex; align-items: center; gap: 8px;
   background: rgba(255,255,255,0.1); color: white;
@@ -139,13 +145,13 @@ body {
   border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-lg);
   padding: 28px;
 }
-.stats-card-title { font-size: 11px; font-weight: 600; color: var(--teal-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+.stats-card-title { font-size: 12px; font-weight: 600; color: var(--teal-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
 .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
 .stat-item { text-align: center; }
 .stat-num { font-family: var(--font-display); font-size: 32px; color: white; line-height: 1; }
-.stat-label { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+.stat-label { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 4px; }
 .hero-progress { margin-top: 4px; }
-.hero-progress-label { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+.hero-progress-label { display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.78); margin-bottom: 8px; }
 .progress-track { height: 6px; background: rgba(255,255,255,0.15); border-radius: 3px; overflow: hidden; }
 .progress-fill { height: 100%; background: var(--teal-light); border-radius: 3px; transition: width .6s ease; }
 
@@ -173,7 +179,7 @@ body {
 }
 .qs-info { min-width: 0; }
 .qs-value { font-size: 24px; font-weight: 700; color: var(--navy); line-height: 1; }
-.qs-label { font-size: 12px; color: var(--gray-600); margin-top: 3px; }
+.qs-label { font-size: 13px; color: var(--gray-600); margin-top: 3px; }
 
 /* ── LAYOUT 2-COL ───────────────────────────────── */
 .content-layout { display: grid; grid-template-columns: 1fr 320px; gap: 32px; }
@@ -187,15 +193,15 @@ body {
   background: white; font-size: 13px; font-weight: 500; color: var(--gray-600);
   cursor: pointer; transition: all .15s;
 }
-.filter-btn:hover { border-color: var(--teal); color: var(--teal); }
-.filter-btn.active { background: var(--teal); border-color: var(--teal); color: white; }
+.filter-btn:hover { border-color: var(--teal-text); color: var(--teal-text); }
+.filter-btn.active { background: var(--teal-deep); border-color: var(--teal-deep); color: white; }
 .search-box {
   margin-left: auto; display: flex; align-items: center; gap: 8px;
   background: white; border: 1.5px solid var(--gray-200); border-radius: 8px;
   padding: 6px 14px;
 }
-.search-box input { border: none; outline: none; font-size: 13px; color: var(--gray-800); font-family: var(--font-body); width: 180px; }
-.search-icon { color: var(--gray-400); font-size: 14px; }
+.search-box input { border: none; outline: none; font-size: 14px; color: var(--gray-800); font-family: var(--font-body); width: 180px; }
+.search-icon { color: var(--gray-600); font-size: 14px; }
 
 .modules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .module-card {
@@ -213,18 +219,18 @@ body {
   display: flex; align-items: center; justify-content: center; font-size: 18px;
 }
 .mc-badge {
-  font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 10px;
+  font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 10px;
   text-transform: uppercase; letter-spacing: 0.5px;
 }
-.badge-callinks { background: var(--teal-pale); color: var(--teal); }
-.badge-sprite { background: var(--gold-pale); color: #B8780A; }
+.badge-callinks { background: var(--teal-pale); color: var(--teal-text); }
+.badge-sprite { background: var(--gold-pale); color: var(--gold-text); }
 .badge-required { background: rgba(192,57,43,0.1); color: var(--red); }
 
-.mc-title { font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+.mc-title { font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.3; }
 .mc-body { padding: 14px 16px; }
-.mc-desc { font-size: 12.5px; color: var(--gray-600); line-height: 1.5; margin-bottom: 12px; }
+.mc-desc { font-size: 14px; color: var(--gray-600); line-height: 1.5; margin-bottom: 12px; }
 .mc-meta { display: flex; align-items: center; gap: 12px; }
-.mc-meta-item { display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--gray-400); }
+.mc-meta-item { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--gray-600); }
 .mc-footer { padding: 12px 16px; background: var(--gray-100); display: flex; align-items: center; justify-content: space-between; }
 .mc-status { display: flex; align-items: center; gap: 6px; }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; }
@@ -232,9 +238,9 @@ body {
 .status-inprogress { background: var(--gold); }
 .status-available { background: var(--teal); }
 .status-locked { background: var(--gray-400); }
-.status-text { font-size: 11.5px; font-weight: 600; color: var(--gray-600); }
+.status-text { font-size: 13px; font-weight: 600; color: var(--gray-700); }
 .mc-action {
-  font-size: 12px; font-weight: 600; color: var(--teal);
+  font-size: 13px; font-weight: 600; color: var(--teal-text);
   display: flex; align-items: center; gap: 4px;
 }
 .mc-progress-bar { height: 3px; background: var(--gray-200); }
@@ -247,7 +253,7 @@ body {
   background: white; border-radius: var(--radius); border: 1px solid var(--gray-200);
   padding: 20px; box-shadow: var(--shadow-sm);
 }
-.sc-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.sc-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
 .sc-title-icon { width: 24px; height: 24px; border-radius: 6px; background: var(--teal-pale); display: flex; align-items: center; justify-content: center; font-size: 13px; }
 
 /* Pathway track */
@@ -259,14 +265,14 @@ body {
 .pathway-num {
   width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 700;
+  font-size: 12px; font-weight: 700;
 }
 .ph-done { background: var(--green); color: white; }
 .ph-current { background: var(--teal); color: white; }
 .ph-upcoming { background: var(--gray-200); color: var(--gray-600); }
 .pathway-info { flex: 1; min-width: 0; }
-.pathway-name { font-size: 12.5px; font-weight: 600; color: var(--navy); }
-.pathway-sub { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+.pathway-name { font-size: 14px; font-weight: 600; color: var(--navy); }
+.pathway-sub { font-size: 13px; color: var(--gray-600); margin-top: 2px; }
 
 /* Announcements */
 .announcement {
@@ -275,8 +281,8 @@ body {
 }
 .announcement:last-child { border-bottom: none; }
 .ann-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
-.ann-text { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
-.ann-date { font-size: 11px; color: var(--gray-400); margin-top: 3px; }
+.ann-text { font-size: 14px; color: var(--gray-600); line-height: 1.5; }
+.ann-date { font-size: 13px; color: var(--gray-600); margin-top: 3px; }
 
 /* Cert card */
 .cert-preview {
@@ -287,8 +293,8 @@ body {
 .cert-preview:hover { transform: scale(1.02); }
 .cert-preview::before { content: ''; position: absolute; top: -20px; right: -20px; width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,0.08); }
 .cert-preview-icon { font-size: 32px; margin-bottom: 8px; }
-.cert-preview-title { font-size: 13px; font-weight: 700; color: white; }
-.cert-preview-sub { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 4px; }
+.cert-preview-title { font-size: 14px; font-weight: 700; color: white; }
+.cert-preview-sub { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 4px; }
 
 /* ── LEARNING PATH SECTION ──────────────────────── */
 .learning-path-section { margin-top: 48px; }
@@ -301,16 +307,16 @@ body {
 .phase-num-badge {
   display: inline-flex; align-items: center; gap: 6px;
   background: var(--navy); color: white; border-radius: 6px;
-  padding: 3px 10px; font-size: 11px; font-weight: 700; margin-bottom: 12px;
+  padding: 4px 10px; font-size: 12px; font-weight: 700; margin-bottom: 12px;
   text-transform: uppercase; letter-spacing: 0.5px;
 }
 .phase-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-.phase-duration { font-size: 11.5px; color: var(--gray-400); margin-bottom: 12px; }
+.phase-duration { font-size: 13px; color: var(--gray-600); margin-bottom: 12px; }
 .phase-modules-list { display: flex; flex-direction: column; gap: 6px; }
 .phase-module-chip {
   display: flex; align-items: center; gap: 8px;
   padding: 6px 10px; border-radius: 8px; background: var(--gray-100);
-  font-size: 12px; color: var(--gray-700); cursor: pointer; transition: all .15s;
+  font-size: 13px; color: var(--gray-700); cursor: pointer; transition: all .15s;
 }
 .phase-module-chip:hover { background: var(--teal-pale); color: var(--teal); }
 .phase-module-chip .chip-icon { font-size: 14px; }
@@ -322,9 +328,9 @@ body {
 }
 .footer-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
 .footer-brand { font-family: var(--font-display); font-size: 18px; color: white; }
-.footer-sub { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+.footer-sub { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 4px; }
 .footer-links { display: flex; gap: 20px; }
-.footer-link { font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; }
+.footer-link { font-size: 13px; color: rgba(255,255,255,0.75); text-decoration: none; }
 .footer-link:hover { color: var(--teal-light); }
 
 /* ── MODAL ──────────────────────────────────────── */
@@ -342,13 +348,14 @@ body {
 }
 @keyframes modalIn { from { opacity:0; transform: translateY(16px) scale(.97); } to { opacity:1; transform: none; } }
 .modal-close {
-  position: absolute; top: 16px; right: 16px;
+  position: absolute; top: 10px; right: 10px;
   background: var(--gray-100); border: none; border-radius: 8px;
-  width: 32px; height: 32px; cursor: pointer; font-size: 16px; color: var(--gray-600);
+  width: 44px; height: 44px; cursor: pointer; color: var(--gray-600);
+  display: flex; align-items: center; justify-content: center;
 }
 .modal h2 { font-family: var(--font-display); font-size: 24px; color: var(--navy); margin-bottom: 8px; }
 .modal-sub { font-size: 14px; color: var(--gray-600); margin-bottom: 20px; }
-.modal-detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--gray-100); font-size: 13px; }
+.modal-detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--gray-100); font-size: 14px; }
 .modal-detail-row:last-of-type { border-bottom: none; }
 .modal-detail-label { color: var(--gray-600); }
 .modal-detail-value { font-weight: 600; color: var(--navy); }
@@ -358,7 +365,7 @@ body {
 .toast {
   position: fixed; bottom: 24px; right: 24px;
   background: var(--navy); color: white; border-radius: 10px;
-  padding: 12px 20px; font-size: 13px; z-index: 500;
+  padding: 12px 20px; font-size: 14px; z-index: 500;
   transform: translateY(100px); opacity: 0;
   transition: all .3s ease; max-width: 320px;
   border-left: 4px solid var(--teal);
@@ -387,11 +394,37 @@ body {
 .fade-up-delay-2 { animation-delay: .2s; opacity: 0; }
 .fade-up-delay-3 { animation-delay: .3s; opacity: 0; }
 
-.coming-soon-ribbon {
-  position: absolute; top: 10px; right: -24px;
-  background: var(--gold); color: white; font-size: 9px; font-weight: 700;
-  padding: 2px 28px; transform: rotate(35deg); letter-spacing: 0.5px;
-  text-transform: uppercase;
+
+/* == Remediation layer: tokens, focus, motion, icons, mobile nav == */
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.topnav :focus-visible, .hero :focus-visible, .footer :focus-visible,
+.cert-preview:focus-visible { outline-color: #9BDCEB; }
+.svg-icon { width: 1.2em; height: 1.2em; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; }
+.qs-icon .svg-icon { width: 22px; height: 22px; }
+.sc-title-icon .svg-icon { width: 14px; height: 14px; color: var(--teal-text); }
+.ann-icon .svg-icon { width: 18px; height: 18px; color: var(--teal-text); }
+.search-icon .svg-icon { width: 16px; height: 16px; }
+.chip-icon .svg-icon { width: 14px; height: 14px; }
+.mc-icon .svg-icon { width: 20px; height: 20px; }
+.modal-close .svg-icon { width: 20px; height: 20px; }
+.cert-preview-icon .svg-icon { width: 30px; height: 30px; color: white; }
+.nav-link { min-height: 44px; display: inline-flex; align-items: center; font-family: var(--font-body); }
+.filter-btn, .search-box { min-height: 44px; }
+.phase-module-chip { min-height: 44px; border: none; width: 100%; font-family: var(--font-body); text-align: left; }
+.module-card[role="button"], .cert-preview[role="button"] { cursor: pointer; }
+.phases-scroll:focus-visible { outline-offset: -3px; }
+@media (max-width: 760px) {
+  .topnav-inner { height: auto; min-height: 64px; flex-wrap: wrap; padding: 8px 16px; row-gap: 4px; }
+  .nav-links { order: 3; flex-basis: 100%; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
@@ -403,15 +436,15 @@ body {
     <a href="index.html" class="nav-brand">
       <div class="nav-logo">CL</div>
       <div class="nav-brand-text">
-        <span class="nav-brand-name">CalLINKS Pathways</span>
+        <span class="nav-brand-name">CalLINKS</span>
         <span class="nav-brand-sub">Training Center</span>
       </div>
     </a>
     <div class="nav-links">
       <a href="index.html" class="nav-link active">Training Hub</a>
       <a href="dashboard.html" class="nav-link">Dashboard</a>
-      <span class="nav-link" onclick="showToast('Resources library coming soon')">Resources</span>
-      <span class="nav-link" onclick="showToast('Help center coming soon')">Help</span>
+      <button type="button" class="nav-link" onclick="showToast('Resources library coming soon')">Resources</button>
+      <button type="button" class="nav-link" onclick="showToast('Help center coming soon')">Help</button>
     </div>
     <div class="nav-actions">
       <div class="nav-user">
@@ -434,8 +467,8 @@ body {
         <h1>Build a <em>Compliant</em>,<br>Confident CBO Network</h1>
         <p class="hero-sub">Structured onboarding, CalAIM policy training, and compliance tools for Community-Based Organizations participating in the CalLINKS Community Care Hub. Aligned to DHCS ECM/CS requirements and MCP standards.</p>
         <div class="hero-cta-row">
-          <a href="ecm-core-services.html" class="btn-primary">▶ &nbsp;Start ECM Training</a>
-          <a href="dashboard.html" class="btn-outline">📊 &nbsp;View Dashboard</a>
+          <a href="ecm-core-services.html" class="btn-primary">Start ECM Training</a>
+          <a href="dashboard.html" class="btn-outline">View Dashboard</a>
         </div>
       </div>
       <div class="hero-stats-card fade-up fade-up-delay-2">
@@ -463,7 +496,7 @@ body {
             <span>Overall Progress</span>
             <span id="progressPct">7%</span>
           </div>
-          <div class="progress-track">
+          <div class="progress-track" aria-hidden="true">
             <div class="progress-fill" id="heroProgressFill" style="width: 7%"></div>
           </div>
         </div>
@@ -478,35 +511,35 @@ body {
   <!-- QUICK STATS -->
   <div class="quick-stats fade-up fade-up-delay-1">
     <div class="qs-card">
-      <div class="qs-icon" style="background:#EEF2FF;">📚</div>
+      <div class="qs-icon" style="background:#EEF2FF;color:#3F4FA8;"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
       <div class="qs-info">
         <div class="qs-value">15</div>
         <div class="qs-label">Training Modules</div>
       </div>
     </div>
     <div class="qs-card">
-      <div class="qs-icon" style="background:#D6EEF3;">⏱</div>
+      <div class="qs-icon" style="background:#D6EEF3;color:var(--teal-text);"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
       <div class="qs-info">
         <div class="qs-value">~28h</div>
         <div class="qs-label">Total Content</div>
       </div>
     </div>
     <div class="qs-card">
-      <div class="qs-icon" style="background:#E4F4EB;">✅</div>
+      <div class="qs-icon" style="background:#E4F4EB;color:var(--green-text);"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></div>
       <div class="qs-info">
         <div class="qs-value">5</div>
         <div class="qs-label">Onboarding Phases</div>
       </div>
     </div>
     <div class="qs-card">
-      <div class="qs-icon" style="background:#FEF3DC;">🏅</div>
+      <div class="qs-icon" style="background:#FEF3DC;color:var(--gold-text);"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
       <div class="qs-info">
         <div class="qs-value">4</div>
         <div class="qs-label">Certifications Available</div>
       </div>
     </div>
     <div class="qs-card">
-      <div class="qs-icon" style="background:#FDECEA;">⚡</div>
+      <div class="qs-icon" style="background:#FDECEA;color:var(--red);"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
       <div class="qs-info">
         <div class="qs-value">4</div>
         <div class="qs-label">Active CBOs</div>
@@ -525,14 +558,14 @@ body {
       </div>
 
       <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterModules('all', this)">All Modules</button>
-        <button class="filter-btn" onclick="filterModules('callinks', this)">CalLINKS-Led</button>
-        <button class="filter-btn" onclick="filterModules('sprite', this)">Sprite-Led</button>
-        <button class="filter-btn" onclick="filterModules('available', this)">Available Now</button>
-        <button class="filter-btn" onclick="filterModules('required', this)">Required</button>
+        <button type="button" class="filter-btn active" aria-pressed="true" onclick="filterModules('all', this)">All Modules</button>
+        <button type="button" class="filter-btn" aria-pressed="false" onclick="filterModules('callinks', this)">CalLINKS-Led</button>
+        <button type="button" class="filter-btn" aria-pressed="false" onclick="filterModules('sprite', this)">Sprite-Led</button>
+        <button type="button" class="filter-btn" aria-pressed="false" onclick="filterModules('available', this)">Available Now</button>
+        <button type="button" class="filter-btn" aria-pressed="false" onclick="filterModules('required', this)">Required</button>
         <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input type="text" placeholder="Search modules..." oninput="searchModules(this.value)">
+          <span class="search-icon" aria-hidden="true"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <input type="text" placeholder="Search modules..." aria-label="Search modules" oninput="searchModules(this.value)">
         </div>
       </div>
 
@@ -546,7 +579,7 @@ body {
 
       <!-- Onboarding Pathway -->
       <div class="sidebar-card">
-        <div class="sc-title"><div class="sc-title-icon">🗺</div>Onboarding Pathway</div>
+        <div class="sc-title"><div class="sc-title-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></div>Onboarding Pathway</div>
         <div class="pathway-item">
           <div class="pathway-num ph-done">✓</div>
           <div class="pathway-info">
@@ -586,23 +619,23 @@ body {
 
       <!-- Announcements -->
       <div class="sidebar-card">
-        <div class="sc-title"><div class="sc-title-icon">📢</div>Announcements</div>
+        <div class="sc-title"><div class="sc-title-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>Announcements</div>
         <div class="announcement">
-          <div class="ann-icon">🆕</div>
+          <div class="ann-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
           <div>
             <div class="ann-text"><strong>New Module Live:</strong> ECM 7 Core Services interactive training now available. 60-min, knowledge checks included.</div>
             <div class="ann-date">April 2026</div>
           </div>
         </div>
         <div class="announcement">
-          <div class="ann-icon">📋</div>
+          <div class="ann-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div>
           <div>
             <div class="ann-text"><strong>DHCS Update:</strong> APL 23-032 ECM Requirements updated. Module M01 content reflects latest guidance.</div>
             <div class="ann-date">March 2026</div>
           </div>
         </div>
         <div class="announcement">
-          <div class="ann-icon">🎯</div>
+          <div class="ann-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
           <div>
             <div class="ann-text"><strong>Reminder:</strong> All Phase 1 modules must be complete before first caseload assignment.</div>
             <div class="ann-date">Ongoing</div>
@@ -611,38 +644,38 @@ body {
       </div>
 
       <!-- Certificate Preview -->
-      <div class="cert-preview" onclick="showToast('Complete all required modules to earn your certificate')">
-        <div class="cert-preview-icon">🎓</div>
+      <div class="cert-preview" role="button" tabindex="0" onclick="showToast('Complete all required modules to earn your certificate')">
+        <div class="cert-preview-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
         <div class="cert-preview-title">ECM Foundations Certificate</div>
         <div class="cert-preview-sub">Complete Modules M01–M05 + M11 to earn this certification</div>
       </div>
 
       <!-- Resources Card -->
       <div class="sidebar-card">
-        <div class="sc-title"><div class="sc-title-icon">📁</div>Key Resources</div>
+        <div class="sc-title"><div class="sc-title-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></div>Key Resources</div>
         <div class="announcement">
-          <div class="ann-icon">📄</div>
+          <div class="ann-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div>
           <div>
             <div class="ann-text" style="font-weight:600; color: var(--navy);">DHCS APL 23-032</div>
             <div class="ann-date">ECM Program Requirements</div>
           </div>
         </div>
         <div class="announcement">
-          <div class="ann-icon">📄</div>
+          <div class="ann-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div>
           <div>
             <div class="ann-text" style="font-weight:600; color: var(--navy);">DHCS APL 21-017</div>
             <div class="ann-date">Community Supports Policy</div>
           </div>
         </div>
         <div class="announcement">
-          <div class="ann-icon">🔗</div>
+          <div class="ann-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
           <div>
             <div class="ann-text" style="font-weight:600; color: var(--navy);">CCH Toolkit (DHCS)</div>
             <div class="ann-date">Community Care Hub guidance</div>
           </div>
         </div>
         <div class="announcement">
-          <div class="ann-icon">📊</div>
+          <div class="ann-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16v-3"/><path d="M12 16V8"/><path d="M17 16v-5"/></svg></div>
           <div>
             <div class="ann-text" style="font-weight:600; color: var(--navy);">CLR Implementation Guide</div>
             <div class="ann-date">Closed-Loop Referral standards</div>
@@ -660,9 +693,9 @@ body {
       <p class="section-sub">Your complete journey from pre-screening to live caseload. All modules mapped to their delivery phase.</p>
     </div>
     <div style="background:white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200); overflow: hidden; box-shadow: var(--shadow-sm);">
-      <div class="phases-scroll" id="phasesScroll">
+      <section class="phases-scroll" id="phasesScroll" tabindex="0" aria-label="Onboarding phases timeline">
         <!-- Injected by JS -->
-      </div>
+      </section>
     </div>
   </div>
 
@@ -671,7 +704,7 @@ body {
 <footer class="footer">
   <div class="footer-inner">
     <div>
-      <div class="footer-brand">CalLINKS Pathways</div>
+      <div class="footer-brand">CalLINKS Training Center</div>
       <div class="footer-sub">Community Care Hub Training Platform · PATH CITED Grant Aligned · © 2026</div>
     </div>
     <div class="footer-links">
@@ -685,39 +718,58 @@ body {
 
 <!-- MODULE DETAIL MODAL -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-  <div class="modal" id="moduleModal">
-    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+  <div class="modal" id="moduleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" onclick="closeModalBtn()" aria-label="Close dialog"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     <h2 id="modalTitle"></h2>
     <p class="modal-sub" id="modalDesc"></p>
     <div id="modalDetails"></div>
     <div class="modal-actions">
-      <a id="modalStartBtn" href="#" class="btn-primary" style="flex:1; justify-content:center; text-decoration:none;"></a>
-      <button onclick="closeModalBtn()" class="btn-outline" style="flex:1;">Close</button>
+      <a id="modalStartBtn" href="#" class="btn-primary" style="flex:1; justify-content:center; text-decoration:none;">Start Module</a>
+      <button type="button" onclick="closeModalBtn()" class="btn-outline" style="flex:1;">Close</button>
     </div>
   </div>
 </div>
 
 <!-- TOAST -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 // ── DATA ──────────────────────────────────────────
+const ICONS = {
+  activity: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+  scale: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>',
+  home: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  'clipboard-list': '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>',
+  compass: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+  monitor: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>',
+  refresh: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+  banknote: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg>',
+  sliders: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>',
+  lock: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  target: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+  chart: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16v-3"/><path d="M12 16V8"/><path d="M17 16v-5"/></svg>',
+  heart: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+  landmark: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>',
+  clock: '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
+};
+function icon(name) { return ICONS[name] || ''; }
+
 const MODULES = [
-  { id:'M01', title:'ECM Foundations & Program Overview', phase:1, owner:'callinks', icon:'🏥', duration:'2h', format:'Live + Async', status:'available', required:true, desc:'Master ECM program purpose, eligibility criteria, HCPCS billing codes, and CalAIM context. Core knowledge for every CBO staff member.', url:'ecm-core-services.html', progress:0 },
-  { id:'M02', title:'CalAIM Policy & Compliance', phase:1, owner:'callinks', icon:'⚖️', duration:'1.5h', format:'Async Video', status:'available', required:true, desc:'Deep dive into CalAIM policy framework, DHCS APL requirements, and compliance obligations for ECM/CS providers.', url:'module-caliam-policy.html', progress:0 },
-  { id:'M03', title:'Community Supports: Housing Trio', phase:1, owner:'callinks', icon:'🏠', duration:'2h', format:'Live Workshop', status:'available', required:true, desc:'CS eligibility criteria, Housing Trio service types, documentation requirements, and coordination with housing providers.', url:'module-community-supports.html', progress:0 },
-  { id:'M04', title:'Intake, Assessment & Care Planning', phase:3, owner:'callinks', icon:'📋', duration:'3h', format:'Live + Exercise', status:'locked', required:true, desc:'End-to-end intake process, eligibility verification, risk stratification, and collaborative Care Management Plan development.', url:null, progress:0 },
-  { id:'M05', title:'SDOH Screenings: PRAPARE, PHQ-9, ACEs', phase:3, owner:'callinks', icon:'🧭', duration:'2h', format:'Live Demo', status:'locked', required:true, desc:'Structured practice with PRAPARE, PHQ-9, and ACEs screening instruments. Documentation standards and risk flags.', url:null, progress:0 },
-  { id:'M06', title:'Sprite Platform Navigation', phase:2, owner:'sprite', icon:'💻', duration:'4h', format:'Live Instructor', status:'locked', required:true, desc:'Sprite Health platform orientation including user roles, referral intake, documentation templates, and reporting dashboards.', url:null, progress:0 },
-  { id:'M07', title:'Closed-Loop Referral (CLR) Workflows', phase:3, owner:'callinks', icon:'🔄', duration:'2h', format:'Live + Sprite Demo', status:'locked', required:true, desc:'CalLINKS CLR policy, referral creation through closure, escalation logic, and compliance documentation standards.', url:null, progress:0 },
-  { id:'M08', title:'Billing & Documentation Standards', phase:3, owner:'callinks', icon:'💰', duration:'3h', format:'Live + QA Exercise', status:'locked', required:true, desc:'ECM billing structure, HCPCS codes, documentation-to-billing linkage, common errors, and reconciliation process.', url:null, progress:0 },
-  { id:'M09', title:'Workflow & Operations', phase:3, owner:'callinks', icon:'⚙️', duration:'2h', format:'Case Simulation', status:'locked', required:false, desc:'End-to-end ECM operational workflow including team roles, handoffs, case conferencing, and supervisory review.', url:null, progress:0 },
-  { id:'M10', title:'Sprite Updates & Refreshers', phase:4, owner:'sprite', icon:'🔄', duration:'Variable', format:'Async / On-demand', status:'locked', required:false, desc:'Platform-specific retraining when Sprite releases major updates affecting referral, documentation, or billing workflows.', url:null, progress:0 },
-  { id:'M11', title:'HIPAA & Data Privacy', phase:1, owner:'callinks', icon:'🔒', duration:'1h', format:'Async Video + Quiz', status:'available', required:true, desc:'HIPAA compliance fundamentals, PHI handling, member consent requirements, and data sharing obligations under CalAIM.', url:'module-hipaa.html', progress:0 },
-  { id:'M12', title:'Quality & Audit Readiness', phase:4, owner:'callinks', icon:'🎯', duration:'2h', format:'Live Workshop', status:'locked', required:false, desc:'Chart audit process, performance metrics review, corrective action plan framework, and DHCS audit preparation.', url:null, progress:0 },
-  { id:'M13', title:'KPI Tracking & Reporting', phase:4, owner:'callinks', icon:'📊', duration:'1.5h', format:'Live + Dashboard Tour', status:'locked', required:false, desc:'How performance metrics are tracked, how they roll up to hub dashboards, and how to interpret KPI trends.', url:null, progress:0 },
-  { id:'M14', title:'Trauma-Informed Care / Motivational Interviewing', phase:1, owner:'callinks', icon:'💙', duration:'3h', format:'Async + Live Debrief', status:'available', required:true, desc:'Trauma-informed care principles, motivational interviewing techniques, housing-first approaches, and cultural humility frameworks.', url:'module-trauma-informed.html', progress:0 },
-  { id:'M15', title:'CBO Leadership & Governance', phase:0, owner:'callinks', icon:'🏛', duration:'2h', format:'Live Executive Session', status:'available', required:false, desc:'Hub governance model, CBO roles and responsibilities, MOU obligations, and network participation standards.', url:'module-cbo-governance.html', progress:0 },
+  { id:'M01', title:'ECM Foundations & Program Overview', phase:1, owner:'callinks', icon:'activity', duration:'2h', format:'Live + Async', status:'available', required:true, desc:'Master ECM program purpose, eligibility criteria, HCPCS billing codes, and CalAIM context. Core knowledge for every CBO staff member.', url:'ecm-core-services.html', progress:0 },
+  { id:'M02', title:'CalAIM Policy & Compliance', phase:1, owner:'callinks', icon:'scale', duration:'1.5h', format:'Async Video', status:'available', required:true, desc:'Deep dive into CalAIM policy framework, DHCS APL requirements, and compliance obligations for ECM/CS providers.', url:'module-caliam-policy.html', progress:0 },
+  { id:'M03', title:'Community Supports: Housing Trio', phase:1, owner:'callinks', icon:'home', duration:'2h', format:'Live Workshop', status:'available', required:true, desc:'CS eligibility criteria, Housing Trio service types, documentation requirements, and coordination with housing providers.', url:'module-community-supports.html', progress:0 },
+  { id:'M04', title:'Intake, Assessment & Care Planning', phase:3, owner:'callinks', icon:'clipboard-list', duration:'3h', format:'Live + Exercise', status:'locked', required:true, desc:'End-to-end intake process, eligibility verification, risk stratification, and collaborative Care Management Plan development.', url:null, progress:0 },
+  { id:'M05', title:'SDOH Screenings: PRAPARE, PHQ-9, ACEs', phase:3, owner:'callinks', icon:'compass', duration:'2h', format:'Live Demo', status:'locked', required:true, desc:'Structured practice with PRAPARE, PHQ-9, and ACEs screening instruments. Documentation standards and risk flags.', url:null, progress:0 },
+  { id:'M06', title:'Sprite Platform Navigation', phase:2, owner:'sprite', icon:'monitor', duration:'4h', format:'Live Instructor', status:'locked', required:true, desc:'Sprite Health platform orientation including user roles, referral intake, documentation templates, and reporting dashboards.', url:null, progress:0 },
+  { id:'M07', title:'Closed-Loop Referral (CLR) Workflows', phase:3, owner:'callinks', icon:'refresh', duration:'2h', format:'Live + Sprite Demo', status:'locked', required:true, desc:'CalLINKS CLR policy, referral creation through closure, escalation logic, and compliance documentation standards.', url:null, progress:0 },
+  { id:'M08', title:'Billing & Documentation Standards', phase:3, owner:'callinks', icon:'banknote', duration:'3h', format:'Live + QA Exercise', status:'locked', required:true, desc:'ECM billing structure, HCPCS codes, documentation-to-billing linkage, common errors, and reconciliation process.', url:null, progress:0 },
+  { id:'M09', title:'Workflow & Operations', phase:3, owner:'callinks', icon:'sliders', duration:'2h', format:'Case Simulation', status:'locked', required:false, desc:'End-to-end ECM operational workflow including team roles, handoffs, case conferencing, and supervisory review.', url:null, progress:0 },
+  { id:'M10', title:'Sprite Updates & Refreshers', phase:4, owner:'sprite', icon:'refresh', duration:'Variable', format:'Async / On-demand', status:'locked', required:false, desc:'Platform-specific retraining when Sprite releases major updates affecting referral, documentation, or billing workflows.', url:null, progress:0 },
+  { id:'M11', title:'HIPAA & Data Privacy', phase:1, owner:'callinks', icon:'lock', duration:'1h', format:'Async Video + Quiz', status:'available', required:true, desc:'HIPAA compliance fundamentals, PHI handling, member consent requirements, and data sharing obligations under CalAIM.', url:'module-hipaa.html', progress:0 },
+  { id:'M12', title:'Quality & Audit Readiness', phase:4, owner:'callinks', icon:'target', duration:'2h', format:'Live Workshop', status:'locked', required:false, desc:'Chart audit process, performance metrics review, corrective action plan framework, and DHCS audit preparation.', url:null, progress:0 },
+  { id:'M13', title:'KPI Tracking & Reporting', phase:4, owner:'callinks', icon:'chart', duration:'1.5h', format:'Live + Dashboard Tour', status:'locked', required:false, desc:'How performance metrics are tracked, how they roll up to hub dashboards, and how to interpret KPI trends.', url:null, progress:0 },
+  { id:'M14', title:'Trauma-Informed Care / Motivational Interviewing', phase:1, owner:'callinks', icon:'heart', duration:'3h', format:'Async + Live Debrief', status:'available', required:true, desc:'Trauma-informed care principles, motivational interviewing techniques, housing-first approaches, and cultural humility frameworks.', url:'module-trauma-informed.html', progress:0 },
+  { id:'M15', title:'CBO Leadership & Governance', phase:0, owner:'callinks', icon:'landmark', duration:'2h', format:'Live Executive Session', status:'available', required:false, desc:'Hub governance model, CBO roles and responsibilities, MOU obligations, and network participation standards.', url:'module-cbo-governance.html', progress:0 },
 ];
 
 const PHASES = [
@@ -732,7 +784,7 @@ const statusMeta = {
   complete: { dot:'status-complete', text:'Complete', action:'Review →' },
   inprogress: { dot:'status-inprogress', text:'In Progress', action:'Continue →' },
   available: { dot:'status-available', text:'Available', action:'Start →' },
-  locked: { dot:'status-locked', text:'Locked', action:'Locked 🔒' },
+  locked: { dot:'status-locked', text:'Locked', action:'Locked' },
 };
 
 // ── LOAD STATE FROM LOCALSTORAGE ──
@@ -796,11 +848,11 @@ function renderModules() {
     const fillColor = m.owner === 'callinks' ? '#2A8FA4' : '#E8A020';
     const cardClick = isLocked ? `onclick="showToast('Complete earlier phases to unlock ${m.id}')"` : `onclick="openModal('${m.id}')"`;
     return `
-    <div class="module-card ${isLocked ? 'locked' : ''}" ${cardClick} data-owner="${m.owner}" data-status="${m.status}" data-title="${m.title.toLowerCase()}">
-      <div class="mc-progress-bar"><div class="mc-progress-fill" style="width:${m.progress}%; background:${fillColor};"></div></div>
+    <div class="module-card ${isLocked ? 'locked' : ''}" role="button" tabindex="0"${isLocked ? ' aria-disabled="true"' : ''} ${cardClick} data-owner="${m.owner}" data-status="${m.status}" data-title="${m.title.toLowerCase()}">
+      <div class="mc-progress-bar" aria-hidden="true"><div class="mc-progress-fill" style="width:${m.progress}%; background:${fillColor};"></div></div>
       <div class="mc-header">
         <div class="mc-top">
-          <div class="mc-icon" style="background:${m.owner==='callinks'?'#D6EEF3':'#FEF3DC'};">${m.icon}</div>
+          <div class="mc-icon" style="background:${m.owner==='callinks'?'#D6EEF3;color:var(--teal-text)':'#FEF3DC;color:var(--gold-text)'};">${icon(m.icon)}</div>
           <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">${ownerBadge}${reqBadge}</div>
         </div>
         <div class="mc-title">${m.id}: ${m.title}</div>
@@ -808,8 +860,8 @@ function renderModules() {
       <div class="mc-body">
         <div class="mc-desc">${m.desc.substring(0,90)}...</div>
         <div class="mc-meta">
-          <span class="mc-meta-item">⏱ ${m.duration}</span>
-          <span class="mc-meta-item">📐 ${m.format}</span>
+          <span class="mc-meta-item">${icon('clock')} ${m.duration}</span>
+          <span class="mc-meta-item">${m.format}</span>
           <span class="mc-meta-item">Phase ${m.phase}</span>
         </div>
       </div>
@@ -826,8 +878,12 @@ function renderModules() {
 
 function filterModules(filter, btn) {
   currentFilter = filter;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
   btn.classList.add('active');
+  btn.setAttribute('aria-pressed', 'true');
   renderModules();
 }
 
@@ -843,13 +899,13 @@ function renderPhases() {
     const modules = ph.ids.map(id => {
       const m = MODULES.find(x => x.id === id);
       if (!m) return '';
-      return `<div class="phase-module-chip" onclick="openModal('${m.id}')"><span class="chip-icon">${m.icon}</span>${m.id}: ${m.title.split(':')[0]}</div>`;
+      return `<button type="button" class="phase-module-chip" onclick="openModal('${m.id}')"><span class="chip-icon">${icon(m.icon)}</span>${m.id}: ${m.title.split(':')[0]}</button>`;
     }).join('');
     return `
     <div class="phase-track">
       <div class="phase-num-badge" style="background:${ph.color};">${ph.label}</div>
       <div class="phase-title">${ph.title}</div>
-      <div class="phase-duration">⏱ ${ph.duration}</div>
+      <div class="phase-duration">${ph.duration}</div>
       <div class="phase-modules-list">${modules}</div>
     </div>`;
   }).join('');
@@ -872,23 +928,29 @@ function openModal(id) {
   const btn = document.getElementById('modalStartBtn');
   if (m.url) {
     btn.href = m.url;
-    btn.textContent = m.status === 'complete' ? '🔁 Review Module' : m.status === 'inprogress' ? '▶ Continue Module' : '▶ Start Module';
+    btn.textContent = m.status === 'complete' ? 'Review Module' : m.status === 'inprogress' ? 'Continue Module' : 'Start Module';
     btn.style.pointerEvents = '';
     btn.style.opacity = '';
   } else if (m.status === 'locked') {
     btn.href = '#';
-    btn.textContent = '🔒 Locked — Complete earlier phases';
+    btn.textContent = 'Locked: complete earlier phases';
     btn.style.pointerEvents = 'none'; btn.style.opacity = '.5';
   } else {
     btn.href = '#';
-    btn.textContent = '🔜 Module Coming Soon';
+    btn.textContent = 'Module Coming Soon';
     btn.style.pointerEvents = 'none'; btn.style.opacity = '.6';
     btn.onclick = (e) => { e.preventDefault(); showToast('This module is in development'); };
   }
   document.getElementById('modalOverlay').classList.add('open');
+  modalReturnFocus = document.activeElement;
+  document.querySelector('#moduleModal .modal-close').focus();
 }
+let modalReturnFocus = null;
 function closeModal(e) { if (e.target === document.getElementById('modalOverlay')) closeModalBtn(); }
-function closeModalBtn() { document.getElementById('modalOverlay').classList.remove('open'); }
+function closeModalBtn() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  if (modalReturnFocus && document.contains(modalReturnFocus)) modalReturnFocus.focus();
+}
 
 // ── TOAST ─────────────────────────────────────────
 function showToast(msg) {
@@ -903,6 +965,27 @@ loadState();
 updateHeroStats();
 renderModules();
 renderPhases();
+
+// == Remediation: keyboard access, dialog focus management ==
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if ((e.key === 'Enter' || e.key === ' ') && t instanceof Element && t.matches('.module-card, .phase-module-chip, .cert-preview')) {
+    e.preventDefault();
+    t.click();
+  }
+});
+document.addEventListener('keydown', e => {
+  const overlay = document.getElementById('modalOverlay');
+  if (!overlay.classList.contains('open')) return;
+  if (e.key === 'Escape') { closeModalBtn(); return; }
+  if (e.key === 'Tab') {
+    const focusable = Array.from(overlay.querySelectorAll('button, a[href]')).filter(el => el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
 </script>
 </body>
 </html>
