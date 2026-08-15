@@ -40,9 +40,8 @@ body{font-family:var(--font-body);background:var(--off-white);color:var(--gray-8
 .hero-bar-inner{max-width:1500px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
 .hero-bar-title h1{font-family:var(--font-display);font-size:24px;color:white;}
 .hero-bar-title p{font-size:14px;color:rgba(255,255,255,.75);margin-top:2px;}
-.live-badge{display:flex;align-items:center;gap:6px;background:rgba(46,139,74,.2);border:1px solid rgba(46,139,74,.4);border-radius:20px;padding:4px 12px;font-size:13px;font-weight:600;color:#7DFFA8;}
-.live-dot{width:7px;height:7px;border-radius:50%;background:#7DFFA8;animation:pulse 2s infinite;}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.demo-badge{display:flex;align-items:center;gap:6px;background:rgba(232,160,32,.18);border:1px solid rgba(232,160,32,.5);border-radius:20px;padding:4px 12px;font-size:13px;font-weight:600;color:#F5C462;}
+.demo-dot{width:7px;height:7px;border-radius:50%;background:#F5C462;}
 
 /* MAIN */
 .main{max-width:1500px;margin:0 auto;padding:24px;}
@@ -209,11 +208,11 @@ body{font-family:var(--font-body);background:var(--off-white);color:var(--gray-8
     </div>
     <div class="header-right">
       <select class="period-select" aria-label="Reporting period" onchange="updatePeriod(this.value)">
-        <option value="q1">Q1 2026 (Current)</option>
+        <option value="q1">Q1 2026 (Demo)</option>
         <option value="q4">Q4 2025</option>
         <option value="q3">Q3 2025</option>
       </select>
-      <span class="last-updated">Last updated: Today, 8:42 AM</span>
+      <span class="last-updated">Synthetic demo data · no live refresh</span>
     </div>
   </div>
 </nav>
@@ -224,7 +223,7 @@ body{font-family:var(--font-body);background:var(--off-white);color:var(--gray-8
       <h1>CBO Training &amp; Compliance Dashboard</h1>
       <p>Hub-wide performance across 4 active CBOs · Merced, Monterey, San Benito &amp; San Joaquin counties</p>
     </div>
-    <div class="live-badge"><div class="live-dot"></div>Live Data · Q1 2026</div>
+    <div class="demo-badge"><div class="demo-dot"></div>Demo Data · Synthetic Q1 2026 Scenario</div>
   </div>
 </div>
 
@@ -495,7 +494,7 @@ body{font-family:var(--font-body);background:var(--off-white);color:var(--gray-8
             <div class="alert-body">
               <div class="alert-title">Unity Care — CLR Overdue Referrals</div>
               <div class="alert-sub">8 referrals open &gt;14 days without closure confirmation. CAP may be required.</div>
-              <div class="alert-time">Updated 2 hours ago</div>
+              <div class="alert-time">Sample alert · illustrative</div>
             </div>
             <div class="alert-badge badge-high">HIGH</div>
           </div>
@@ -504,7 +503,7 @@ body{font-family:var(--font-body);background:var(--off-white);color:var(--gray-8
             <div class="alert-body">
               <div class="alert-title">Fresh Start — M01 Training Not Complete</div>
               <div class="alert-sub">3 active case managers have not completed ECM Foundations. Caseload hold recommended.</div>
-              <div class="alert-time">Flagged today</div>
+              <div class="alert-time">Sample alert · illustrative</div>
             </div>
             <div class="alert-badge badge-high">HIGH</div>
           </div>
@@ -513,7 +512,7 @@ body{font-family:var(--font-body);background:var(--off-white);color:var(--gray-8
             <div class="alert-body">
               <div class="alert-title">Community Connect — 2 Billing Alerts</div>
               <div class="alert-sub">Documentation missing for 2 ECM billing claims. Review and update Sprite before month-end.</div>
-              <div class="alert-time">Flagged yesterday</div>
+              <div class="alert-time">Sample alert · illustrative</div>
             </div>
             <div class="alert-badge badge-med">MED</div>
           </div>
@@ -522,7 +521,7 @@ body{font-family:var(--font-body);background:var(--off-white);color:var(--gray-8
             <div class="alert-body">
               <div class="alert-title">Annual Recertification Due — April 30</div>
               <div class="alert-sub">All CBO staff must recertify M01, M02, M07, M08, and M11 by April 30, 2026.</div>
-              <div class="alert-time">30 days remaining</div>
+              <div class="alert-time">Sample deadline: April 30, 2026</div>
             </div>
           </div>
           <div class="alert-item alert-low">
@@ -683,7 +682,7 @@ function showToast(msg){
   t.style.transform='none';t.style.opacity='1';
   setTimeout(()=>{t.style.transform='translateY(100px)';t.style.opacity='0';},3000);
 }
-function updatePeriod(val){ showToast('Loading ' + (val==='q1'?'Q1 2026':val==='q4'?'Q4 2025':'Q3 2025') + ' data...'); }
+function updatePeriod(val){ showToast('Loading ' + (val==='q1'?'Q1 2026':val==='q4'?'Q4 2025':'Q3 2025') + ' sample data...'); }
 
 // Animate bars on load
 window.addEventListener('load', () => {
